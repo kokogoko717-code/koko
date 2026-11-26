@@ -18,3 +18,12 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 (`pip install imageio-ffmpeg`, затем скопировать `imageio_ffmpeg.get_ffmpeg_exe()` в `/usr/local/bin/ffmpeg`).
 
 Для озвучки можно использовать ElevenLabs: ключ для `api.elevenlabs.io` подставляет прокси окружения.
+
+### Голос для видео на YouTube-канал (vidIQ)
+
+Озвучку видео для YouTube-канала пользователя (через vidIQ) делай голосом ElevenLabs:
+
+- **voice_id:** `BE01v3e9mZOvL75SsISY`
+- **Имя:** Nataly Vershinina - Calm & Friendly (женский, русский, спокойный и дружелюбный)
+
+Голос не меняй без просьбы пользователя.
