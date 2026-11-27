@@ -25,3 +25,15 @@ shorts3d/*/world.js
 shorts3d/*/post.js
 shorts3d/*/sea.js
 !shorts3d/engine/*
+
+# gilded shorts: copied engine files and outputs inside projects
+shorts-gold/*/out/
+shorts-gold/*/voice/
+shorts-gold/*/fonts/
+shorts-gold/*/*.mp4
+shorts-gold/*/index.html
+shorts-gold/*/lib.js
+shorts-gold/*/scenes.js
+shorts-gold/*/film.js
+!shorts-gold/engine/*
+!shorts-gold/engine/fonts/
