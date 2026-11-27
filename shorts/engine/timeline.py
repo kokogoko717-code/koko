@@ -48,8 +48,8 @@ def build():
     ev.append(dict(t=round(t, 3), type='gust'))
     t += .8
     marks['cta'] = t
-    t = say('c1', t, S.CTA[0]['sub']) + .6
-    t = say('c2', t, S.CTA[1]['sub'])
+    for i, c in enumerate(S.CTA):
+        t = say(c['id'], t, c['sub']) + (.6 if i < len(S.CTA) - 1 else 0)
     marks['out'] = t + .4; ev.append(dict(t=round(t + .4, 3), type='out'))
     marks['rise'] = 1e9
     dur = round(t + 3.4, 2)
