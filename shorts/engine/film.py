@@ -21,7 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.environ.get('PROJ',
 from engine import (W, H, SEED, c01, sstep, e_io, key, pulse, grid_sample, splat, up2, background, tiles, tile_full,
                     LV_SIG, LV_RES, LV_GAIN, EXPO, HALO)
 import script as S
+import scenes as SCN
 SCENE = S.SCENE
+SKY_F = SCENE in ('dunes', 'city', 'mosque', 'sea')
 
 FPS = 30
 TL = json.load(open(os.path.join(PROJ, 'timeline.json')))
@@ -31,7 +33,7 @@ FONT_RU = os.path.join(HERE, 'fonts', 'Lora.ttf')
 FONT_RUI = os.path.join(HERE, 'fonts', 'Lora-Italic.ttf')
 
 HOR = 1240.0
-TEXT_C = np.array([540.0, 800.0])
+TEXT_C = np.array([540.0, 740.0])
 MOON = np.array([790.0, 330.0]); MOON_R = 70.0
 STAR = np.array([836.0, 334.0])         # звезда в раскрытии полумесяца (конечное место огонька)
 
@@ -105,6 +107,7 @@ class Model:
                        dz=np.where(bd == 0, -.6, np.where(bd == 1, -.2, .8)), dl=R(NW), ember=R(NW) < .06)
         q = c01((self.Wb['y'] - HOR + 10) / 330)
         self.Wb['col'] = np.array([.30, .60, .20])[None] * (1 - q[:, None]) + np.array([.62, .88, .30])[None] * q[:, None]
+        self.Ls = SCN.build(SCENE, rng, NW, W, H, HOR, MOON[0])
         # ---- B: звёзды + полумесяц
         nm = 520; pts = []
         while len(pts) < nm:
@@ -139,7 +142,8 @@ class Model:
             x = f['x'] + 26 * np.sin(r['w1'] * .5 * t + r['p1']) + 12 * np.sin(r['w2'] * .9 * t + r['p2'])
             y = f['y'] + 14 * np.sin(r['w2'] * .45 * t + r['p2']) + 6 * np.sin(r['w1'] * 1.1 * t + r['p1'])
             fl = pulse(t * r['rate'] + r['ph'] / 6.28, .1)
-            return np.stack([x, y], 1), f['lvl'], f['lum'] * (.25 + 2.2 * fl), np.tile(FIRE, (NX, 1)), f['dz']
+            k = .45 if SKY_F else 1.0; c = np.array([1.0, .9, .65]) if SKY_F else FIRE
+            return np.stack([x, y], 1), f['lvl'], f['lum'] * (.25 + 2.2 * fl) * k, np.tile(c, (NX, 1)), f['dz']
         if st[0] == 'text':
             pg = self.pages[st[1]]
             sh = .35 * np.stack([np.sin(1.3 * t + r['p1']), np.sin(1.1 * t + r['p2'])], 1)
@@ -203,7 +207,12 @@ class Model:
         P.append(pos); L.append(lvl); U.append(lum); C.append(col); Z.append(dz)
         # F
         F = self.F
-        if SCENE == 'rain':
+        if SKY_F:                                                   # без светлячков: ещё одно мягкое звёздное небо
+            top = HOR - 200 if SCENE == 'sea' else HOR - 120
+            x = F['x']; y = 20 + (F['p1'] / 6.28) ** 1.4 * (top - 20)
+            pos = np.stack([x, y], 1)
+            lum = F['lum'] * (.015 + .03 * (1 + np.sin(1.3 * t + F['p1'] * 3))) * self.flash(pos, t, amp=1.5)
+        elif SCENE == 'rain':
             span = HOR + 260; fall = (F['p1'] / 6.28 * span + (430 + 260 * F['ph']) * t) % span
             y = fall - 140; x = (F['x'] - .2 * fall) % (W + 240) - 120
             pos = np.stack([x, y], 1)
@@ -218,24 +227,36 @@ class Model:
         a = world(F['dl'], 4.4)
         lvl = F['lvl'] + (1 - a) * (3.8 - F['lvl']); lum = lum * a ** 1.3 * out(F['dl'])
         col = np.where(F['warm'][:, None], np.array([1.0, .82, .40])[None], FIRE[None])
-        if SCENE == 'rain': col = np.tile(np.array([.66, .82, .74]), (NF, 1))
+        if SKY_F:                                                   # без светлячков: ещё одно мягкое звёздное небо
+            top = HOR - 200 if SCENE == 'sea' else HOR - 120
+            x = F['x']; y = 20 + (F['p1'] / 6.28) ** 1.4 * (top - 20)
+            pos = np.stack([x, y], 1)
+            lum = F['lum'] * (.015 + .03 * (1 + np.sin(1.3 * t + F['p1'] * 3))) * self.flash(pos, t, amp=1.5)
+        elif SCENE == 'rain': col = np.tile(np.array([.66, .82, .74]), (NF, 1))
         P.append(pos); L.append(lvl); U.append(lum); C.append(col); Z.append(F['dz'])
         # W
         Wb = self.Wb
-        gust = sum(float(np.exp(-((t - g - 1.2) / 1.1) ** 2)) for g in GUSTS)
-        sway = .06 * np.sin(.55 * t + Wb['ph']) + .03 * np.sin(1.3 * t + Wb['ph'] * 2) - .32 * gust * (1 + .3 * np.sin(Wb['ph']))
-        ang = Wb['lean'] + sway * Wb['s']
-        x = Wb['x'] + np.sin(ang) * Wb['h'] * Wb['s']; y = Wb['y'] - np.cos(ang) * Wb['h'] * Wb['s']
-        pos = np.stack([x, y], 1)
-        a = world(Wb['dl'], 2.6)
-        lvl = Wb['lvl'] + (1 - a) * (3.8 - Wb['lvl'])
-        lum = Wb['lum'] * (.85 + .15 * np.sin(2 * math.pi * t / 5.5 + Wb['ph'])) * a ** 1.3
-        lum = lum * np.where(y > HOR + 60, .45, 1.0)                      # под субтитрами трава тише
-        go = 1 - sstep(T_OUT, T_OUT + 2.2, t)
-        emb = Wb['ember'] & (Wb['band'] > 0)
-        lum = np.where(emb, lum * (go + (1 - go) * .55), lum * out(Wb['dl']))
-        col = np.where(emb[:, None], Wb['col'] * go + EMBER[None] * (1 - go), Wb['col'])
-        P.append(pos); L.append(lvl); U.append(lum); C.append(col); Z.append(Wb['dz'])
+        if self.Ls is not None:
+            Ls = self.Ls; x, y, lm = SCN.anim(Ls, t)
+            pos = np.stack([x, y], 1); a = world(Wb['dl'], 2.6)
+            lvl = Ls['lvl'] + (1 - a) * (3.8 - Ls['lvl'])
+            lum = Ls['lum'] * lm * a ** 1.3 * np.where(y > HOR + 60, .5, 1.0) * out(Wb['dl'], 2.0)
+            P.append(pos); L.append(lvl); U.append(lum); C.append(Ls['col']); Z.append(Ls['dz'])
+        else:
+          gust = sum(float(np.exp(-((t - g - 1.2) / 1.1) ** 2)) for g in GUSTS)
+          sway = .06 * np.sin(.55 * t + Wb['ph']) + .03 * np.sin(1.3 * t + Wb['ph'] * 2) - .32 * gust * (1 + .3 * np.sin(Wb['ph']))
+          ang = Wb['lean'] + sway * Wb['s']
+          x = Wb['x'] + np.sin(ang) * Wb['h'] * Wb['s']; y = Wb['y'] - np.cos(ang) * Wb['h'] * Wb['s']
+          pos = np.stack([x, y], 1)
+          a = world(Wb['dl'], 2.6)
+          lvl = Wb['lvl'] + (1 - a) * (3.8 - Wb['lvl'])
+          lum = Wb['lum'] * (.85 + .15 * np.sin(2 * math.pi * t / 5.5 + Wb['ph'])) * a ** 1.3
+          lum = lum * np.where(y > HOR + 60, .45, 1.0)                      # под субтитрами трава тише
+          go = 1 - sstep(T_OUT, T_OUT + 2.2, t)
+          emb = Wb['ember'] & (Wb['band'] > 0)
+          lum = np.where(emb, lum * (go + (1 - go) * .55), lum * out(Wb['dl']))
+          col = np.where(emb[:, None], Wb['col'] * go + EMBER[None] * (1 - go), Wb['col'])
+          P.append(pos); L.append(lvl); U.append(lum); C.append(col); Z.append(Wb['dz'])
         # B
         B = self.B
         a = world(B['dl'], np.where(B['moon'], 1.4, 0.0))
@@ -337,7 +358,7 @@ def sub_layer(kind, text):
     return _SUB[k]
 
 
-SUB_BOTTOM = 1500
+SUB_BOTTOM = 1540
 def draw_subs(img, t):
     act = [s for s in TL['subs'] if s['t0'] - .01 <= t <= s['t1'] + .01]
     order = {'tr': 0, 'ru': 1, 'narr': 1}

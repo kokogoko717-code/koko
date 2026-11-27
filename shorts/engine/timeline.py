@@ -36,10 +36,14 @@ def build():
     for rep in range(S.REPS):
         g0 = t if rep == 0 else None
         tr = t + (GATHER if rep == 0 else .6)
-        tr_end = tr + D['d1_0_tr']; ru = tr_end + 1.2; ru_end = ru + D['d1_0_ru']; end = ru_end + 1.5
-        say('d1_0_tr', tr); say('d1_0_ru', ru)
+        if p['tr']:
+            tr_end = tr + D['d1_0_tr']; ru = tr_end + 1.2; say('d1_0_tr', tr)
+        else:
+            ru = tr
+        ru_end = ru + D['d1_0_ru']; end = ru_end + 1.5
+        say('d1_0_ru', ru)
         pages.append(dict(dua=1, page=0, rep=rep, g0=g0, tr=round(tr, 3), ru=round(ru, 3), end=round(end, 3)))
-        subs.append(dict(t0=round(tr - .25, 3), t1=round(end - .15, 3), text=p['tr'], kind='tr'))
+        if p['tr']: subs.append(dict(t0=round(tr - .25, 3), t1=round(end - .15, 3), text=p['tr'], kind='tr'))
         subs.append(dict(t0=round(ru - .1, 3), t1=round(end - .15, 3), text=p['ru'], kind='ru'))
         ev.append(dict(t=round(tr, 3), type='flash'))
         if g0 is not None: ev.append(dict(t=round(g0, 3), type='gather'))
@@ -47,6 +51,8 @@ def build():
     marks['duas'][0]['end'] = t
     ev.append(dict(t=round(t, 3), type='gust'))
     t += .8
+    for a_ in S.ADVICE:
+        t = say(a_['id'], t, a_['sub']) + .7
     marks['cta'] = t
     for i, c in enumerate(S.CTA):
         t = say(c['id'], t, c['sub']) + (.6 if i < len(S.CTA) - 1 else 0)
