@@ -5,7 +5,6 @@ dua-pered-snom/fonts/
 shorts/*/out/
 shorts/*/voice/
 shorts/*/*.mp4
-shorts/engine/fonts/
 shorts/out_all.flag
 shorts/engine/__pycache__/
 dua-pered-snom/__pycache__/
