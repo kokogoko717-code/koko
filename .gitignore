@@ -14,3 +14,14 @@ longs/*/voice/
 longs/*/*.mp4
 longs/*/fonts/
 longs/*/__pycache__/
+shorts3d/*/out/
+shorts3d/*/voice/
+shorts3d/*/*.mp4
+shorts3d/*/fonts/
+shorts3d/*/stills/
+shorts3d/*/index.html
+shorts3d/*/main.js
+shorts3d/*/world.js
+shorts3d/*/post.js
+shorts3d/*/sea.js
+!shorts3d/engine/*
