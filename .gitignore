@@ -9,3 +9,8 @@ shorts/out_all.flag
 shorts/engine/__pycache__/
 dua-pered-snom/__pycache__/
 shorts/*/out.log
+longs/*/out/
+longs/*/voice/
+longs/*/*.mp4
+longs/*/fonts/
+longs/*/__pycache__/
