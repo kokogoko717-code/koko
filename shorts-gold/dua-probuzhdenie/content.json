@@ -26,5 +26,118 @@
    "sub": "Подпишись и напиши «Альхамдулиллях», если уже проснулся."
   }
  ],
- "gold_scene": "garden"
+ "gold_scene": "garden",
+ "shots": [
+  {
+   "place": "bedroom",
+   "people": [
+    {
+     "kind": "man",
+     "x": 720,
+     "y": 1180,
+     "dir": -1,
+     "robe": "#2f6b3a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "sleep"
+      ],
+      [
+       "h1+1.6",
+       "sitBed"
+      ],
+      [
+       "h1+3.0",
+       "stretch"
+      ],
+      [
+       "si",
+       "sitBed"
+      ],
+      [
+       "d1_0_tr-0.6",
+       "sitDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr#2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 330,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#efe2cc",
+     "scarfD": "#bfae8e",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 620,
+     "dir": -1,
+     "robe": "#3d7fa6",
+     "cloak": "#a596c4",
+     "keys": [
+      [
+       0,
+       "stretch"
+      ],
+      [
+       2.2,
+       "kneel"
+      ],
+      [
+       3.5,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 420,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#2f6b3a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 250,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#a596c4",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }

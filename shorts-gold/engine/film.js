@@ -175,17 +175,25 @@ function lightsAt(t) {
 }
 
 // ---------------------------------------------------------------- frame
-let FR, FRg, GPW = [], GPS = [];
+let FR, FRg, GPW = [], GPS = [], GPP = [], SHOTS = [];
+function shotAt(t) { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0) s = x; return s; }
+function voT(id) { const [n, k] = id.split('#'), vs = TL.vo.filter(v => v.id === n), v = vs[(+k || 1) - 1]; return v ? v.t : null; }
+function tm(v, base) { if (typeof v === 'number') return base + v; const m = String(v).match(/^([\w#]+)([+-][\d.]+)?$/); const b = m && voT(m[1]); return b == null ? base : b + (m[2] ? +m[2] : 0); }
 function camAt(t) { const u = eio(seg(t, 0, DUR)); return new DOMMatrix().translate(540, 1000).scale(1 + .035 * u).translate(-540, -1000 - 10 * u); }
 function render(t) {
   t = clamp(t, 0, DUR - 1e-4);
-  const M = camAt(t), lit = litAt(t);
+  const M = camAt(t), lit = litAt(t), SH = shotAt(t); SC = SH.sc; WD = SH.wd; WL = SH.wl; MW = SH.mw;
   // the picture: dark and lit versions of the same painting, the lit one laid over as the light arrives
   resetCtx(FRg); FRg.setTransform(M); FRg.drawImage(WD, 0, 0); if (lit > 0) { FRg.globalAlpha = lit; FRg.drawImage(WL, 0, 0); FRg.globalAlpha = 1; }
   setZoom(1); SC.anim(FRg, t, lit);
+  MCg.setTransform(1, 0, 0, 1, 0, 0); MCg.clearRect(0, 0, W, H); MCg.setTransform(M); MCg.drawImage(MW, 0, 0);
+  // people of this shot, painted over the place (their silhouettes are cut out of the gold mask, their trim is added to it)
+  MK = { g: MCg, pre: new DOMMatrix(), col: '#fff' }; DIM = .85 * (1 - lit); FRg.setTransform(M); GP = [];
+  for (const F of SH.people) { const h = drawFigure(FRg, F, t); if (F.prop) drawProp(FRg, F.prop, F.propHand === 2 ? h.hand2 : h.hand, t); }
+  GPP = GP; MK = null; DIM = 0;
   FRg.setTransform(1, 0, 0, 1, 0, 0); FRg.drawImage(SCRD, 0, 0); if (lit > 0) { FRg.globalAlpha = lit; FRg.drawImage(SCR, 0, 0); FRg.globalAlpha = 1; }
   // the Arabic: bole wiped on (right → left), then the gold laid over it the same way, dark until the touch
-  MCg.setTransform(1, 0, 0, 1, 0, 0); MCg.clearRect(0, 0, W, H); MCg.setTransform(M); MCg.drawImage(MW, 0, 0); MCg.setTransform(1, 0, 0, 1, 0, 0); MCg.drawImage(MS, 0, 0);
+  MCg.setTransform(1, 0, 0, 1, 0, 0); MCg.drawImage(MS, 0, 0);
   TXT.forEach((L, i) => {
     const b0 = GATHER + .2 + i * .45, ub = ss(seg(t, b0, b0 + .7)), ug = ss(seg(t, b0 + .55, b0 + 1.3));
     if (ub <= 0) return;
@@ -204,7 +212,7 @@ function render(t) {
   const Ls = lightsAt(t);
   glintPass(M, Ls, .06 + .3 * lit);
   glowPass(.55);
-  flashes(M, Ls, GPW);
+  flashes(M, Ls, SH.gp.concat(GPS, GPP));
   ctx.setTransform(M); ctx.globalCompositeOperation = 'lighter';
   for (const l of SC.lamps) { const fl = .85 + .15 * Math.sin(t * 9.1), rg = ctx.createRadialGradient(l[0], l[1], 0, l[0], l[1], 60); rg.addColorStop(0, `rgba(255,224,150,${.55 * fl})`); rg.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(l[0], l[1], 60, 0, TAU); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over'; ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -227,10 +235,14 @@ function bake(drawFn, dim, maskCanvas) {
   const L = arLayout(), avoid = [[CART.x0 - 90, CART.y0 - 30, CART.x1 + 90, L.y1 + 40]];
   const seed = [...(CT.src || SCN)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, 7);
   MW = cnv(W, H); MS = cnv(W, H);
-  const dark = bake(g => SCENES[SCN](g, mulberry(seed), avoid), .85, MW); WD = dark.c; SC = dark.ret; GPW = dark.gp;
-  WL = bake(g => SCENES[SCN](g, mulberry(seed), avoid), 0, null).c;
-  // the grain of the pigment over the whole painting
-  for (const c of [WD, WL]) { const g = c.getContext('2d'); g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .12; g.fillStyle = g.createPattern(GRAINC, 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
+  const places = {};
+  const place = name => { if (places[name]) return places[name]; const mw = cnv(W, H);
+    const dark = bake(g => SCENES[name](g, mulberry(seed), avoid), .85, mw), lit = bake(g => SCENES[name](g, mulberry(seed), avoid), 0, null).c;
+    for (const c of [dark.c, lit]) { const g = c.getContext('2d'); g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .12; g.fillStyle = g.createPattern(GRAINC, 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
+    return places[name] = { wd: dark.c, wl: lit, mw, sc: dark.ret, gp: dark.gp }; };
+  const shots = CT.shots && CT.shots.length ? CT.shots : [{ from: 0, place: SCN, people: [] }];
+  SHOTS = shots.map((S, i) => { const t0 = i === 0 ? 0 : tm(S.from, 0) - .35, P = place(S.place || SCN);
+    return { ...P, t0, people: (S.people || []).map(F => ({ y: 1250, dir: 1, s: 2.3, ...F, keys: (F.keys || [[0, F.pose || 'stand']]).map(k => [tm(k[0], t0), k[1]]) })) }; });
   const scrDraw = g => { drawCartouche(g, DIM); drawBorder(g, DIM); };
   const sd = bake(g => { scrDraw(g); }, .85, MS); SCRD = sd.c; GPW = GPW.concat(sd.gp); SCR = bake(scrDraw, 0, null).c;
   TXT = makeLines(); VELLC = makeVellum();

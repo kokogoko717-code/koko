@@ -7,7 +7,7 @@ PROJ=$(cd "$1" && pwd); export PROJ
 LIB=${LIB:-/root/lemo-opuscar}; export LIB
 PY=${PY:-"$LIB/.venv/bin/python"}; NAME=$(basename "$PROJ")
 mkdir -p "$PROJ/out" "$PROJ/fonts"
-cp "$ENG"/index.html "$ENG"/lib.js "$ENG"/scenes.js "$ENG"/film.js "$PROJ"/; cp "$ENG"/fonts/* "$PROJ/fonts/"
+cp "$ENG"/index.html "$ENG"/lib.js "$ENG"/scenes.js "$ENG"/people.js "$ENG"/film.js "$PROJ"/; cp "$ENG"/fonts/* "$PROJ/fonts/"
 cd "$PROJ"
 "$PY" "$SH/tts_eleven.py"
 "$PY" "$SH/timeline.py" --srt "$PROJ/subtitles_ru.srt"

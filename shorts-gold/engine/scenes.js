@@ -206,3 +206,110 @@ const SCENES = {
     return { lamps, origin: lamp, anim() {} };
   },
 };
+
+// ---------------------------------------------------------------- interiors and places for people (floor line ≈ 1250)
+const FLOOR = 1250;
+function wall(g, col, rim, y1 = FLOOR) { paint(g, P2(q => q.rect(-50, -50, W + 100, y1 + 50)), col, rim, 18);
+  // a band of small pointed arches high on the wall (a carved frieze), and a diaper of white-lead triads
+  for (let i = 0; i < 14; i++) { const x = 40 + i * 77; paint(g, P2(q => archPath(q, x, 690, 46, 70)), mixHex(col, '#7a4a2a', .22), null, 0, 1.6); }
+  leafCord(g, P2(q => { q.moveTo(-50, 700); q.lineTo(W + 50, 700); }), 5);
+  for (let y = 760; y < y1 - 160; y += 70) for (let x = 40 + (y / 70 % 2) * 35; x < W; x += 70) triad(g, x, y, 1.6, .35); }
+function dado(g, y0, y1) {
+  paint(g, P2(q => q.rect(-50, y0, W + 100, y1 - y0)), AZUR_L, AZUR, 6);
+  const n = 18, w = W / n; for (let i = 0; i < n; i++) { const x = (i + .5) * w, y = (y0 + y1) / 2; const p = P2(q => star8(q, x, y, w * .38, .5, 0, 8)); g.fillStyle = i % 2 ? WHITE : ULTRA; g.fill(p); ink(g, p, 1.4); }
+  leafCord(g, P2(q => { q.moveTo(-50, y0); q.lineTo(W + 50, y0); }), 6);
+}
+function carpet(g, y0, col = VERM, R) {
+  paint(g, P2(q => q.rect(-50, y0, W + 100, H - y0 + 50)), col, mixHex(col, '#000000', .3), 10);
+  const b = P2(q => q.rect(60, y0 + 30, W - 120, H - y0)); g.strokeStyle = ULTRA; g.lineWidth = 22; g.stroke(b); ink(g, b, 2);
+  for (let k = 0; k < 40; k++) { const x = 90 + R() * (W - 180), y = y0 + 70 + R() * (H - y0 - 100); const p = P2(q => star8(q, x, y, 9, .5, 0, 4)); g.fillStyle = k % 3 ? WHITE : AZUR_L; g.fill(p); }
+  pearlLine(g, [[70, y0 + 30], [W - 70, y0 + 30]], 18, 2.4);
+}
+function windowArch(g, x, yb, w, h, kind, R) {
+  const A = P2(q => archPath(q, x, yb, w, h));
+  g.save(); g.clip(A);
+  g.fillStyle = kind === 'day' ? AZUR : ULTRA; g.fillRect(x - w, yb - h - 10, 2 * w, h + 20);
+  if (kind === 'dawn') { g.fillStyle = ROSE; g.fillRect(x - w, yb - h * .35, 2 * w, h); g.fillStyle = LILAC_L; g.fillRect(x - w, yb - h * .18, 2 * w, h);
+    const r = w * .26; leaf(g, P2(q => q.arc(x, yb - h * .18, r, Math.PI, 0)), [x - r, yb - h * .18 - r, 2 * r, r], { lw: 2 }); gpush(x, yb - h * .25, 120, 1.2); }
+  else if (kind === 'night') { crescent(g, x + w * .15, yb - h * .62, w * .14, -.4); for (let k = 0; k < 7; k++) goldStar(g, x - w * .4 + R() * w * .8, yb - h * .9 + R() * h * .6, 6 + R() * 5); }
+  else { cypress(g, x - w * .25, yb, h * .5, 30); fruitTree(g, x + w * .2, yb, w * .2, R); }
+  g.restore();
+  // lattice and a gold frame
+  g.save(); g.clip(A); g.strokeStyle = rgba(INK, .55); g.lineWidth = 2.4;
+  for (let k = -6; k <= 6; k++) { g.beginPath(); g.moveTo(x + k * w / 6 - h, yb); g.lineTo(x + k * w / 6 + h, yb - 2 * h); g.moveTo(x + k * w / 6 + h, yb); g.lineTo(x + k * w / 6 - h, yb - 2 * h); g.stroke(); }
+  g.restore(); leafCord(g, A, 12);
+}
+function qandil(g, x, y, top = 0) {
+  goldStroke(g, P2(q => { q.moveTo(x, top); q.lineTo(x, y - 30); }), 2.4, { ink: 1 });
+  const l = P2(q => { q.moveTo(x - 30, y - 28); q.lineTo(x + 30, y - 28); q.quadraticCurveTo(x + 40, y + 12, x, y + 34); q.quadraticCurveTo(x - 40, y + 12, x - 30, y - 28); q.closePath(); });
+  leaf(g, l, [x - 40, y - 30, 80, 66], { lw: 2 }); gpush(x, y, 90, 1);
+  pearls(g, x, y + 4, 20, 10, 2);
+  return [x, y + 4];
+}
+function cushion(g, x, y, w, h, col) { const p = P2(q => q.ellipse(x, y, w / 2, h / 2, 0, 0, TAU)); paint(g, p, col, mixHex(col, '#000000', .3), 8); leafCord(g, P2(q => q.ellipse(x, y, w / 2 - 10, h / 2 - 8, 0, 0, TAU)), 2.6, { ink: 1 }); }
+Object.assign(SCENES, {
+  bedroom(g, R) {
+    wall(g, '#e7c9b0', '#c49e80'); dado(g, 1110, 1250);
+    windowArch(g, 300, 1090, 300, 420, 'dawn', R);
+    // the bed: a low platform with a mattress, a blanket and cushions
+    paint(g, P2(q => q.rect(520, 1150, 520, 100)), WOOD, WOOD_D, 8);
+    paint(g, P2(q => q.rect(530, 1110, 500, 50)), WHITE, '#cfc5b2', 8);
+    cushion(g, 960, 1100, 120, 60, VERDI); cushion(g, 880, 1108, 100, 50, VERM);
+    for (let i = 0; i < 6; i++) pearlLine(g, [[540 + i * 80, 1170], [590 + i * 80, 1170]], 10, 2);
+    carpet(g, FLOOR, VERM, R);
+    const lamp = qandil(g, 770, 860, 0);
+    return { lamps: [lamp], origin: [300, 1000], anim() {} };
+  },
+  mosqueIn(g, R) {
+    wall(g, '#efe2cc', '#cdbb9c'); dado(g, 1130, 1250);
+    for (const x of [150, 930]) { const A = P2(q => archPath(q, x, 1130, 200, 380)); paint(g, A, '#d9c7a8', '#b29f80', 10); leafCord(g, A, 6);
+      paint(g, P2(q => q.rect(x - 116, 760, 22, 370)), WHITE, '#cfc5b2', 4); }
+    // the mihrab: a gold-ground arch with a deep niche
+    const M1 = P2(q => archPath(q, 540, 1250, 330, 560)); leaf(g, M1, [375, 690, 330, 560], { lw: 3 }); gpush(540, 900, 300, 1.3);
+    const M2 = P2(q => archPath(q, 540, 1250, 230, 470)); paint(g, M2, ULTRA_D, null, 0, 2.4);
+    for (let k = 0; k < 18; k++) triad(g, 470 + R() * 140, 860 + R() * 340, 1.8, .5, R());
+    pearlLine(g, [[540 - 140, 1240], [540 - 140, 960]], 14, 2.4); pearlLine(g, [[540 + 140, 1240], [540 + 140, 960]], 14, 2.4);
+    carpet(g, FLOOR, VERDI, R);
+    for (let k = 0; k < 4; k++) { const x = 160 + k * 250; paint(g, P2(q => archPath(q, x, 1500, 160, 220)), k % 2 ? VERM : ULTRA, null, 0, 2); }
+    const l1 = qandil(g, 540, 1010, 690), l2 = qandil(g, 230, 820, 0), l3 = qandil(g, 850, 820, 0);
+    return { lamps: [l1, l2, l3], origin: l1, anim() {} };
+  },
+  home(g, R) {
+    wall(g, '#e9d6bf', '#c7ad8c'); dado(g, 1120, 1250);
+    windowArch(g, 780, 1080, 300, 400, 'day', R);
+    paint(g, P2(q => q.rect(120, 1180, 360, 70)), WOOD, WOOD_D, 6);
+    cushion(g, 200, 1190, 140, 60, VERM); cushion(g, 400, 1190, 140, 60, ULTRA);
+    // a low table with a bowl of gold fruit
+    paint(g, P2(q => q.rect(500, 1215, 200, 22)), WOOD, WOOD_D, 4); paint(g, P2(q => q.rect(515, 1237, 14, 13)), WOOD_D, null); paint(g, P2(q => q.rect(671, 1237, 14, 13)), WOOD_D, null);
+    paint(g, P2(q => { q.moveTo(560, 1215); q.quadraticCurveTo(600, 1250, 640, 1215); q.closePath(); }), AZUR, AZUR_D, 4);
+    for (let k = 0; k < 4; k++) { const fx = 575 + k * 17, fy = 1205 - (k % 2) * 8; leaf(g, P2(q => q.arc(fx, fy, 9, 0, TAU)), [fx - 9, fy - 9, 18, 18], { lw: 1.4 }); gpush(fx, fy, 40, .8); }
+    carpet(g, FLOOR, VERM, R);
+    const lamp = qandil(g, 420, 880, 0);
+    return { lamps: [lamp], origin: [780, 950], anim() {} };
+  },
+  street(g, R, av) {
+    sky(g, R, ULTRA, 16, av);
+    crescent(g, 900, 700, 44, -.5);
+    const houses = [[110, 260, 380, ROSE, ROSE_D], [360, 240, 300, LILAC_L, LILAC], [620, 260, 420, '#efe2cc', '#cdbb9c'], [900, 300, 340, AZUR_L, AZUR]];
+    for (const [x, w, h, c, r] of houses) { paint(g, P2(q => q.rect(x - w / 2, FLOOR - h, w, h)), c, r, 12);
+      const d = P2(q => archPath(q, x, FLOOR, 70, 130)); paint(g, d, WOOD, WOOD_D, 6); leafCord(g, d, 4);
+      for (const sx of [-1, 1]) { const wx = x + sx * w * .28, wy = FLOOR - h * .62; leaf(g, P2(q => archPath(q, wx, wy, 34, 60)), [wx - 17, wy - 60, 34, 60], { lw: 1.6 }); } }
+    // an awning of a shop
+    paint(g, P2(q => { q.moveTo(470, 1010); q.lineTo(770, 1010); q.lineTo(800, 1070); q.lineTo(440, 1070); q.closePath(); }), VERM, VERM_D, 6);
+    for (let i = 0; i < 6; i++) paint(g, P2(q => q.rect(450 + i * 58, 1010, 26, 60)), WHITE, null, 0, 1.2);
+    palm(g, 1010, 1260, 300, -.2, R);
+    ground(g, FLOOR, '#c9b593', '#9a8566', R, false);
+    for (let k = 0; k < 60; k++) { const x = R() * W, y = FLOOR + 20 + R() * (H - FLOOR); g.strokeStyle = rgba(INK, .35); g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 22, 10, 0, 0, TAU); g.stroke(); }
+    return { lamps: [[620 - 260 * .28, FLOOR - 420 * .62 - 30], [620 + 260 * .28, FLOOR - 420 * .62 - 30]], origin: [900, 700], anim() {} };
+  },
+  orchard(g, R, av) {
+    sky(g, R, ULTRA, 22, av);
+    crescent(g, 840, 720, 50, -.4); cloud(g, 230, 800, 220);
+    const lamp = mosque(g, 540, 1100, .5);
+    for (const x of [60, 160, 920, 1020]) cypress(g, x, 1180, 280, 44);
+    ground(g, 1080, VERD, VERD_D, R);
+    fruitTree(g, 250, 1220, 90, R); fruitTree(g, 830, 1220, 90, R, false);
+    paint(g, P2(q => { q.moveTo(470, 1110); q.lineTo(610, 1110); q.lineTo(760, H); q.lineTo(320, H); q.closePath(); }), '#d9c7a8', '#b29f80', 8);
+    return { lamps: [lamp], origin: lamp, anim() {} };
+  },
+});
