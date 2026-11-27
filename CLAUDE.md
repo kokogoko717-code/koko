@@ -23,8 +23,7 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 
 Озвучку видео для YouTube-канала пользователя (через vidIQ) делай голосом ElevenLabs:
 
-- **voice_id:** `BE01v3e9mZOvL75SsISY`
-- **Имя:** Nataly Vershinina - Calm & Friendly (женский, русский, спокойный и дружелюбный)
+- **voice_id:** `XCV7OOxwKwPMAdSwpD4R` (выбран пользователем 27.11; прежний голос больше не использовать)
 
 Голос не меняй без просьбы пользователя.
 
@@ -32,7 +31,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 
 - Цель пользователя: **3 видео в день**, естественные, красивые, полезные; чтобы люди учились, подписывались и благодарили за урок.
 - Формат по решению пользователя: **шортс**, 1080×1920, русский язык.
-- **С 27.11 пользователь просит 3D-формат** («3-д формате, фон каждого видео разный, красивый»): стиль Lemo-Opuscar
+- **Стиль с 27.11 (вечер): «Алтын кол жазма» — Lemo-Opuscar Gilded Illumination**, движок `shorts-gold/engine`
+  (`gold_scene` в content.json: garden, desert, mountains, sea, city — не повторять в один день). Сборка:
+  `sh shorts-gold/engine/build.sh shorts-gold/<slug>` (~3 мин). Пользователь одобрил стиль («Да нравится», 27.11). Все новые шортсы — в этом стиле; 3D — запасной.
+- Ранее (27.11) пользователь просил 3D-формат** («3-д формате, фон каждого видео разный, красивый»): стиль Lemo-Opuscar
   **Low-poly Isometric Island**, движок `shorts3d/engine` (сцены `scene3d`: oasis, island, garden, snow, dawn — у каждого
   видео своя сцена, не повторять подряд). Сборка: `sh shorts3d/engine/build.sh shorts3d/<slug>` (~30 мин рендера на CPU).
   Старый 2D-движок `shorts/engine` (Firefly Pointillism) — запасной.

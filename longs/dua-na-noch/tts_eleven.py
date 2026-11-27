@@ -9,7 +9,7 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import script as S
 
-VOICE = 'BE01v3e9mZOvL75SsISY'            # Nataly Vershinina - Calm & Friendly
+VOICE = 'XCV7OOxwKwPMAdSwpD4R'            # голос, выбранный пользователем 27.11 (замена прежнего)
 MODEL = 'eleven_multilingual_v2'
 SETTINGS = dict(stability=0.62, similarity_boost=0.8, style=0.1, use_speaker_boost=True, speed=0.9)
 OUT = os.path.join(HERE, 'voice')
