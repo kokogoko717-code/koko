@@ -1,0 +1,11 @@
+Шортс istigfar — материалы третьих сторон
+
+Голос: ElevenLabs, голос «Nataly Vershinina – Calm & Friendly» (voice_id BE01v3e9mZOvL75SsISY), модель eleven_multilingual_v2.
+  Синтезированная речь, создана через аккаунт владельца канала; условия использования — ElevenLabs Terms of Service.
+Шрифты:
+  Amiri (арабский текст из точек, знак ﷺ) — Khaled Hosny, SIL Open Font License 1.1 (github.com/google/fonts/tree/main/ofl/amiri)
+  Lora, Lora Italic (субтитры) — Cyreal, SIL Open Font License 1.1 (github.com/google/fonts/tree/main/ofl/lora)
+Стиль и движок частиц: Lemo-Opuscar, стиль Firefly Pointillism (github.com/lemomo-ai/lemo-opuscar), см. его LICENSE.
+Звук: вся атмосфера (сверчки, воздух, ветер, шелест) синтезирована процедурно в mix.py; музыки нет.
+
+Источник: аль-Бухари 6307. Арабский текст, транскрипцию и перевод стоит сверить знающему человеку.
