@@ -37,3 +37,5 @@ shorts-gold/*/scenes.js
 shorts-gold/*/film.js
 !shorts-gold/engine/*
 !shorts-gold/engine/fonts/
+shorts-gold/*/people.js
+!shorts-gold/engine/people.js
