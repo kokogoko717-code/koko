@@ -127,6 +127,7 @@ function foot(g, f, p) { if (p.hy < 40 && !p.rot) return; const q = P2(o => o.el
 // props held in a hand
 function drawProp(g, kind, at, t) {
   const [x, y] = at;
+  if (kind === 'stone') { const p = P2(q => { q.moveTo(x - 26, y + 4); q.quadraticCurveTo(x - 30, y - 30, x + 2, y - 34); q.quadraticCurveTo(x + 34, y - 30, x + 28, y + 4); q.closePath(); }); paint(g, p, ASH, ASH_D, 6); hiLine(g, [[x - 14, y - 22], [x, y - 28]], 1.6, .6); maskErase(g, p); }
   if (kind === 'coin') { const r = 13; leaf(g, P2(q => q.arc(x + 4, y - 6, r, 0, TAU)), [x - r, y - r - 6, 2 * r + 8, 2 * r], { lw: 1.6, rimW: 2 }); gpush(x, y - 6, 60, 1.2); }
   if (kind === 'bread') { const p = P2(q => q.ellipse(x + 10, y - 4, 26, 15, -.2, 0, TAU)); paint(g, p, '#d9a25e', '#9a6424', 6); triad(g, x + 6, y - 8, 1.6, .8); maskErase(g, p); }
   if (kind === 'book') { const p = P2(q => { q.moveTo(x - 30, y - 6); q.lineTo(x, y + 4); q.lineTo(x + 30, y - 6); q.lineTo(x + 30, y - 26); q.lineTo(x, y - 16); q.lineTo(x - 30, y - 26); q.closePath(); });

@@ -100,11 +100,11 @@ function makeLines() {
   AR.forEach((line, i) => {
     const y = L.top + i * L.LH, c = cnv(W, L.LH + 60), oy = y - (L.LH + 60) / 2;
     const alpha = cnv(W, c.height), a = alpha.getContext('2d');
-    a.font = `700 ${L.fs}px Amiri`; a.textAlign = 'center'; a.textBaseline = 'middle'; a.direction = 'rtl'; a.fillStyle = '#fff'; a.fillText(line, W / 2, c.height / 2 + 6);
+    a.font = `700 ${Math.round(L.fs * .9)}px Naskh`; a.textAlign = 'center'; a.textBaseline = 'alphabetic'; a.direction = 'rtl'; a.fillStyle = '#fff'; a.fillText(line, W / 2, c.height / 2 + L.fs * .3);
     const wd = a.measureText(line).width;
     const mk = (kind, dim) => { const cc = cnv(W, c.height), g = cc.getContext('2d');
-      g.font = a.font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.lineJoin = 'round';
-      g.strokeStyle = INK; g.lineWidth = 6; g.strokeText(line, W / 2, c.height / 2 + 6);
+      g.font = a.font; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'rtl'; g.lineJoin = 'round';
+      g.strokeStyle = INK; g.lineWidth = 6; g.strokeText(line, W / 2, c.height / 2 + L.fs * .3);
       const t = cnv(W, c.height), tg = t.getContext('2d');
       if (kind === 'bole') { tg.fillStyle = BOLE; tg.fillRect(0, 0, W, c.height); }
       else { DIM = dim; tg.setTransform(1, 0, 0, 1, 0, -oy); tg.fillStyle = goldPat(tg); tg.fillRect(0, oy, W, c.height); leafSquares(tg, [0, oy, W, c.height], dim, .35);
@@ -230,7 +230,7 @@ function bake(drawFn, dim, maskCanvas) {
 (async () => {
   TL = await (await fetch('timeline.json')).json(); CT = await (await fetch('content.json')).json();
   DUR = TL.DUR; AR = CT.page.ar_v || CT.page.ar; SCN = CT.gold_scene || 'garden';
-  await Promise.all(['700 104px Amiri', '45px Amiri', '600 45px Lora', 'italic 38px LoraI'].map(f => document.fonts.load(f)));
+  await Promise.all(['700 94px Naskh', '45px Amiri', '600 45px Lora', 'italic 38px LoraI'].map(f => document.fonts.load(f)));
   GOLDC = makeGold(); GOLDF = makeGoldFine(512, 3, 1); GOLDFF = makeGoldFine(1024, 9, 1.6); SPKC = makeSpk(); GRAINC = makeGrain();
   const L = arLayout(), avoid = [[CART.x0 - 90, CART.y0 - 30, CART.x1 + 90, L.y1 + 40]];
   const seed = [...(CT.src || SCN)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, 7);
