@@ -64,7 +64,7 @@ function flashes(M, lights, pts) {
 }
 
 // ---------------------------------------------------------------- layout of the Arabic
-function arLayout() { const n = AR.length, LH = n > 2 ? 138 : 158, fs = n > 2 ? 92 : 104, top = CART.y0 + 84; return { n, LH, fs, top, y1: top + LH * (n - 1) + fs * .62 + 56 }; }
+function arLayout() { const n = AR.length, LH = n > 3 ? 112 : n > 2 ? 138 : 158, fs = n > 3 ? 84 : n > 2 ? 92 : 104, top = CART.y0 + 84; return { n, LH, fs, top, y1: top + LH * (n - 1) + fs * .62 + 56 }; }
 // the illuminated cartouche (screen space, static): lapis field, gold frame, vermilion rule with white-lead pearls, gold ansae
 function drawCartouche(g, dim) {
   const L = arLayout(), x0 = CART.x0, x1 = CART.x1, y0 = CART.y0, y1 = L.y1, cy = (y0 + y1) / 2;
@@ -100,7 +100,7 @@ function makeLines() {
   AR.forEach((line, i) => {
     const y = L.top + i * L.LH, c = cnv(W, L.LH + 60), oy = y - (L.LH + 60) / 2;
     const alpha = cnv(W, c.height), a = alpha.getContext('2d');
-    a.font = `700 ${Math.round(L.fs * .9)}px Naskh`; a.textAlign = 'center'; a.textBaseline = 'alphabetic'; a.direction = 'rtl'; a.fillStyle = '#fff'; a.fillText(line, W / 2, c.height / 2 + L.fs * .3);
+    let fsz = Math.round(L.fs * .9); a.font = `700 ${fsz}px Naskh`; while (a.measureText(line).width > 780 && fsz > 50) { fsz -= 2; a.font = `700 ${fsz}px Naskh`; } a.textAlign = 'center'; a.textBaseline = 'alphabetic'; a.direction = 'rtl'; a.fillStyle = '#fff'; a.fillText(line, W / 2, c.height / 2 + L.fs * .3);
     const wd = a.measureText(line).width;
     const mk = (kind, dim) => { const cc = cnv(W, c.height), g = cc.getContext('2d');
       g.font = a.font; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'rtl'; g.lineJoin = 'round';
