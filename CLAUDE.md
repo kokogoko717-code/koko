@@ -48,6 +48,7 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 - **Стиль с 27.11 (вечер): «Алтын кол жазма» — Lemo-Opuscar Gilded Illumination**, движок `shorts-gold/engine`
   (`gold_scene` в content.json: garden, desert, mountains, sea, city — не повторять в один день). Сборка:
   `sh shorts-gold/engine/build.sh shorts-gold/<slug>` (~3 мин). Пользователь одобрил стиль («Да нравится», 27.11). Все новые шортсы — в этом стиле; 3D — запасной.
+- **Стиль подтверждён 30.11** (пользователь ответил ❤️ на превью яркого «Алтын кол жазма»): остаёмся в этом стиле, ElevenLabs-видео не делаем, пока не попросит.
 - **Яркий фон (просьба пользователя 30.11):** в shorts-gold по умолчанию дневное голубое небо и золото светится сразу (`BRIGHT`); ночное небо — только если в content.json `"night": true` (например, дуа перед сном).
 - Ранее (27.11) пользователь просил 3D-формат** («3-д формате, фон каждого видео разный, красивый»): стиль Lemo-Opuscar
   **Low-poly Isometric Island**, движок `shorts3d/engine` (сцены `scene3d`: oasis, island, garden, snow, dawn — у каждого
