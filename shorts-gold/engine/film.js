@@ -161,7 +161,7 @@ const fontOf = (kind, sc) => kind === 'tr' ? `italic ${Math.round(38 * sc)}px Lo
 
 // ---------------------------------------------------------------- timing of the light
 let FLASH = [], GATHER, TOUCH, READS = [];
-function litAt(t) { return ss(seg(t, TOUCH, TOUCH + 1.6)); }
+function litAt(t) { const u = ss(seg(t, TOUCH, TOUCH + 1.6)); return BRIGHT ? .7 + .3 * u : u; }
 function lightsAt(t) {
   const Ls = [], fl = .85 + .15 * Math.sin(t * 9.1) * Math.sin(t * 5.3);
   for (const l of SC.lamps) Ls.push({ type: 'r', x: l[0], y: l[1], r: 230, a: .9 * fl });
@@ -216,7 +216,7 @@ function render(t) {
   ctx.setTransform(M); ctx.globalCompositeOperation = 'lighter';
   for (const l of SC.lamps) { const fl = .85 + .15 * Math.sin(t * 9.1), rg = ctx.createRadialGradient(l[0], l[1], 0, l[0], l[1], 60); rg.addColorStop(0, `rgba(255,224,150,${.55 * fl})`); rg.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(l[0], l[1], 60, 0, TAU); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over'; ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const v = ctx.createRadialGradient(W / 2, H * .45, H * .4, W / 2, H / 2, H * .9); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(12,14,46,.35)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(W / 2, H * .45, H * .4, W / 2, H / 2, H * .9); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, BRIGHT ? 'rgba(40,30,10,.12)' : 'rgba(12,14,46,.35)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   drawScroll(ctx, t);
   if (t > DUR - 1.6) { ctx.fillStyle = `rgba(10,14,48,${ss(seg(t, DUR - 1.6, DUR - .1))})`; ctx.fillRect(0, 0, W, H); }
 }
@@ -229,7 +229,7 @@ function bake(drawFn, dim, maskCanvas) {
 }
 (async () => {
   TL = await (await fetch('timeline.json')).json(); CT = await (await fetch('content.json')).json();
-  DUR = TL.DUR; AR = CT.page.ar_v || CT.page.ar; SCN = CT.gold_scene || 'garden';
+  DUR = TL.DUR; AR = CT.page.ar_v || CT.page.ar; SCN = CT.gold_scene || 'garden'; BRIGHT = !CT.night;
   await Promise.all(['700 94px Naskh', '45px Amiri', '600 45px Lora', 'italic 38px LoraI'].map(f => document.fonts.load(f)));
   GOLDC = makeGold(); GOLDF = makeGoldFine(512, 3, 1); GOLDFF = makeGoldFine(1024, 9, 1.6); SPKC = makeSpk(); GRAINC = makeGrain();
   const L = arLayout(), avoid = [[CART.x0 - 90, CART.y0 - 30, CART.x1 + 90, L.y1 + 40]];

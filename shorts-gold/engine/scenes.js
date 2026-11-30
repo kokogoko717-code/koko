@@ -12,10 +12,12 @@ function crescent(g, x, y, r, rot = -.5) {
 }
 function goldStar(g, x, y, r, n = 8) { const p = P2(q => star8(q, x, y, r, .45, 0, n)); leaf(g, p, [x - r, y - r, 2 * r, 2 * r], { lw: 1.6, rimW: 2 }); gpush(x, y, r * 4, .9); }
 
+let BRIGHT = true;   // day sky (the user asked for bright backgrounds); content.json "night": true keeps the deep ultramarine
 function sky(g, R, col, nStars, avoid) {
+  if (BRIGHT) { col = '#4f8fd0'; nStars = Math.round(nStars / 3); }
   g.fillStyle = col; g.fillRect(-100, -100, W + 200, SKY_BOT + 300);
-  // granular pigment, a little lighter toward the horizon (flat bands, not a gradient that models form)
-  for (let k = 0; k < 4; k++) { g.fillStyle = rgba('#5a78d0', .05 + .03 * k); g.fillRect(-100, 620 + k * 120, W + 200, SKY_BOT + 300); }
+  // flat bands, lighter toward the horizon (not a gradient that models form)
+  for (let k = 0; k < 4; k++) { g.fillStyle = BRIGHT ? rgba('#cfe6f5', .14 + .1 * k) : rgba('#5a78d0', .05 + .03 * k); g.fillRect(-100, 620 + k * 120, W + 200, SKY_BOT + 300); }
   let n = 0, tries = 0;
   while (n < nStars && tries++ < 4000) {
     const x = 40 + R() * (W - 80), y = 60 + R() * 980, r = 7 + R() * R() * 16;
