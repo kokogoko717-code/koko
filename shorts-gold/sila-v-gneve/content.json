@@ -2,10 +2,12 @@
  "gold_scene": "city",
  "scene": "city",
  "hook": {
-  "sub": "Кто по-настоящему сильный? Ответ Пророка ﷺ удивляет."
+  "sub": "Кто по-настоящему сильный? Ответ Пророка ﷺ удивляет.",
+  "en": "Who is truly strong? The Prophet ﷺ's answer may surprise you."
  },
  "intro": {
-  "sub": "Пророк ﷺ сказал:"
+  "sub": "Пророк ﷺ сказал:",
+  "en": "The Prophet ﷺ said:"
  },
  "page": {
   "ar": [
@@ -18,21 +20,26 @@
   ],
   "tr": "Ляйса-ш-шадиду би-с-сура‘а, иннама-ш-шадиду-ллязи ямлику нафсаху ‘инда-ль-гадаб",
   "tr_say": "Ляйсаш шадиду бис сураа, иннамаш шадидуллязи ямлику нафсаху индаль гадаб.",
-  "ru": "Не тот силён, кто одолевает других в борьбе, а силён тот, кто владеет собой в гневе."
+  "ru": "Не тот силён, кто одолевает других в борьбе, а силён тот, кто владеет собой в гневе.",
+  "tr_en": "Laysa ash-shadidu bis-sur'ah, innama ash-shadidu alladhi yamliku nafsahu 'inda al-ghadab",
+  "en": "The strong is not the one who overcomes people by his strength, but the strong is the one who controls himself while in anger."
  },
  "reps": 1,
  "src": "аль-Бухари 6114, Муслим 2609",
  "advice": [
   {
-   "sub": "Разгневался — скажи: «А‘узу билляхи мина-ш-шайтани-р-раджим» (аль-Бухари 3282)."
+   "sub": "Разгневался — скажи: «А‘узу билляхи мина-ш-шайтани-р-раджим» (аль-Бухари 3282).",
+   "en": "When angry, say: “A'udhu billahi min ash-shaytan ir-rajim” (al-Bukhari 3282)."
   },
   {
-   "sub": "Если стоишь — сядь (Абу Дауд 4782)."
+   "sub": "Если стоишь — сядь (Абу Дауд 4782).",
+   "en": "If you are standing, sit down (Abu Dawud 4782)."
   }
  ],
  "cta": [
   {
-   "sub": "Подпишись и напиши «Иншааллах», если сегодня сдержишь гнев."
+   "sub": "Подпишись и напиши «Иншааллах», если сегодня сдержишь гнев.",
+   "en": "Subscribe and write “In sha Allah” if you will hold back your anger today."
   }
  ],
  "shots": [
@@ -177,5 +184,7 @@
     }
    ]
   }
- ]
+ ],
+ "en_title": "Who Is Truly Strong? — Hadith of the Prophet ﷺ about Anger",
+ "en_desc": "The Prophet ﷺ said: “The strong is not the one who overcomes people by his strength, but the strong is the one who controls himself while in anger.” (al-Bukhari 6114, Muslim 2609)\n\nWhen angry: say “A'udhu billahi min ash-shaytan ir-rajim” (al-Bukhari 3282); if you are standing, sit down (Abu Dawud 4782).\n\nWrite “In sha Allah” if you will hold back your anger today 🤲\n#shorts #hadith #islam #sunnah"
 }

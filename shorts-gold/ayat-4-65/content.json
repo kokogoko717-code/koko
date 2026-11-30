@@ -2,10 +2,12 @@
  "gold_scene": "mountains",
  "scene": "mosque",
  "hook": {
-  "sub": "В этом аяте Аллах клянётся — послушай, о чём."
+  "sub": "В этом аяте Аллах клянётся — послушай, о чём.",
+  "en": "In this verse Allah swears an oath — listen to what He says."
  },
  "intro": {
-  "sub": "Аллах говорит в Коране:"
+  "sub": "Аллах говорит в Коране:",
+  "en": "Allah says in the Quran:"
  },
  "page": {
   "ar": [
@@ -19,21 +21,26 @@
   ],
   "tr": "Фа-ля ва раббика ля ю’минуна хатта юхаккимука фима шаджара байнахум, сумма ля яджиду фи анфусихим хараджан мимма кадайта ва юсаллиму таслима",
   "tr_say": "Фаля ва раббика ля юминуна хатта юхаккимука фима шаджара байнахум, сумма ля яджиду фи анфусихим хараджан мимма кадайта ва юсаллиму таслима.",
-  "ru": "Но нет — клянусь твоим Господом! — они не уверуют, пока не изберут тебя судьёй во всех спорах, которые возникают между ними, не перестанут испытывать стеснение от твоего решения и не подчинятся полностью."
+  "ru": "Но нет — клянусь твоим Господом! — они не уверуют, пока не изберут тебя судьёй во всех спорах, которые возникают между ними, не перестанут испытывать стеснение от твоего решения и не подчинятся полностью.",
+  "tr_en": "Fa la wa rabbika la yu'minuna hatta yuhakkimuka fima shajara baynahum, thumma la yajidu fi anfusihim harajan mimma qadayta wa yusallimu taslima",
+  "en": "But no, by your Lord, they will not [truly] believe until they make you judge concerning that over which they dispute among themselves and then find within themselves no discomfort from what you have judged and submit in [full, willing] submission."
  },
  "reps": 1,
  "src": "Коран, сура «ан-Ниса», 4:65 (перевод смыслов Э. Кулиева)",
  "advice": [
   {
-   "sub": "Сверяй свои желания с Кораном и Сунной, а не наоборот."
+   "sub": "Сверяй свои желания с Кораном и Сунной, а не наоборот.",
+   "en": "Measure your desires by the Quran and the Sunnah, not the other way around."
   },
   {
-   "sub": "Если сердцу трудно принять решение Аллаха — проси у Него помощи."
+   "sub": "Если сердцу трудно принять решение Аллаха — проси у Него помощи.",
+   "en": "If your heart finds Allah's decision hard to accept, ask Him for help."
   }
  ],
  "cta": [
   {
-   "sub": "Подпишись и напиши «Сами‘на ва ата‘на» — «Слушаем и повинуемся»."
+   "sub": "Подпишись и напиши «Сами‘на ва ата‘на» — «Слушаем и повинуемся».",
+   "en": "Subscribe and write “Sami'na wa ata'na” — “We hear and we obey.”"
   }
  ],
  "shots": [
@@ -109,5 +116,7 @@
     }
    ]
   }
- ]
+ ],
+ "en_title": "Allah Swears: They Will Not Believe Until… — Quran 4:65",
+ "en_desc": "“But no, by your Lord, they will not [truly] believe until they make you judge concerning that over which they dispute among themselves and then find within themselves no discomfort from what you have judged and submit in [full, willing] submission.” (Quran, an-Nisa 4:65, Sahih International)\n\nMeasure your desires by the Quran and the Sunnah, not the other way around.\n\nWrite “Sami'na wa ata'na” — “We hear and we obey” 🤲\n#shorts #quran #islam #iman"
 }

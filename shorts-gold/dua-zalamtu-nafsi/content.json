@@ -2,10 +2,12 @@
  "gold_scene": "sea",
  "scene": "lake",
  "hook": {
-  "sub": "Дуа о прощении, которой Пророк ﷺ учил читать в намазе."
+  "sub": "Дуа о прощении, которой Пророк ﷺ учил читать в намазе.",
+  "en": "A dua for forgiveness that the Prophet ﷺ taught to say in prayer."
  },
  "intro": {
-  "sub": "Пророк ﷺ научил говорить:"
+  "sub": "Пророк ﷺ научил говорить:",
+  "en": "The Prophet ﷺ taught us to say:"
  },
  "page": {
   "ar": [
@@ -19,13 +21,16 @@
   ],
   "tr": "Аллахумма инни залямту нафси зульман касиран, ва ля яғфиру-з-зунуба илля Анта, фа-ғфир ли мағфиратан мин ‘индика, ва-рхамни, иннака Анта-ль-Ғафуру-р-Рахим",
   "tr_say": "Аллахумма инни залямту нафси зульман касиран, ва ля ягфируз зунуба илля Анта, фагфир ли магфиратан мин индика, вархамни, иннака Антал Гафурур Рахим.",
-  "ru": "О Аллах, я много поступал несправедливо по отношению к себе, а грехи не прощает никто, кроме Тебя. Прости же меня прощением от Тебя и помилуй меня, ведь Ты — Прощающий, Милосердный."
+  "ru": "О Аллах, я много поступал несправедливо по отношению к себе, а грехи не прощает никто, кроме Тебя. Прости же меня прощением от Тебя и помилуй меня, ведь Ты — Прощающий, Милосердный.",
+  "tr_en": "Allahumma inni zalamtu nafsi zulman kathiran, wa la yaghfiru adh-dhunuba illa Ant, faghfir li maghfiratan min 'indik, warhamni, innaka Antal-Ghafurur-Rahim",
+  "en": "O Allah, I have greatly wronged myself, and none forgives sins except You. So grant me forgiveness from You and have mercy on me. Indeed, You are the Forgiving, the Merciful."
  },
  "reps": 1,
  "src": "аль-Бухари 834, Муслим 2705",
  "cta": [
   {
-   "sub": "Подпишись и напиши «Астагфируллах»."
+   "sub": "Подпишись и напиши «Астагфируллах».",
+   "en": "Subscribe and write “Astaghfirullah”."
   }
  ],
  "shots": [
@@ -90,5 +95,7 @@
     }
    ]
   }
- ]
+ ],
+ "en_title": "Dua for Forgiveness from the Prayer — Allahumma inni zalamtu nafsi 🤲",
+ "en_desc": "A dua for forgiveness that the Prophet ﷺ taught to say in prayer:\n\n“O Allah, I have greatly wronged myself, and none forgives sins except You. So grant me forgiveness from You and have mercy on me. Indeed, You are the Forgiving, the Merciful.” (al-Bukhari 834, Muslim 2705)\n\nWrite “Astaghfirullah” 🤲\n#shorts #dua #istighfar #islam"
 }

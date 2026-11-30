@@ -16,4 +16,5 @@ cd "$LIB"
 node core/render/video.mjs "$PROJ" --fps 24 --size 1080x1920 --workers ${WORKERS:-3} --out "$PROJ/out/video.mp4"
 sh core/render/mux.sh "$PROJ/out/video.mp4" "$PROJ/out/mix.wav" "$PROJ/$NAME.mp4" 24 0
 ffmpeg -v error -y -ss 12 -i "$PROJ/$NAME.mp4" -frames:v 1 -q:v 3 "$PROJ/poster.jpg"
+[ -n "$(grep -l "\"en\"" "$PROJ/content.json")" ] && python3 "$SH/srt_en.py" "$PROJ" || true
 echo "done: $PROJ/$NAME.mp4"
