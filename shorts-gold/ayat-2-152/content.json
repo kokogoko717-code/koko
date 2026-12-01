@@ -1,0 +1,125 @@
+{
+ "gold_scene": "mountains",
+ "scene": "meadow",
+ "hook": {
+  "sub": "Хочешь, чтобы Аллах помнил о тебе? Он Сам сказал, как."
+ },
+ "intro": {
+  "sub": "Аллах говорит в Коране:"
+ },
+ "page": {
+  "ar": [
+   "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ"
+  ],
+  "ar_v": [
+   "فَاذْكُرُونِي أَذْكُرْكُمْ",
+   "وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ"
+  ],
+  "tr": "Фазкуруни азкуркум, ва-шкуру ли ва ля такфурун",
+  "tr_say": "Фазкуруни азкуркум, вашкуру ли ва ля такфурун.",
+  "ru": "Помните же Меня, и Я буду помнить вас. Благодарите Меня и не будьте неблагодарны Мне."
+ },
+ "reps": 2,
+ "src": "Коран, сура «аль-Бакара», 2:152 (перевод смыслов Э. Кулиева)",
+ "cta": [
+  {
+   "sub": "Подпишись и напиши «Альхамдулиллях» — за что ты благодарен сегодня?"
+  }
+ ],
+ "shots": [
+  {
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 480,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#2f6b3a",
+     "cloak": "#c8321f",
+     "keys": [
+      [
+       0,
+       "walk"
+      ],
+      [
+       "h1+2",
+       "look"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "mountains",
+   "people": []
+  },
+  {
+   "from": "d1_0_tr#2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 400,
+     "dir": 1,
+     "robe": "#3f8f7a",
+     "cloak": "#c8321f",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 640,
+     "dir": -1,
+     "robe": "#3d7fa6",
+     "cloak": "#a596c4",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Do you want Allah to remember you? He Himself told us how.",
+   "intro": "Allah says in the Quran:",
+   "translit": "Fadhkuruni adhkurkum, washkuru li wa la takfurun",
+   "meaning": "So remember Me; I will remember you. And be grateful to Me and do not deny Me.",
+   "cta": [
+    "Subscribe and write “Alhamdulillah” — what are you grateful for today?"
+   ],
+   "title": "Remember Me, I Will Remember You — Quran 2:152",
+   "desc": "“So remember Me; I will remember you. And be grateful to Me and do not deny Me.” (Quran, al-Baqarah 2:152, Sahih International)\n\nWrite “Alhamdulillah” — what are you grateful for today? 🤲\n#shorts #quran #islam #dhikr"
+  }
+ }
+}

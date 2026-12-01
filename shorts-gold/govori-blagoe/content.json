@@ -1,0 +1,171 @@
+{
+ "gold_scene": "city",
+ "scene": "city",
+ "hook": {
+  "sub": "Одно правило, которое спасёт тебя от многих бед."
+ },
+ "intro": {
+  "sub": "Пророк ﷺ сказал:"
+ },
+ "page": {
+  "ar": [
+   "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ"
+  ],
+  "ar_v": [
+   "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ",
+   "وَالْيَوْمِ الْآخِرِ",
+   "فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ"
+  ],
+  "tr": "Ман кяна ю’мину би-Лляхи ва-ль-яуми-ль-ахыр, фа-ль-якуль хайран ау ли-ясмут",
+  "tr_say": "Ман кяна юмину биЛляхи валь яумиль ахыр, фальякуль хайран ау лиясмут.",
+  "ru": "Пусть тот, кто верует в Аллаха и в Последний день, говорит благое или молчит."
+ },
+ "reps": 1,
+ "src": "аль-Бухари 6018, Муслим 47",
+ "advice": [
+  {
+   "sub": "Прежде чем сказать — спроси себя: это благо?"
+  },
+  {
+   "sub": "Если нет — промолчи, как велел Пророк ﷺ."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись и напиши «Иншааллах», если сегодня будешь беречь язык."
+  }
+ ],
+ "shots": [
+  {
+   "place": "street",
+   "people": [
+    {
+     "kind": "man",
+     "x": 360,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "give"
+      ]
+     ]
+    },
+    {
+     "kind": "man",
+     "x": 720,
+     "dir": -1,
+     "robe": "#3f8f7a",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "look"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "si",
+   "place": "home",
+   "people": [
+    {
+     "kind": "elder",
+     "x": 360,
+     "dir": 1,
+     "robe": "#a596c4",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "give"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 640,
+     "dir": -1,
+     "robe": "#d97a8a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "stand"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "man",
+     "x": 520,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "street",
+   "people": [
+    {
+     "kind": "man",
+     "x": 380,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "hug"
+      ]
+     ]
+    },
+    {
+     "kind": "man",
+     "x": 680,
+     "dir": -1,
+     "robe": "#3f8f7a",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "hug"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "One rule that will save you from many troubles.",
+   "intro": "The Prophet ﷺ said:",
+   "translit": "Man kana yu'minu billahi wal-yawmil-akhir, falyaqul khayran aw liyasmut",
+   "meaning": "Whoever believes in Allah and the Last Day should speak good or keep silent.",
+   "advice": [
+    "Before you speak, ask yourself: is this good?",
+    "If not, stay silent, as the Prophet ﷺ taught."
+   ],
+   "cta": [
+    "Subscribe and write “In sha Allah” if you will guard your tongue today."
+   ],
+   "title": "Speak Good or Stay Silent — Hadith of the Prophet ﷺ",
+   "desc": "The Prophet ﷺ said: “Whoever believes in Allah and the Last Day should speak good or keep silent.” (al-Bukhari 6018, Muslim 47)\n\nBefore you speak, ask yourself: is this good? If not, stay silent.\n\nWrite “In sha Allah” if you will guard your tongue today 🤲\n#shorts #hadith #islam #sunnah"
+  }
+ }
+}

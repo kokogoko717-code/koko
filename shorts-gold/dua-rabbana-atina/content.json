@@ -1,0 +1,125 @@
+{
+ "gold_scene": "desert",
+ "scene": "dunes",
+ "hook": {
+  "sub": "Эту дуа Пророк ﷺ говорил чаще всех других."
+ },
+ "intro": {
+  "sub": "Анас рассказал: чаще всего Пророк ﷺ говорил:"
+ },
+ "page": {
+  "ar": [
+   "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+  ],
+  "ar_v": [
+   "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً",
+   "وَفِي الْآخِرَةِ حَسَنَةً",
+   "وَقِنَا عَذَابَ النَّارِ"
+  ],
+  "tr": "Раббана атина фи-д-дунья хасанатан ва фи-ль-ахырати хасанатан ва кына ‘азаба-н-нар",
+  "tr_say": "Раббана атина фид дунья хасанатан ва филь ахырати хасанатан ва кына азабан нар.",
+  "ru": "Господь наш! Одари нас в этом мире добром и в Последней жизни добром и защити нас от мучений в Огне."
+ },
+ "reps": 2,
+ "src": "Коран 2:201 (перевод смыслов Э. Кулиева); аль-Бухари 6389",
+ "cta": [
+  {
+   "sub": "Подпишись и напиши «Амин»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "home",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       "h1+1.5",
+       "dua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "dua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr#2",
+   "place": "desert",
+   "people": []
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "elder",
+     "x": 360,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#a596c4",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 560,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#d97a8a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "The Prophet ﷺ made this dua more than any other.",
+   "intro": "Anas said: the dua the Prophet ﷺ made most often was:",
+   "translit": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",
+   "meaning": "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.",
+   "cta": [
+    "Subscribe and write “Ameen”."
+   ],
+   "title": "The Dua the Prophet ﷺ Made Most Often — Rabbana atina 🤲",
+   "desc": "Anas said: the dua the Prophet ﷺ made most often was (al-Bukhari 6389):\n\n“Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.” (Quran 2:201, Sahih International)\n\nWrite “Ameen” 🤲\n#shorts #dua #quran #islam"
+  }
+ }
+}
