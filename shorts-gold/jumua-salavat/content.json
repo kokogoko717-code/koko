@@ -1,0 +1,219 @@
+{
+ "gold_scene": "city",
+ "scene": "mosque",
+ "hook": {
+  "sub": "Джума мубарак! Сегодня лучший день недели — не упусти его."
+ },
+ "intro": {
+  "sub": "Пророк ﷺ сказал о пятнице:"
+ },
+ "page": {
+  "ar": [
+   "فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ"
+  ],
+  "ar_v": [
+   "فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ",
+   "فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ"
+  ],
+  "tr": "Фа-аксиру ‘аляййа мина-с-саляти фих, фа-инна саляткум ма‘рудатун ‘аляййа",
+  "tr_say": "Фааксиру аляййа минас саляти фих, фаинна саляткум марудатун аляййа.",
+  "ru": "Умножайте в этот день благословения мне, ведь ваши благословения будут представлены мне."
+ },
+ "reps": 1,
+ "src": "Абу Дауд 1047",
+ "advice": [
+  {
+   "sub": "Скажи сегодня как можно больше: «Аллахумма салли ‘аля Мухаммадин ва ‘аля али Мухаммад»."
+  },
+  {
+   "sub": "Пусть твоё сердце будет благодарным — Альхамдулиллях за ещё одну пятницу."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Джума мубарак! Подпишись на «Путь к Раю» и напиши салават в комментариях."
+  }
+ ],
+ "shots": [
+  {
+   "place": "street",
+   "people": [
+    {
+     "kind": "man",
+     "x": 340,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 520,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 760,
+     "dir": -1,
+     "robe": "#efe2cc",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "hug"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "si",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 720,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a1",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 380,
+     "dir": 1,
+     "robe": "#3f8f7a",
+     "cloak": "#c8321f",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 630,
+     "dir": -1,
+     "robe": "#d97a8a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "hug"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 380,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 560,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Jumu'ah Mubarak! Today is the best day of the week — don't miss it.",
+   "intro": "The Prophet ﷺ said about Friday:",
+   "translit": "Fa-akthiru 'alayya minas-salati fih, fa-inna salatakum ma'rudatun 'alayya",
+   "meaning": "So invoke blessings upon me abundantly on that day, for your blessings will be presented to me.",
+   "advice": [
+    "Say as much as you can today: “Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad”.",
+    "Let your heart be grateful — Alhamdulillah for another Friday."
+   ],
+   "cta": [
+    "Jumu'ah Mubarak! Subscribe to “Path to Paradise” and write salawat in the comments."
+   ],
+   "title": "Jumu'ah Mubarak — Send Salawat on the Prophet ﷺ Today",
+   "desc": "The Prophet ﷺ said about Friday: “So invoke blessings upon me abundantly on that day, for your blessings will be presented to me.” (Abu Dawud 1047)\n\nSay today: “Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad”.\n\nJumu'ah Mubarak 🤲\n#shorts #jummah #salawat #islam"
+  }
+ }
+}
