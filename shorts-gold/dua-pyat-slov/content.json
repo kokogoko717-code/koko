@@ -1,0 +1,202 @@
+{
+ "gold_scene": "garden",
+ "scene": "meadow",
+ "hook": {
+  "sub": "Пять слов, которые собирают для тебя и этот мир, и Последний."
+ },
+ "intro": {
+  "sub": "Пророк ﷺ учил новых мусульман говорить:"
+ },
+ "page": {
+  "ar": [
+   "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي"
+  ],
+  "ar_v": [
+   "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي",
+   "وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي"
+  ],
+  "tr": "Аллахумма-гфир ли, ва-рхамни, ва-хдини, ва ‘афини, ва-рзукни",
+  "tr_say": "Аллахуммагфир ли, вархамни, вахдини, ва афини, варзукни.",
+  "ru": "О Аллах, прости меня, помилуй меня, наставь меня на прямой путь, даруй мне благополучие и надели меня уделом."
+ },
+ "reps": 1,
+ "src": "Муслим 2697",
+ "advice": [
+  {
+   "sub": "Пророк ﷺ сказал: «Эти слова соберут для тебя и этот мир, и Последний»."
+  },
+  {
+   "sub": "Выучи их сегодня — это займёт одну минуту."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Амин»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "street",
+   "people": [
+    {
+     "kind": "man",
+     "x": 380,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "walk"
+      ],
+      [
+       "h1+2",
+       "look"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 720,
+     "dir": -1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "stand"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "si",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "elder",
+     "x": 360,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "give"
+      ]
+     ]
+    },
+    {
+     "kind": "man",
+     "x": 700,
+     "dir": -1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a1",
+   "place": "garden",
+   "people": []
+  },
+  {
+   "from": "a2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 380,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "prop": "book",
+     "keys": [
+      [
+       0,
+       "read"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 640,
+     "dir": -1,
+     "robe": "#3d7fa6",
+     "cloak": "#a596c4",
+     "keys": [
+      [
+       0,
+       "kneel"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 460,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Five words that gather for you both this world and the Hereafter.",
+   "intro": "The Prophet ﷺ taught new Muslims to say:",
+   "translit": "Allahummaghfir li, warhamni, wahdini, wa 'afini, warzuqni",
+   "meaning": "O Allah, forgive me, have mercy on me, guide me, grant me well-being and provide for me.",
+   "advice": [
+    "The Prophet ﷺ said: “These will gather for you both your worldly life and your Hereafter.”",
+    "Learn them today — it takes one minute."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Ameen”."
+   ],
+   "title": "Five Words for This World and the Hereafter — Dua from Sahih Muslim 🤲",
+   "desc": "The Prophet ﷺ taught new Muslims to say: “O Allah, forgive me, have mercy on me, guide me, grant me well-being and provide for me.” He said: “These will gather for you both your worldly life and your Hereafter.” (Muslim 2697)\n\nWrite “Ameen” 🤲\n#shorts #dua #hadith #islam"
+  }
+ }
+}

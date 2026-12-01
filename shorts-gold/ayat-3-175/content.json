@@ -1,0 +1,154 @@
+{
+ "gold_scene": "mountains",
+ "scene": "meadow",
+ "hook": {
+  "sub": "Тебе страшно? Аллах объяснил, откуда этот страх."
+ },
+ "intro": {
+  "sub": "Аллах говорит в Коране:"
+ },
+ "page": {
+  "ar": [
+   "إِنَّمَا ذَٰلِكُمُ الشَّيْطَانُ يُخَوِّفُ أَوْلِيَاءَهُ فَلَا تَخَافُوهُمْ وَخَافُونِ إِن كُنتُم مُّؤْمِنِينَ"
+  ],
+  "ar_v": [
+   "إِنَّمَا ذَٰلِكُمُ الشَّيْطَانُ يُخَوِّفُ أَوْلِيَاءَهُ",
+   "فَلَا تَخَافُوهُمْ وَخَافُونِ",
+   "إِن كُنتُم مُّؤْمِنِينَ"
+  ],
+  "tr": "Иннама залику-ш-шайтану юхаввифу аулийа’ах, фа-ля тахафухум ва хафуни ин кунтум му’минин",
+  "tr_say": "Иннама залику ш-шайтану юхаввифу аулияах, фа ля тахафухум ва хафуни ин кунтум муъминин.",
+  "ru": "Это всего лишь сатана внушает вам страх перед своими помощниками. Не бойтесь их, а бойтесь Меня, если вы являетесь верующими."
+ },
+ "reps": 1,
+ "src": "Коран, сура «Али ‘Имран», 3:175 (перевод смыслов Э. Кулиева)",
+ "advice": [
+  {
+   "sub": "Когда страшно — вспомни, что всё в руках Аллаха."
+  },
+  {
+   "sub": "Скажи: «Хасбуна-Ллаху ва ни‘ма-ль-вакиль» — «Нам достаточно Аллаха» (Коран 3:173)."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Хасбуна-Ллах»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "mountains",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "y": 1280,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "look"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "garden",
+   "people": []
+  },
+  {
+   "from": "a1",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a2",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 460,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "dua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "man",
+     "x": 420,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 600,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#d97a8a",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Are you afraid? Allah explained where this fear comes from.",
+   "intro": "Allah says in the Quran:",
+   "translit": "Innama dhalikumush-shaytanu yukhawwifu awliya'ah, fa la takhafuhum wa khafuni in kuntum mu'minin",
+   "meaning": "That is only Satan who frightens [you] of his supporters. So fear them not, but fear Me, if you are [indeed] believers.",
+   "advice": [
+    "When you are afraid, remember that everything is in Allah's hands.",
+    "Say: “Hasbunallahu wa ni'mal-wakil” — “Sufficient for us is Allah” (Quran 3:173)."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Hasbunallah”."
+   ],
+   "title": "Do Not Fear Them, Fear Me — Quran 3:175",
+   "desc": "“That is only Satan who frightens [you] of his supporters. So fear them not, but fear Me, if you are [indeed] believers.” (Quran, Al 'Imran 3:175, Sahih International)\n\nWhen you are afraid, say: “Hasbunallahu wa ni'mal-wakil” (Quran 3:173).\n\n#shorts #quran #islam #tawakkul"
+  }
+ }
+}
