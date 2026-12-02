@@ -39,3 +39,4 @@ shorts-gold/*/film.js
 !shorts-gold/engine/fonts/
 shorts-gold/*/people.js
 !shorts-gold/engine/people.js
+longs/*/render.log
