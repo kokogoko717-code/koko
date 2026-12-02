@@ -1,0 +1,246 @@
+{
+ "gold_scene": "sea",
+ "scene": "meadow",
+ "hook": {
+  "sub": "В Коране есть сура, названная в честь пятницы."
+ },
+ "intro": {
+  "sub": "Аллах говорит в суре «аль-Джуму‘а»:"
+ },
+ "page": {
+  "ar": [
+   "يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ"
+  ],
+  "ar_v": [
+   "يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ",
+   "مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ",
+   "وَذَرُوا الْبَيْعَ ذَٰلِكُمْ خَيْرٌ لَّكُمْ",
+   "إِن كُنتُمْ تَعْلَمُونَ"
+  ],
+  "tr": "Йа айюха-ллязина аману иза нудийа ли-с-саляти мин йауми-ль-джуму‘ати фас‘ау иля зикри-Лляхи ва зару-ль-бай‘. Заликум хайрун лякум ин кунтум та‘лямун",
+  "tr_say": "Йа айюхаллязина аману иза нудийа лиссаляти мин йаумиль джумуати фасау иля зикриллахи ва зарульбай. Заликум хайрун лякум ин кунтум талямун.",
+  "ru": "О те, которые уверовали! Когда призывают на молитву в пятницу, то устремляйтесь к поминанию Аллаха и оставьте торговлю. Так будет лучше для вас, если бы вы только знали."
+ },
+ "reps": 1,
+ "src": "Коран, сура «аль-Джуму‘а», 62:9 (перевод смыслов Э. Кулиева)",
+ "advice": [
+  {
+   "sub": "Услышал азан на пятничную молитву — отложи работу и торговлю."
+  },
+  {
+   "sub": "Соверши гусль и иди в мечеть пораньше (аль-Бухари 881)."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Джума мубарак»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "city",
+   "people": [
+    {
+     "kind": "man",
+     "x": 420,
+     "y": 1280,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 640,
+     "y": 1280,
+     "dir": 1,
+     "robe": "#fbf6ea",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "street",
+   "people": [
+    {
+     "kind": "man",
+     "x": 380,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "man",
+     "x": 700,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_ru",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       "d1_0_ru+4",
+       "ruku"
+      ],
+      [
+       "d1_0_ru+7",
+       "sujud"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 560,
+     "dir": 1,
+     "robe": "#fbf6ea",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       "d1_0_ru+4",
+       "ruku"
+      ],
+      [
+       "d1_0_ru+7",
+       "sujud"
+      ]
+     ]
+    },
+    {
+     "kind": "man",
+     "x": 790,
+     "dir": 1,
+     "robe": "#3d7fa6",
+     "cloak": "#8e1e12",
+     "keys": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       "d1_0_ru+4",
+       "ruku"
+      ],
+      [
+       "d1_0_ru+7",
+       "sujud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "prop": "water",
+     "keys": [
+      [
+       0,
+       "carry"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "sea",
+   "people": [
+    {
+     "kind": "man",
+     "x": 440,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 620,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#d97a8a",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "There is a surah in the Quran named after Friday.",
+   "intro": "Allah says in Surah Al-Jumu'ah:",
+   "translit": "Ya ayyuhal-ladhina amanu idha nudiya lis-salati min yawmil-jumu'ati fas'aw ila dhikrillahi wa dharul-bay'. Dhalikum khayrul-lakum in kuntum ta'lamun",
+   "meaning": "O you who have believed, when [the adhan] is called for the prayer on the day of Jumu'ah [Friday], then proceed to the remembrance of Allah and leave trade. That is better for you, if you only knew.",
+   "advice": [
+    "When you hear the adhan for Friday prayer, put work and trade aside.",
+    "Take a ghusl and go to the mosque early (Bukhari 881)."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Jumu'ah Mubarak”."
+   ],
+   "title": "Leave Trade, Hurry to Friday Prayer — Quran 62:9",
+   "desc": "“O you who have believed, when [the adhan] is called for the prayer on the day of Jumu'ah [Friday], then proceed to the remembrance of Allah and leave trade. That is better for you, if you only knew.” (Quran, Al-Jumu'ah 62:9, Sahih International)\n\n#shorts #quran #jumuah #islam"
+  }
+ }
+}
