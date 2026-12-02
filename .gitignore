@@ -46,3 +46,4 @@ raj-vechnost/*/*.mp4
 raj-vechnost/*/fonts/
 raj-vechnost/*/__pycache__/
 longs/*/__pycache__/
+raj-vechnost/*/render.log
