@@ -1,0 +1,183 @@
+{
+ "gold_scene": "garden",
+ "scene": "meadow",
+ "hook": {
+  "sub": "Самое главное дуа — о Рае. Его можно выучить за минуту."
+ },
+ "intro": {
+  "sub": "Короткое дуа из Сунны:"
+ },
+ "page": {
+  "ar": [
+   "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ"
+  ],
+  "ar_v": [
+   "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ",
+   "وَأَعُوذُ بِكَ مِنَ النَّارِ"
+  ],
+  "tr": "Аллахумма инни ас’алюка-ль-джанната ва а‘узу бика мина-н-нар",
+  "tr_say": "Аллахумма инни асалюкаль джанната ва аузу бика минан нар.",
+  "ru": "О Аллах, я прошу у Тебя Рай и прибегаю к Тебе от Огня."
+ },
+ "reps": 3,
+ "src": "Абу Дауд 792; ат-Тирмизи 2572 (достоверные)",
+ "advice": [
+  {
+   "sub": "Пророк ﷺ сказал: «Кто трижды попросит у Аллаха Рай, Рай скажет: «О Аллах, введи его в Рай»» (ат-Тирмизи 2572)."
+  },
+  {
+   "sub": "Говори это дуа каждый день — и после намаза."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Амин»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "garden",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 540,
+     "y": 1290,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "look"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 460,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "dua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr#2",
+   "place": "home",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 400,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "sitDua"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 660,
+     "dir": -1,
+     "robe": "#a596c4",
+     "cloak": "#3d7fa6",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "kneelDua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "d1_0_tr#3",
+   "place": "mountains",
+   "people": []
+  },
+  {
+   "from": "a1",
+   "place": "garden",
+   "people": []
+  },
+  {
+   "from": "c1",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "woman",
+     "x": 440,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#c8321f",
+     "cloak": "#3f8f7a",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 620,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#a596c4",
+     "cloak": "#3d7fa6",
+     "scarf": "#fbf6ea",
+     "scarfD": "#cfc5b2",
+     "keys": [
+      [
+       0,
+       "walk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "The most important dua is about Paradise. You can learn it in a minute.",
+   "intro": "A short dua from the Sunnah:",
+   "translit": "Allahumma inni as'alukal-jannata wa a'udhu bika minan-nar",
+   "meaning": "O Allah, I ask You for Paradise and seek refuge in You from the Fire.",
+   "advice": [
+    "The Prophet ﷺ said: “Whoever asks Allah for Paradise three times, Paradise says: O Allah, admit him into Paradise” (Tirmidhi 2572).",
+    "Say this dua every day, and after the prayer."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Ameen”."
+   ],
+   "title": "O Allah, I Ask You for Paradise — a Short Dua from the Sunnah 🤲",
+   "desc": "“O Allah, I ask You for Paradise and seek refuge in You from the Fire.” (Abu Dawud 792)\nWhoever asks Allah for Paradise three times, Paradise says: “O Allah, admit him into Paradise” (Tirmidhi 2572).\n\nWrite “Ameen” 🤲\n#shorts #dua #jannah #islam"
+  }
+ }
+}

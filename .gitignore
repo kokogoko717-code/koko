@@ -47,3 +47,9 @@ raj-vechnost/*/fonts/
 raj-vechnost/*/__pycache__/
 longs/*/__pycache__/
 raj-vechnost/*/render.log
+kartina/*/out/
+kartina/*/voice/
+kartina/*/*.mp4
+kartina/*/fonts/
+kartina/broll/
+kartina/*/poster.jpg
