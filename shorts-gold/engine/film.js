@@ -145,7 +145,11 @@ function drawScroll(g, t) {
   if (open < 1) return;
   const act = TL.subs.filter(s => t >= s.t0 && t <= s.t1); const order = { tr: 0, ru: 1, narr: 1 }; act.sort((a, b) => order[a.kind] - order[b.kind]);
   let sc = 1, blocks;
-  for (; sc > .7; sc -= .05) { blocks = act.map(s => { g.font = fontOf(s.kind, sc); return { s, lines: wrap(g, s.text, 840), lh: (s.kind === 'tr' ? 50 : 58) * sc }; });
+  const fits = list => { for (sc = 1; sc > .7; sc -= .05) { blocks = list.map(s => { g.font = fontOf(s.kind, sc); return { s, lines: wrap(g, s.text, 840), lh: (s.kind === 'tr' ? 50 : 58) * sc }; });
+    if (blocks.reduce((a, b) => a + b.lines.length * b.lh, 0) + 12 * Math.max(0, blocks.length - 1) < h - 50) return true; } return false; };
+  // a long translation does not fit with the transliteration above it: show the translation alone
+  if (!fits(act) && act.some(s => s.kind === 'tr')) fits(act.filter(s => s.kind !== 'tr'));
+  for (; false;) { blocks = act.map(s => { g.font = fontOf(s.kind, sc); return { s, lines: wrap(g, s.text, 840), lh: (s.kind === 'tr' ? 50 : 58) * sc }; });
     const tot = blocks.reduce((a, b) => a + b.lines.length * b.lh, 0) + 12 * Math.max(0, blocks.length - 1); if (tot < h - 50) break; }
   const tot = blocks.reduce((a, b) => a + b.lines.length * b.lh, 0) + 12 * Math.max(0, blocks.length - 1);
   let y = SCROLL.y0 + h / 2 - tot / 2 + 4;
