@@ -40,3 +40,9 @@ shorts-gold/*/film.js
 shorts-gold/*/people.js
 !shorts-gold/engine/people.js
 longs/*/render.log
+raj-vechnost/*/out/
+raj-vechnost/*/voice/
+raj-vechnost/*/*.mp4
+raj-vechnost/*/fonts/
+raj-vechnost/*/__pycache__/
+longs/*/__pycache__/
