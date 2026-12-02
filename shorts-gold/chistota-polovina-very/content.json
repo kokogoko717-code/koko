@@ -1,0 +1,164 @@
+{
+ "gold_scene": "garden",
+ "scene": "lake",
+ "hook": {
+  "sub": "Половина веры — в том, что ты делаешь каждый день, даже не задумываясь."
+ },
+ "intro": {
+  "sub": "Пророк ﷺ сказал:"
+ },
+ "page": {
+  "ar": [
+   "الطُّهُورُ شَطْرُ الْإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ"
+  ],
+  "ar_v": [
+   "الطُّهُورُ شَطْرُ الْإِيمَانِ",
+   "وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ"
+  ],
+  "tr": "Ат-тухуру шатру-ль-иман, ва-ль-хамду ли-Лляхи тамля’у-ль-мизан",
+  "tr_say": "Ат-тухуру шатруль иман, валь хамду лиЛляхи тамляуль мизан.",
+  "ru": "Чистота — половина веры, а слова «Хвала Аллаху» наполняют весы."
+ },
+ "reps": 1,
+ "src": "Муслим 223",
+ "advice": [
+  {
+   "sub": "Делай омовение с намерением — это уже поклонение."
+  },
+  {
+   "sub": "Говори «Альхамдулиллях» чаще: эти слова наполняют весы."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Альхамдулиллях»."
+  }
+ ],
+ "shots": [
+  {
+   "place": "garden",
+   "people": []
+  },
+  {
+   "from": "si",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 540,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a1",
+   "place": "home",
+   "people": [
+    {
+     "kind": "man",
+     "x": 420,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#3d7fa6",
+     "prop": "water",
+     "keys": [
+      [
+       0,
+       "carry"
+      ]
+     ]
+    },
+    {
+     "kind": "child",
+     "x": 650,
+     "dir": -1,
+     "robe": "#d97a8a",
+     "cloak": "#22379a",
+     "keys": [
+      [
+       0,
+       "stand"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "a2",
+   "place": "orchard",
+   "people": [
+    {
+     "kind": "elder",
+     "x": 460,
+     "y": 1330,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "dua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "place": "mosqueIn",
+   "people": [
+    {
+     "kind": "man",
+     "x": 360,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#3d7fa6",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    },
+    {
+     "kind": "elder",
+     "x": 720,
+     "dir": 1,
+     "robe": "#efe2cc",
+     "cloak": "#2f6b3a",
+     "keys": [
+      [
+       0,
+       "hands"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Half of faith is in something you do every day without even thinking.",
+   "intro": "The Prophet ﷺ said:",
+   "translit": "At-tuhuru shatrul-iman, wal-hamdu lillahi tamla'ul-mizan",
+   "meaning": "Cleanliness is half of faith, and “Alhamdulillah” fills the scale.",
+   "advice": [
+    "Make wudu with intention — it is already worship.",
+    "Say “Alhamdulillah” more often: these words fill the scale."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Alhamdulillah”."
+   ],
+   "title": "Cleanliness Is Half of Faith — Hadith of the Prophet ﷺ",
+   "desc": "The Prophet ﷺ said: “Cleanliness is half of faith, and al-hamdu lillah fills the scale.” (Muslim 223)\n\nMake wudu with intention and say “Alhamdulillah” often.\n\n#shorts #hadith #islam #wudu"
+  }
+ }
+}
