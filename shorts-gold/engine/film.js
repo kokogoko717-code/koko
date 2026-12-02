@@ -180,12 +180,22 @@ function shotAt(t) { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0) s =
 function voT(id) { const [n, k] = id.split('#'), vs = TL.vo.filter(v => v.id === n), v = vs[(+k || 1) - 1]; return v ? v.t : null; }
 function tm(v, base) { if (typeof v === 'number') return base + v; const m = String(v).match(/^([\w#]+)([+-][\d.]+)?$/); const b = m && voT(m[1]); return b == null ? base : b + (m[2] ? +m[2] : 0); }
 function camAt(t) { const u = eio(seg(t, 0, DUR)); return new DOMMatrix().translate(540, 1000).scale(1 + .035 * u).translate(-540, -1000 - 10 * u); }
+function drawPhoto(g, S, u) {   // cover 1080x1920, Ken Burns: zoom S.zoom[0]→[1], drift S.pan (px) over the shot
+  const im = S.img, k = Math.max(W / im.width, H / im.height) * lerp(S.zoom[0], S.zoom[1], eio(u));
+  const w = im.width * k, h = im.height * k, x = (W - w) / 2 + S.pan[0] * (eio(u) - .5), y = (H - h) / 2 + S.pan[1] * (eio(u) - .5);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'saturate(1.08) contrast(1.04)'; g.drawImage(im, x, y, w, h); g.filter = 'none';
+}
 function render(t) {
   t = clamp(t, 0, DUR - 1e-4);
   const M = camAt(t), lit = litAt(t), SH = shotAt(t); SC = SH.sc; WD = SH.wd; WL = SH.wl; MW = SH.mw;
   // the picture: dark and lit versions of the same painting, the lit one laid over as the light arrives
-  resetCtx(FRg); FRg.setTransform(M); FRg.drawImage(WD, 0, 0); if (lit > 0) { FRg.globalAlpha = lit; FRg.drawImage(WL, 0, 0); FRg.globalAlpha = 1; }
-  setZoom(1); SC.anim(FRg, t, lit);
+  resetCtx(FRg);
+  if (SH.img) {   // a real photograph (cinematic shot): slow push-in / drift, cross-fade from the previous shot
+    const i = SHOTS.indexOf(SH), prev = SHOTS[i - 1], u = seg(t, SH.t0, i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : DUR);
+    drawPhoto(FRg, SH, u); const f = ss(seg(t, SH.t0, SH.t0 + .8));
+    if (prev && prev.img && f < 1) { FRg.globalAlpha = 1 - f; drawPhoto(FRg, prev, 1); FRg.globalAlpha = 1; }
+  } else { FRg.setTransform(M); FRg.drawImage(WD, 0, 0); if (lit > 0) { FRg.globalAlpha = lit; FRg.drawImage(WL, 0, 0); FRg.globalAlpha = 1; }
+  setZoom(1); SC.anim(FRg, t, lit); }
   MCg.setTransform(1, 0, 0, 1, 0, 0); MCg.clearRect(0, 0, W, H); MCg.setTransform(M); MCg.drawImage(MW, 0, 0);
   // people of this shot, painted over the place (their silhouettes are cut out of the gold mask, their trim is added to it)
   MK = { g: MCg, pre: new DOMMatrix(), col: '#fff' }; DIM = .85 * (1 - lit); FRg.setTransform(M); GP = [];
@@ -241,7 +251,9 @@ function bake(drawFn, dim, maskCanvas) {
     for (const c of [dark.c, lit]) { const g = c.getContext('2d'); g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .12; g.fillStyle = g.createPattern(GRAINC, 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
     return places[name] = { wd: dark.c, wl: lit, mw, sc: dark.ret, gp: dark.gp }; };
   const shots = CT.shots && CT.shots.length ? CT.shots : [{ from: 0, place: SCN, people: [] }];
-  SHOTS = shots.map((S, i) => { const t0 = i === 0 ? 0 : tm(S.from, 0) - .35, P = place(S.place || SCN);
+  const PH = {}; await Promise.all(shots.filter(S => S.photo).map(async S => { const im = new Image(); im.src = S.photo; await im.decode(); PH[S.photo] = im; }));
+  const photoPlace = S => ({ img: PH[S.photo], mw: cnv(W, H), gp: [], sc: { lamps: [], origin: [540, 640], anim() {} }, zoom: S.zoom || [1.02, 1.12], pan: S.pan || [0, 0] });
+  SHOTS = shots.map((S, i) => { const t0 = i === 0 ? 0 : tm(S.from, 0) - .35, P = S.photo ? photoPlace(S) : place(S.place || SCN);
     return { ...P, t0, people: (S.people || []).map(F => ({ y: 1250, dir: 1, s: 2.3, ...F, keys: (F.keys || [[0, F.pose || 'stand']]).map(k => [tm(k[0], t0), k[1]]) })) }; });
   const scrDraw = g => { drawCartouche(g, DIM); drawBorder(g, DIM); };
   const sd = bake(g => { scrDraw(g); }, .85, MS); SCRD = sd.c; GPW = GPW.concat(sd.gp); SCR = bake(scrDraw, 0, null).c;
