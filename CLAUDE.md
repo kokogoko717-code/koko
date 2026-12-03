@@ -49,6 +49,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
   (`gold_scene` в content.json: garden, desert, mountains, sea, city — не повторять в один день). Сборка:
   `sh shorts-gold/engine/build.sh shorts-gold/<slug>` (~3 мин). Пользователь одобрил стиль («Да нравится», 27.11). Все новые шортсы — в этом стиле; 3D — запасной.
 - Выбор стиля (оставить / масло / ElevenLabs-реализм) пользователь пока не дал; до ответа — яркий «Алтын кол жазма».
+- **С 3.12 стиль «Картина Рая» одобрен пользователем** («Молодец, хорошо идёт, так держать… улучшать каждый день»): движок `kartina/engine`
+  (Lemo-Opuscar Impasto, светлые пейзажи Рая: sunset, river, garden, falls; `paradise: [{from, scene, move}]` в content.json).
+  Сборка: `sh kartina/engine/build.sh kartina/<slug>` (~25 мин). Формат content.json как у shorts-gold (без shots). Каждый день
+  что-то улучшать: новые сцены, сильный хук, вопрос в конце для комментариев.
 - **Яркий фон (просьба пользователя 30.11):** в shorts-gold по умолчанию дневное голубое небо и золото светится сразу (`BRIGHT`); ночное небо — только если в content.json `"night": true` (например, дуа перед сном).
 - Ранее (27.11) пользователь просил 3D-формат** («3-д формате, фон каждого видео разный, красивый»): стиль Lemo-Opuscar
   **Low-poly Isometric Island**, движок `shorts3d/engine` (сцены `scene3d`: oasis, island, garden, snow, dawn — у каждого
