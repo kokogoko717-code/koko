@@ -78,7 +78,7 @@ function overlay(t) {
   // арабский текст: золото на тёплой полупрозрачной подложке, проявляется справа налево
   const g0 = GATHER(), shown = ss(seg(t, g0, g0 + 1.2)) * (1 - ss(seg(t, DUR - 2.2, DUR - 1.2)));
   if (shown > 0) {
-    const n = AR.length, maxW = W * (V ? .84 : .62); let fs = V ? (n > 3 ? 76 : n > 2 ? 86 : 98) : (n > 2 ? 64 : 76);
+    const n = AR.length, maxW = W * (V ? .84 : .62); let fs = V ? (n > 5 ? 60 : n > 3 ? 76 : n > 2 ? 86 : 98) : (n > 2 ? 64 : 76);
     g.font = `700 ${fs}px Naskh`; while (Math.max(...AR.map(l => g.measureText(l).width)) > maxW && fs > 40) { fs -= 2; g.font = `700 ${fs}px Naskh`; }
     const LH = fs * 1.55, top = V ? H * .1 : H * .1, boxH = LH * n + fs * .7, boxW = Math.max(...AR.map(l => g.measureText(l).width)) + fs * 1.3, bx = W / 2 - boxW / 2;
     g.globalAlpha = shown;

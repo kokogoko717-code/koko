@@ -1,0 +1,28 @@
+{
+ "hook": {"sub": "Закончил дела? Аллах говорит, что делать дальше."},
+ "intro": {"sub": "Сура «аш-Шарх», аяты 7–8:"},
+ "page": {
+  "ar": ["فَإِذَا فَرَغْتَ فَانْصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَبْ"],
+  "ar_v": ["فَإِذَا فَرَغْتَ فَانْصَبْ", "وَإِلَىٰ رَبِّكَ فَارْغَبْ"],
+  "tr": "Фа иза фарагта фансаб, ва иля Раббика фаргаб",
+  "tr_say": "Фа иза фарагта фансаб, ва иля раббика фаргаб.",
+  "ru": "Посему, когда освободишься, усердствуй и к своему Господу стремись."
+ },
+ "reps": 2,
+ "src": "Коран 94:7–8, перевод смыслов Э. Кулиева",
+ "advice": [
+  {"sub": "Закончил работу или учёбу — не оставляй сердце пустым: намаз, дуа, зикр."},
+  {"sub": "Отдых верующего — в поминании Господа."}
+ ],
+ "cta": [{"sub": "Подпишись на «Путь к Раю» — каждый день аят, хадис и дуа."}],
+ "i18n": {"en": {
+  "hook": "Finished your work? Allah tells you what to do next.",
+  "intro": "Surah Ash-Sharh, verses 7–8:",
+  "translit": "Fa idha faraghta fansab, wa ila Rabbika farghab",
+  "meaning": "So when you have finished [your duties], then stand up [for worship]. And to your Lord direct [your] longing.",
+  "advice": ["Finished work or study? Don't leave your heart empty: prayer, dua, dhikr.", "A believer finds rest in remembering his Lord."],
+  "cta": ["Subscribe to “Path to Paradise” — an ayah, a hadith and a dua every day."],
+  "title": "When You Finish, Turn to Your Lord — Quran 94:7–8",
+  "desc": "“So when you have finished [your duties], then stand up [for worship]. And to your Lord direct [your] longing.” (Quran 94:7–8, Sahih International)\n#shorts #quran #ayah #islam"
+ }}
+}

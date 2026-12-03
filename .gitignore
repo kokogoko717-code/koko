@@ -53,3 +53,4 @@ kartina/*/*.mp4
 kartina/*/fonts/
 kartina/broll/
 kartina/*/poster.jpg
+kartina/*.log
