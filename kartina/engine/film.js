@@ -16,7 +16,7 @@ export async function setup(canvas) {
   await Promise.all(['700 80px Naskh', '600 45px Lora', 'italic 38px LoraI', '45px Amiri'].map(f => document.fonts.load(f)));
   E = new Impasto(canvas, { W, H, ss: 1 }); dyn = new Strokes(4096);
   OV = document.getElementById('ov'); OV.width = W; OV.height = H; og = OV.getContext('2d');
-  AR = CT.page.ar_v || CT.page.ar;
+  AR = CT.page ? (CT.page.ar_v || CT.page.ar) : null;
   // кадры: content.paradise = [{from, scene}] или по умолчанию — 4 сцены по частям ролика
   const plan = CT.paradise && CT.paradise.length ? CT.paradise : [{ scene: 'sunset' }, { from: 'd1_0_tr', scene: 'river' }, { from: 'a1', scene: 'garden' }, { from: 'c1', scene: 'falls' }];
   const cache = {};
@@ -76,8 +76,15 @@ function overlay(t) {
     g.fillStyle = gr; g.beginPath(); g.moveTo(x0 - 30, -10); g.lineTo(x0 + 30, -10); g.lineTo(x0 + Math.tan(a) * H + 160, H); g.lineTo(x0 + Math.tan(a) * H - 120, H); g.closePath(); g.fill(); }
   g.restore();
   // арабский текст: золото на тёплой полупрозрачной подложке, проявляется справа налево
-  const g0 = GATHER(), shown = ss(seg(t, g0, g0 + 1.2)) * (1 - ss(seg(t, DUR - 2.2, DUR - 1.2)));
-  if (shown > 0) {
+  let g0 = GATHER(), shown = ss(seg(t, g0, g0 + 1.2)) * (1 - ss(seg(t, DUR - 2.2, DUR - 1.2))), SRC = null;
+  if (CT.arpages) {   // длинное: арабский текст текущей страницы (dua_page), появляется со страницей и гаснет после неё
+    shown = 0; const P = TL.pages, i = P.findIndex(p => t >= (p.g0 ?? p.tr - 1.2) && t < p.end + .25);
+    if (i >= 0) { const p = P[i], key = p.dua + '_' + p.page, prev = P[i - 1], same = prev && prev.dua + '_' + prev.page === key && (p.g0 ?? p.tr - 1.2) - prev.end < .6;
+      let s0 = p.g0 ?? p.tr - 1.2; if (same) { let j = i; while (j > 0 && P[j - 1].dua + '_' + P[j - 1].page === key && (P[j].g0 ?? P[j].tr - 1.2) - P[j - 1].end < .6) j--; s0 = P[j].g0 ?? P[j].tr - 1.2; }
+      const nx = P[i + 1], cont = nx && nx.dua + '_' + nx.page === key && (nx.g0 ?? nx.tr - 1.2) - p.end < .6;
+      AR = CT.arpages[key]; SRC = CT.srcs && CT.srcs[p.dua]; g0 = s0; shown = ss(seg(t, s0, s0 + .8)) * (cont ? 1 : 1 - ss(seg(t, p.end - .2, p.end + .25))); }
+  }
+  if (shown > 0 && AR) {
     const n = AR.length, maxW = W * (V ? .84 : .62); let fs = V ? (n > 5 ? 60 : n > 3 ? 76 : n > 2 ? 86 : 98) : (n > 2 ? 64 : 76);
     g.font = `700 ${fs}px Naskh`; while (Math.max(...AR.map(l => g.measureText(l).width)) > maxW && fs > 40) { fs -= 2; g.font = `700 ${fs}px Naskh`; }
     const LH = fs * 1.55, top = V ? H * .1 : H * .1, boxH = LH * n + fs * .7, boxW = Math.max(...AR.map(l => g.measureText(l).width)) + fs * 1.3, bx = W / 2 - boxW / 2;
@@ -91,6 +98,7 @@ function overlay(t) {
       g.shadowColor = 'rgba(20,10,0,.8)'; g.shadowBlur = 5; g.shadowOffsetY = 2;
       const gg = g.createLinearGradient(0, y - fs, 0, y + fs * .3); gg.addColorStop(0, '#fff6d2'); gg.addColorStop(.45, '#f7d27a'); gg.addColorStop(1, '#c8902e');
       g.fillStyle = gg; g.fillText(l, W / 2, y); g.restore(); });
+    if (SRC) { g.font = `italic ${V ? 34 : 28}px LoraI`; const sw = g.measureText(SRC).width + 40, sy = top + boxH + (V ? 44 : 36); g.fillStyle = 'rgba(34,22,12,.6)'; g.beginPath(); g.roundRect(W / 2 - sw / 2, sy - (V ? 32 : 27), sw, V ? 46 : 40, 18); g.fill(); g.fillStyle = '#fbe7b8'; g.fillText(SRC, W / 2, sy); }
     g.globalAlpha = 1;
   }
   // субтитры: светлая плашка внизу
