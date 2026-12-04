@@ -9,7 +9,9 @@
 // Иконки — только предметы и природа; людей, пророков, сахабов, ангелов не рисуем.
 import { clamp, lerp, ss, seg, eo, back } from './common.js';
 
-const GOLD = '#c8902e', INK = '#2d2418', BROWN = '#7a4a1a';
+let GOLD = '#c8902e', INK = '#2d2418', BROWN = '#7a4a1a', CARD = 'rgba(255,249,236,.92)';
+// ночная тема для «Бумажного фонаря»: тёмно-синяя карточка, тёплый светлый текст
+export function setTheme(night) { if (night) { GOLD = '#f2c45a'; INK = '#fbf3e2'; BROWN = '#f3c27a'; CARD = 'rgba(10,14,38,.78)'; } }
 const ICONS = {
   sun(g, s) { g.fillStyle = '#f2b33a'; g.beginPath(); g.arc(0, 0, s * .26, 0, 7); g.fill(); g.strokeStyle = '#f2b33a'; g.lineWidth = s * .07; g.lineCap = 'round'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * s * .36, Math.sin(a) * s * .36); g.lineTo(Math.cos(a) * s * .48, Math.sin(a) * s * .48); g.stroke(); } },
   sunrise(g, s) { g.save(); g.beginPath(); g.rect(-s, -s, 2 * s, s * 1.1); g.clip(); g.translate(0, s * .12); ICONS.sun(g, s); g.restore(); g.strokeStyle = BROWN; g.lineWidth = s * .06; g.beginPath(); g.moveTo(-s * .5, s * .14); g.lineTo(s * .5, s * .14); g.stroke(); },
@@ -36,7 +38,7 @@ export function icon(g, name, x, y, s, a = 1) { const f = ICONS[name] || ICONS.s
 
 function card(g, x, y, w, h, a) {
   g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(60,40,10,.25)'; g.shadowBlur = 24; g.shadowOffsetY = 8;
-  g.fillStyle = 'rgba(255,249,236,.92)'; g.beginPath(); g.roundRect(x, y, w, h, 30); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = CARD; g.beginPath(); g.roundRect(x, y, w, h, 30); g.fill(); g.shadowColor = 'transparent';
   g.strokeStyle = 'rgba(200,150,60,.8)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x + 9, y + 9, w - 18, h - 18, 22); g.stroke(); g.restore();
 }
 function fitText(g, text, font, size, maxw) { let s = size; g.font = font.replace('$', s); while (g.measureText(text).width > maxw && s > 20) { s -= 2; g.font = font.replace('$', s); } return s; }

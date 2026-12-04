@@ -1,6 +1,7 @@
 // «Бумажный фонарь» — шортс/длинное как светящаяся бумажная вырезка (Lemo-Opuscar Paper-cut Lightbox) + золотой арабский текст.
 // Читает content.json (+ timeline.json). Сцены: content.lantern = [{from, scene, move}] — masjid | pustynya | sad; move: push | pull | driftL | driftR.
 import { build } from './scenes.js';
+import { drawInfo, infoFull, setTheme } from './info.js';
 import { clamp, lerp, ss, seg, eio, hash, cv } from './lantern.js';
 
 let TL, CT, W, H, WW, WH, SH = [], OV, og, AR, DUR, ctx, BUF;
@@ -13,7 +14,7 @@ export async function setup(canvas) {
   await Promise.all(['700 80px Naskh', '600 45px Lora', 'italic 38px LoraI', '45px Amiri'].map(f => document.fonts.load(f)));
   canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d'); BUF = cv(W, H);
   OV = document.getElementById('ov'); OV.width = W; OV.height = H; og = OV.getContext('2d');
-  AR = CT.page ? (CT.page.ar_v || CT.page.ar) : null;
+  AR = CT.page ? (CT.page.ar_v || CT.page.ar) : null; setTheme(true);
   const plan = CT.lantern && CT.lantern.length ? CT.lantern : [{ scene: 'masjid' }, { from: 'd1_0_tr', scene: 'sad' }, { from: 'a1', scene: 'pustynya' }, { from: 'c1', scene: 'masjid', move: 'pull' }];
   const cache = {};
   SH = plan.map((p, i) => ({ S: cache[p.scene] || (cache[p.scene] = build(p.scene, WW, WH)), t0: i === 0 ? 0 : tm(p.from) - .5, move: p.move || ['push', 'driftL', 'push', 'driftR'][i % 4], first: i === 0 }));
@@ -91,6 +92,7 @@ function overlay(t) {
       const nx = P[i + 1], cont = nx && nx.dua + '_' + nx.page === key && (nx.g0 ?? nx.tr - 1.2) - p.end < .6;
       AR = CT.arpages[key]; SRC = CT.srcs && CT.srcs[p.dua]; g0 = s0; shown = ss(seg(t, s0, s0 + .8)) * (cont ? 1 : 1 - ss(seg(t, p.end - .2, p.end + .25))); }
   }
+  const IF = CT.info ? infoFull(t, CT.info, tm) : 0; shown *= 1 - IF;
   if (shown > 0 && AR) {
     const n = AR.length, maxW = W * (V ? .84 : .62); let fs = V ? (n > 5 ? 60 : n > 3 ? 76 : n > 2 ? 86 : 98) : (n > 2 ? 64 : 76);
     g.font = `700 ${fs}px Naskh`; while (Math.max(...AR.map(l => g.measureText(l).width)) > maxW && fs > 40) { fs -= 2; g.font = `700 ${fs}px Naskh`; }
@@ -108,7 +110,8 @@ function overlay(t) {
     if (SRC) { g.font = `italic ${V ? 34 : 28}px LoraI`; const sw = g.measureText(SRC).width + 40, sy = top + boxH + (V ? 44 : 36); g.fillStyle = 'rgba(34,22,12,.6)'; g.beginPath(); g.roundRect(W / 2 - sw / 2, sy - (V ? 32 : 27), sw, V ? 46 : 40, 18); g.fill(); g.fillStyle = '#fbe7b8'; g.fillText(SRC, W / 2, sy); }
     g.globalAlpha = 1;
   }
-  // субтитры: светлая плашка внизу
+  if (CT.info) drawInfo(g, t, CT.info, tm, W, H);
+  // субтитры: тёмная плашка внизу
   const act = TL.subs.filter(s => t >= s.t0 && t <= s.t1); if (!act.length) return;
   const order = { tr: 0, ru: 1, narr: 1 }; act.sort((a, b) => order[a.kind] - order[b.kind]);
   const maxw = W * (V ? .82 : .7); let sc = 1, blocks, tot;

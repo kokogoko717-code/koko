@@ -53,6 +53,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
   (Lemo-Opuscar Impasto, светлые пейзажи Рая: sunset, river, garden, falls; `paradise: [{from, scene, move}]` в content.json).
   Сборка: `sh kartina/engine/build.sh kartina/<slug>` (~25 мин). Формат content.json как у shorts-gold (без shots). Каждый день
   что-то улучшать: новые сцены, сильный хук, вопрос в конце для комментариев.
+- **Стиль «Бумажный фонарь» одобрен (4.12: «Успех есть, молодец, давай стиль бумажный фонарь, чтобы аудитории был полезный»):**
+  движок `fonar/engine` (Lemo-Opuscar Paper-cut Lightbox: светящаяся бумажная вырезка, ночь, арка, фанусы; сцены masjid | sad | pustynya,
+  `lantern: [{from, scene, move}]`; инфографика `info` в ночной теме). Сборка: `sh fonar/engine/build.sh fonar/<slug>` (~5 мин).
+  Применение: **вечерний дуа-шортс (17:00 UTC) и часовые «перед сном» — в «Бумажном фонаре»**; хадис и аят днём — «Картина Рая».
 - **Инфографика в КАЖДОМ видео (выбор пользователя 4.12, вариант 1):** поверх «Картины Рая» — анимированные карточки по смыслу слов,
   `info: [{from, to?, kind, ...}]` в content.json (kartina/engine/info.js): `count` (большая цифра), `steps` (список с иконками, пункт
   загорается на своём клипе `at`), `compare` (2 = 360), `icon`, `source`. Пример — kartina/hadis-sustavy-info. Карточки count/steps/compare

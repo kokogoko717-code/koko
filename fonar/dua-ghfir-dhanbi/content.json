@@ -70,5 +70,47 @@
    "scene": "masjid",
    "move": "pull"
   }
+ ],
+ "info": [
+  {
+   "from": "a1-0.2",
+   "to": "a2-0.3",
+   "kind": "compare",
+   "title": "Коран 74:38",
+   "left": {
+    "value": "1",
+    "label": "душа",
+    "icon": "heart"
+   },
+   "right": {
+    "value": "1",
+    "label": "залог её дел",
+    "icon": "book"
+   },
+   "sign": "→"
+  },
+  {
+   "from": "a2-0.2",
+   "to": "c1-0.2",
+   "kind": "steps",
+   "title": "Перед сном:",
+   "items": [
+    {
+     "icon": "moon",
+     "text": "Скажи «Бисмиллях»",
+     "at": "a2"
+    },
+    {
+     "icon": "book",
+     "text": "Прочитай это дуа",
+     "at": "a2+2.2"
+    },
+    {
+     "icon": "heart",
+     "text": "Усни с поминанием Аллаха",
+     "at": "a2+3.8"
+    }
+   ]
+  }
  ]
 }
