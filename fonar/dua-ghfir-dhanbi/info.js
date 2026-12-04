@@ -103,5 +103,7 @@ export function drawInfo(g, t, list, tm, W, H) {
 export function infoFull(t, list, tm) {
   let full = 0; (list || []).forEach((it, k) => { if (!['steps', 'compare', 'count'].includes(it.kind) || it.small) return;
     const t0 = tm(it.from), t1 = it.to != null ? tm(it.to) : (k + 1 < list.length ? tm(list[k + 1].from) - .2 : t0 + 6);
-    full = Math.max(full, ss(seg(t, t0, t0 + .5)) * (1 - ss(seg(t, t1 - .4, t1)))); }); return full;
+    full = Math.max(full, ss(seg(t, t0, t0 + .5)) * (1 - ss(seg(t, t1 - .4, t1))));
+    const nx = list[k + 1];   // соседняя полная карточка близко — арабский блок между ними не мигает
+    if (nx && ['steps', 'compare', 'count'].includes(nx.kind) && !nx.small) { const n0 = tm(nx.from); if (n0 - t1 < 1.5 && t >= t1 - .4 && t <= n0 + .5) full = 1; } }); return full;
 }
