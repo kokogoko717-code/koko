@@ -55,3 +55,7 @@ kartina/broll/
 kartina/*/poster.jpg
 kartina/*.log
 longs/*/poster.jpg
+fonar/*/out/
+fonar/*/*.mp4
+fonar/*/fonts/
+fonar/*/voice/

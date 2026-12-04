@@ -1,0 +1,74 @@
+{
+ "hook": {
+  "sub": "Короткое дуа, которое Пророк ﷺ говорил, ложась спать."
+ },
+ "intro": {
+  "sub": "Выучи его сегодня:"
+ },
+ "page": {
+  "ar": [
+   "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي، وَأَخْسِئْ شَيْطَانِي، وَفُكَّ رِهَانِي"
+  ],
+  "ar_v": [
+   "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي",
+   "وَأَخْسِئْ شَيْطَانِي",
+   "وَفُكَّ رِهَانِي"
+  ],
+  "tr": "Аллахумма-гфир ли занби, ва ахси’ шайтани, ва фукка рихани",
+  "tr_say": "Аллахуммагфир ли занби, ва ахси шайтани, ва фукка рихани.",
+  "ru": "О Аллах, прости мне мой грех, прогони моего шайтана и освободи меня от залога моих дел."
+ },
+ "reps": 3,
+ "src": "Абу Дауд 5054 (хасан, ан-Навави; сахих, аль-Альбани)",
+ "advice": [
+  {
+   "sub": "Аллах говорит: «Каждая душа будет заложницей того, что она приобрела» (Коран 74:38, перевод смыслов Э. Кулиева)."
+  },
+  {
+   "sub": "Ложась спать, скажи «Бисмиллях» и это дуа."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Амин»."
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "A short dua the Prophet ﷺ said when lying down to sleep.",
+   "intro": "Learn it today:",
+   "translit": "Allahumma-ghfir li dhanbi, wa akhsi' shaytani, wa fukka rihani",
+   "meaning": "O Allah, forgive my sin, drive away my devil, and free me from my pledge.",
+   "advice": [
+    "Allah says: “Every soul, for what it has earned, will be retained” (Quran 74:38).",
+    "When you lie down to sleep, say “Bismillah” and this dua."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Ameen”."
+   ],
+   "title": "Dua Before Sleep: O Allah, Forgive My Sin 🤲 (Abu Dawud 5054)",
+   "desc": "“O Allah, forgive my sin, drive away my devil, and free me from my pledge.” (Abu Dawud 5054)\nThe Prophet ﷺ said it when lying down to sleep.\n#shorts #dua #sleep #islam"
+  }
+ },
+ "lantern": [
+  {
+   "scene": "masjid",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr",
+   "scene": "sad",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr#2",
+   "scene": "pustynya",
+   "move": "driftL"
+  },
+  {
+   "from": "a1",
+   "scene": "masjid",
+   "move": "pull"
+  }
+ ]
+}
