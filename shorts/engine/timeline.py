@@ -36,7 +36,7 @@ def build():
     for rep in range(S.REPS):
         g0 = t if rep == 0 else None
         tr = t + (GATHER if rep == 0 else .6)
-        if p['tr']:
+        if p['tr'] or getattr(S, 'AR_VOICE', False):
             tr_end = tr + D['d1_0_tr']; ru = tr_end + 1.2; say('d1_0_tr', tr)
         else:
             ru = tr

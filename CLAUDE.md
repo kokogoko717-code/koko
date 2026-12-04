@@ -80,6 +80,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
   зеркало raw.githubusercontent.com/QuranHub/quran-audio-hafs-alafasy/main/verses/<SSSAAA>.mp3; каждый файл сверять по md5 с verses/000_checksum.md5.
   В описании указывать «Чтение: Мишари Рашид аль-Афаси (everyayah.com)». Затем русский перевод смыслов голосом XCV7OOxwKwPMAdSwpD4R.
   Запасные чтецы (если Афаси нет): зеркало iptvchecker/content-everyayah (Абдульбасит, Хусари, Миншави, Муайкли, Хузайфи, Басфар), sha256 по SOURCE-FILES.json.
+- **Дуа и хадисы на арабском (выбор пользователя 4.12, «Б»):** арабский текст читает ElevenLabs (тот же голос, language ar, огласовки
+  в тексте), затем автоматическая проверка распознаванием (faster-whisper small, ~/.cache/whisper-small-ct2): сходство с текстом ≥ 85 %,
+  иначе 3 попытки, иначе ошибка → не публиковать. Всё это делает shorts/engine/tts_eleven.py для клипа d1_0_tr:
+  аят — `page.quran: "94:7-8"` (чтение аль-Афаси), дуа/хадис — по умолчанию арабский TTS (`voice_ar: "translit"` — по-старому).
 - **Субтитры на языках** (30.11): пока ТОЛЬКО английский (решение 30.11: меньше ручной работы пользователю); турецкий и индонезийский — после монетизации. В content.json —
   `i18n: {en: {...}, tr: {...}, id: {...}}` с hook, intro, translit, meaning, advice[], cta[], title, desc; build.sh вызывает
   shorts/engine/srt_i18n.py → subs/<lang>.srt и subs/<lang>_youtube.txt. Аяты — переводы смыслов (en: Sahih International,
