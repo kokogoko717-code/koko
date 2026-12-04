@@ -53,6 +53,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
   (Lemo-Opuscar Impasto, светлые пейзажи Рая: sunset, river, garden, falls; `paradise: [{from, scene, move}]` в content.json).
   Сборка: `sh kartina/engine/build.sh kartina/<slug>` (~25 мин). Формат content.json как у shorts-gold (без shots). Каждый день
   что-то улучшать: новые сцены, сильный хук, вопрос в конце для комментариев.
+- **Инфографика в КАЖДОМ видео (выбор пользователя 4.12, вариант 1):** поверх «Картины Рая» — анимированные карточки по смыслу слов,
+  `info: [{from, to?, kind, ...}]` в content.json (kartina/engine/info.js): `count` (большая цифра), `steps` (список с иконками, пункт
+  загорается на своём клипе `at`), `compare` (2 = 360), `icon`, `source`. Пример — kartina/hadis-sustavy-info. Карточки count/steps/compare
+  временно убирают арабский блок, поэтому ставить их на хук, советы (a1…) и итог, а не на чтение арабского текста. Иконки — только предметы.
 - **Яркий фон (просьба пользователя 30.11):** в shorts-gold по умолчанию дневное голубое небо и золото светится сразу (`BRIGHT`); ночное небо — только если в content.json `"night": true` (например, дуа перед сном).
 - Ранее (27.11) пользователь просил 3D-формат** («3-д формате, фон каждого видео разный, красивый»): стиль Lemo-Opuscar
   **Low-poly Isometric Island**, движок `shorts3d/engine` (сцены `scene3d`: oasis, island, garden, snow, dawn — у каждого
