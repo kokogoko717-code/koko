@@ -1,0 +1,4 @@
+Surprise Box · Сунна дня #1 — made in code with the Lemo-Opuscar library (Glass Product Render style), three.js.
+Fonts: Inter Tight (SIL OFL 1.1, Google Fonts), Amiri Bold (SIL OFL 1.1, fonts/OFL.txt).
+Sound: synthesized foley and room tone (numpy), no music, no voice.
+Hadith text: Sahih al-Bukhari 887, checked against hadith-api (github.com/fawazahmed0/hadith-api, editions ara-bukhari / rus-bukhari).

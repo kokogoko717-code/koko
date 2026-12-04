@@ -59,3 +59,8 @@ fonar/*/out/
 fonar/*/*.mp4
 fonar/*/fonts/
 fonar/*/voice/
+surprise-box/*/out/
+surprise-box/*/*.mp4
+surprise-box/*/mix.wav
+surprise-box/*/stills/
+surprise-box/*/out_build.log
