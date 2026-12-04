@@ -75,6 +75,10 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 - **С 2.12 третий шортс (АЯТ дня) пользователь загружает сам** («ты отправь — я загружу вручную», 30.11): каждый день делать
   аят-шортс и присылать пользователю файл mp4 + название + описание + субтитры; время — 14:00 UTC (20:00 Бишкек).
   Итого в день: хадис 11:00, аят 14:00 (вручную), длинное 15:00, дуа 17:00 UTC.
+- **Арабский голос (просьба пользователя 4.12):** когда на экране аят или сура на арабском — звучит НАСТОЯЩЕЕ чтение чтеца
+  (не ElevenLabs и не транслитерация). Источник: зеркало everyayah на GitHub (raw.githubusercontent.com/iptvchecker/content-everyayah/main/data/<чтец>/<SSSAAA>.mp3),
+  каждый файл сверять по sha256 с SOURCE-FILES.json. Чтецы: Abdul_Basit_Murattal_192kbps, Husary_Mujawwad_64kbps, Minshawy_Mujawwad_192kbps,
+  Maher_AlMuaiqly_64kbps, Hudhaify_128kbps, Abdullah_Basfar_192kbps (выбор пользователя — ждём; образцы отправлены 4.12). Затем русский перевод смыслов голосом XCV7OOxwKwPMAdSwpD4R.
 - **Субтитры на языках** (30.11): пока ТОЛЬКО английский (решение 30.11: меньше ручной работы пользователю); турецкий и индонезийский — после монетизации. В content.json —
   `i18n: {en: {...}, tr: {...}, id: {...}}` с hook, intro, translit, meaning, advice[], cta[], title, desc; build.sh вызывает
   shorts/engine/srt_i18n.py → subs/<lang>.srt и subs/<lang>_youtube.txt. Аяты — переводы смыслов (en: Sahih International,
