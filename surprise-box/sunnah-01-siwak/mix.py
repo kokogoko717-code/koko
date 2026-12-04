@@ -2,7 +2,7 @@
 import json, os, sys, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.environ['LIB'], 'core/audio'))
-from sfx import SR, t_, env_exp, bp, lp, hp, norm, limit, add
+from sfx import SR, t_, env_exp, bp, lp, hp, norm, limit, add, compress
 
 rng = np.random.default_rng(31)
 ev = json.load(open(os.path.join(HERE, 'events.json')))
@@ -64,13 +64,16 @@ for e in ev['ev']:
 # quiet bed: warm room tone + soft air, dips to near-silence 11.0–11.5 (breath before the reveal)
 tt = np.arange(N) / SR
 room = lp(rng.standard_normal(N), 220, 2) * 1.0 + bp(rng.standard_normal(N), 400, 2500) * .08
-room = norm(room) * .05 * (1 + .15 * np.sin(2 * np.pi * tt / 9))
+room = norm(room) * .08 * (1 + .15 * np.sin(2 * np.pi * tt / 9))
 dip = np.interp(tt, [0, .6, 10.9, 11.0, 11.45, 11.6, DUR - .6, DUR], [0, 1, 1, .08, .08, 1, 1, 0])
 bed[:, 0] = room * dip; bed[:, 1] = np.roll(room, 2400) * dip
 # a gentle ringing tail after the snap (glass resonance), wordless and unmusical
 mix = fx * .5 + bed
 mix *= np.interp(tt, [0, DUR - .6, DUR], [1, 1, 0])[:, None]
-mix = np.stack([limit(mix[:, 0], .7), limit(mix[:, 1], .7)], 1)
+mix = mix / (np.abs(mix).max() + 1e-9)
+mix = np.stack([compress(mix[:, c], .12, 5.0, .002, .12) for c in (0, 1)], 1)
+mix = mix / (np.abs(mix).max() + 1e-9)
+mix = np.stack([limit(mix[:, 0], .45), limit(mix[:, 1], .45)], 1)
 mix = mix / (np.abs(mix).max() + 1e-9) * .85
 sf.write(os.path.join(HERE, 'mix.wav'), mix.astype(np.float32), SR, subtype='FLOAT')
 print('mix.wav', DUR, 's')
