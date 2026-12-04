@@ -3,6 +3,7 @@
 import { Impasto, Strokes, KNIFE, DAB, BRUSH } from './impasto.js';
 import { build } from './scenes.js';
 import { clamp, lerp, ss, seg, eio, hash } from './common.js';
+import { drawInfo, infoFull } from './info.js';
 
 let E, dyn, TL, CT, W, H, WW, WH, SH = [], OV, og, AR, DUR;
 const POST = { light: [-.5, -.65, .7], norm: 2.6, amb: .92, dif: .2, spec: .12, shin: 26, ao: .8, ground: [.95, .9, .8], sat: 1.12, expo: 1.06, vig: .1, contrast: 1.02, weave: .06, lightCol: [1, .97, .9] };
@@ -84,6 +85,7 @@ function overlay(t) {
       const nx = P[i + 1], cont = nx && nx.dua + '_' + nx.page === key && (nx.g0 ?? nx.tr - 1.2) - p.end < .6;
       AR = CT.arpages[key]; SRC = CT.srcs && CT.srcs[p.dua]; g0 = s0; shown = ss(seg(t, s0, s0 + .8)) * (cont ? 1 : 1 - ss(seg(t, p.end - .2, p.end + .25))); }
   }
+  const IF = CT.info ? infoFull(t, CT.info, tm) : 0; shown *= 1 - IF;
   if (shown > 0 && AR) {
     const n = AR.length, maxW = W * (V ? .84 : .62); let fs = V ? (n > 5 ? 60 : n > 3 ? 76 : n > 2 ? 86 : 98) : (n > 2 ? 64 : 76);
     g.font = `700 ${fs}px Naskh`; while (Math.max(...AR.map(l => g.measureText(l).width)) > maxW && fs > 40) { fs -= 2; g.font = `700 ${fs}px Naskh`; }
@@ -101,6 +103,7 @@ function overlay(t) {
     if (SRC) { g.font = `italic ${V ? 34 : 28}px LoraI`; const sw = g.measureText(SRC).width + 40, sy = top + boxH + (V ? 44 : 36); g.fillStyle = 'rgba(34,22,12,.6)'; g.beginPath(); g.roundRect(W / 2 - sw / 2, sy - (V ? 32 : 27), sw, V ? 46 : 40, 18); g.fill(); g.fillStyle = '#fbe7b8'; g.fillText(SRC, W / 2, sy); }
     g.globalAlpha = 1;
   }
+  if (CT.info) drawInfo(g, t, CT.info, tm, W, H);
   // субтитры: светлая плашка внизу
   const act = TL.subs.filter(s => t >= s.t0 && t <= s.t1); if (!act.length) return;
   const order = { tr: 0, ru: 1, narr: 1 }; act.sort((a, b) => order[a.kind] - order[b.kind]);

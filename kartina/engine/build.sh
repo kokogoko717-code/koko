@@ -8,7 +8,7 @@ LIB=${LIB:-/root/lemo-opuscar}; export LIB
 PY=${PY:-"$LIB/.venv/bin/python"}; NAME=$(basename "$PROJ")
 SIZE=$(python3 -c "import json;print(json.load(open('$PROJ/content.json')).get('size','1080x1920'))")
 mkdir -p "$PROJ/out" "$PROJ/fonts"
-cp "$ENG"/index.html "$ENG"/main.js "$ENG"/film.js "$ENG"/scenes.js "$ENG"/impasto.js "$ENG"/plate.js "$ENG"/common.js "$PROJ"/; cp "$ENG"/fonts/* "$PROJ/fonts/"
+cp "$ENG"/index.html "$ENG"/main.js "$ENG"/film.js "$ENG"/scenes.js "$ENG"/impasto.js "$ENG"/plate.js "$ENG"/common.js "$ENG"/info.js "$PROJ"/; cp "$ENG"/fonts/* "$PROJ/fonts/"
 cd "$PROJ"
 "$PY" "$SH/tts_eleven.py"
 "$PY" "$SH/timeline.py" --srt "$PROJ/subtitles_ru.srt"
