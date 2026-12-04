@@ -59,3 +59,13 @@ fonar/*/out/
 fonar/*/*.mp4
 fonar/*/fonts/
 fonar/*/voice/
+en-channel/*/out/
+en-channel/*/voice/
+en-channel/*/fonts/
+en-channel/*/*.mp4
+en-channel/*/index.html
+en-channel/*/main.js
+en-channel/*/film.js
+en-channel/*/scenes.js
+en-channel/*/lantern.js
+en-channel/*/common.js

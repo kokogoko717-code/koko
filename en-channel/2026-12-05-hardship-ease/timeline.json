@@ -1,0 +1,141 @@
+{
+ "DUR": 57.02,
+ "marks": {
+  "h1": 0.5,
+  "calm": 5.762,
+  "world": 5.862,
+  "duas": [
+   {
+    "n": 1,
+    "intro": 8.703,
+    "start": 8.203,
+    "end": 44.043
+   }
+  ],
+  "cta": 49.083999999999996,
+  "out": 54.025,
+  "rise": 1000000000.0
+ },
+ "vo": [
+  {
+   "id": "h1",
+   "t": 0.5,
+   "d": 5.162
+  },
+  {
+   "id": "si",
+   "t": 6.462,
+   "d": 2.241
+  },
+  {
+   "id": "d1_0_tr",
+   "t": 10.703,
+   "d": 8.62
+  },
+  {
+   "id": "d1_0_ru",
+   "t": 20.523,
+   "d": 5.05
+  },
+  {
+   "id": "d1_0_tr",
+   "t": 27.673,
+   "d": 8.62
+  },
+  {
+   "id": "d1_0_ru",
+   "t": 37.493,
+   "d": 5.05
+  },
+  {
+   "id": "a1",
+   "t": 44.843,
+   "d": 3.541
+  },
+  {
+   "id": "c1",
+   "t": 49.084,
+   "d": 4.541
+  }
+ ],
+ "subs": [
+  {
+   "t0": 0.4,
+   "t1": 6.312,
+   "text": "Going through something hard right now? Allah made you a promise. Twice.",
+   "kind": "narr"
+  },
+  {
+   "t0": 6.362,
+   "t1": 9.203,
+   "text": "Quran 94:5–6",
+   "kind": "narr"
+  },
+  {
+   "t0": 20.423,
+   "t1": 26.923,
+   "text": "“For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.” (Quran 94:5–6)",
+   "kind": "ru"
+  },
+  {
+   "t0": 37.393,
+   "t1": 43.893,
+   "text": "“For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.” (Quran 94:5–6)",
+   "kind": "ru"
+  },
+  {
+   "t0": 44.743,
+   "t1": 48.934000000000005,
+   "text": "Not after hardship. With it. The ease is already on its way.",
+   "kind": "narr"
+  },
+  {
+   "t0": 48.984,
+   "t1": 55.084,
+   "text": "Write “Alhamdulillah” and share this with someone who needs it today.",
+   "kind": "narr"
+  }
+ ],
+ "pages": [
+  {
+   "dua": 1,
+   "page": 0,
+   "rep": 0,
+   "g0": 8.203,
+   "tr": 10.703,
+   "ru": 20.523,
+   "end": 27.073
+  },
+  {
+   "dua": 1,
+   "page": 0,
+   "rep": 1,
+   "g0": null,
+   "tr": 27.673,
+   "ru": 37.493,
+   "end": 44.043
+  }
+ ],
+ "ev": [
+  {
+   "t": 10.703,
+   "type": "flash"
+  },
+  {
+   "t": 8.203,
+   "type": "gather"
+  },
+  {
+   "t": 27.673,
+   "type": "flash"
+  },
+  {
+   "t": 44.043,
+   "type": "gust"
+  },
+  {
+   "t": 54.025,
+   "type": "out"
+  }
+ ]
+}

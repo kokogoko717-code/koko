@@ -118,4 +118,6 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 ### Второй канал «Surprise ASMR» (@Colour_1971): англоязычный (пользователь 4.12)
 - Аудитория — иностранцы (английский). **Каждый день 1 видео**; загружает пользователь вручную: присылать mp4 + название/описание/теги.
 - Стиль — один на весь канал, красивый и НЕ как на первом канале. Голос ElevenLabs — **другой, не XCV7OOxwKwPMAdSwpD4R**.
-- План, сценарии и образцы голосов — `en-channel/PLAN.md` (ждёт выбора пользователя: название, голос, стиль).
+- План, сценарии и образцы голосов — `en-channel/PLAN.md`. Первое видео 4.12: en-channel/2026-12-05-hardship-ease, стиль Paper-cut Lightbox
+  (`sh fonar/engine/build.sh en-channel/<дата-тема>`, ~5 мин), голос William `ruBC11gvnFsfA2dpiBh1` (выбран по умолчанию, пока пользователь не выбрал),
+  в content.json `voice`, `"lang": "en"`, `"pbuh_say": "peace be upon him"`. Рядом upload.txt (название, описание, теги) + subtitles.srt.

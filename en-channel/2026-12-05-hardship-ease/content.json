@@ -1,0 +1,59 @@
+{
+ "voice": "ruBC11gvnFsfA2dpiBh1",
+ "lang": "en",
+ "pbuh_say": "peace be upon him",
+ "hook": {
+  "sub": "Going through something hard right now? Allah made you a promise. Twice.",
+  "say": "Going through something hard right now? ... Allah made you a promise. Twice."
+ },
+ "intro": {
+  "sub": "Quran 94:5–6",
+  "say": "Surah Ash-Sharh, verses five and six."
+ },
+ "page": {
+  "quran": "94:5-6",
+  "ar": [
+   "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا"
+  ],
+  "ar_v": [
+   "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+   "إِنَّ مَعَ الْعُسْرِ يُسْرًا"
+  ],
+  "ru": "“For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.” (Quran 94:5–6)",
+  "ru_say": "For indeed, with hardship will be ease. Indeed, with hardship will be ease."
+ },
+ "reps": 2,
+ "src": "Quran 94:5–6 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)",
+ "advice": [
+  {
+   "sub": "Not after hardship. With it. The ease is already on its way."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Write “Alhamdulillah” and share this with someone who needs it today.",
+   "say": "Write Alhamdulillah in the comments, and share this with someone who needs it today."
+  }
+ ],
+ "lantern": [
+  {
+   "scene": "pustynya",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr",
+   "scene": "masjid",
+   "move": "driftL"
+  },
+  {
+   "from": "a1",
+   "scene": "sad",
+   "move": "push"
+  },
+  {
+   "from": "c1",
+   "scene": "masjid",
+   "move": "pull"
+  }
+ ]
+}

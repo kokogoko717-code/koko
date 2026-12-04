@@ -2,7 +2,7 @@
 import os, json
 PROJ = os.environ.get('PROJ', os.getcwd())
 C = json.load(open(os.path.join(PROJ, 'content.json'), encoding='utf-8'))
-PBUH_SAY = 'мир ему и благословение'
+PBUH_SAY = C.get('pbuh_say', 'мир ему и благословение')
 def _say(x): return x.get('say', x['sub']).replace(' ﷺ', ', ' + PBUH_SAY + ',')
 HOOK = [dict(id='h1', sub=C['hook']['sub'], say=_say(C['hook']))]
 SHORT_INTRO = dict(id='si', sub=C['intro']['sub'], say=_say(C['intro']))

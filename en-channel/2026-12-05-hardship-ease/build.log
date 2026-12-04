@@ -1,0 +1,35 @@
+total voice 29.2 s
+DUR 57.02 s = 0:57 | pages 2
+mix 57.02 s
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+w1 0/456  4s
+w2 0/456  5s
+w0 0/456  5s
+w0 60/456  19s
+w1 60/456  23s
+w2 60/456  23s
+w0 120/456  38s
+w1 120/456  43s
+w2 120/456  44s
+w0 180/456  58s
+w1 180/456  64s
+w2 180/456  71s
+w0 240/456  78s
+w1 240/456  87s
+w2 240/456  92s
+w0 300/456  106s
+w1 300/456  110s
+w2 300/456  119s
+w0 360/456  128s
+w1 360/456  132s
+w2 360/456  142s
+w0 420/456  150s
+w1 420/456  154s
+w2 420/456  164s
+done /home/user/koko/en-channel/2026-12-05-hardship-ease/out/video.mp4 1368 frames 177s
+/home/user/koko/en-channel/2026-12-05-hardship-ease/2026-12-05-hardship-ease.mp4
+    I:         -14.0 LUFS
+    LRA:         9.3 LU
+    Peak:       -1.5 dBFS
+done: /home/user/koko/en-channel/2026-12-05-hardship-ease/2026-12-05-hardship-ease.mp4
+EXIT 0

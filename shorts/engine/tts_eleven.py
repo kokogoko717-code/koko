@@ -9,14 +9,15 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.environ.get('PROJ', os.getcwd()); sys.path.insert(0, HERE)
 import script as S
 
-VOICE = 'XCV7OOxwKwPMAdSwpD4R'            # голос, выбранный пользователем 27.11 (замена прежнего)
+VOICE = S.C.get('voice', 'XCV7OOxwKwPMAdSwpD4R')   # по умолчанию голос «Путь к Раю» (27.11); второй (английский) канал задаёт свой в content.json
+LANG = S.C.get('lang', 'ru')
 MODEL = 'eleven_multilingual_v2'
 SETTINGS = dict(stability=0.62, similarity_boost=0.8, style=0.1, use_speaker_boost=True, speed=0.9)
 OUT = os.path.join(PROJ, 'voice')
 
 
-def tts(text, mp3, lang='ru', seed=7, settings=None):
-    body = json.dumps(dict(text=text, model_id=MODEL, voice_settings=settings or SETTINGS, language_code=lang, seed=seed)).encode()
+def tts(text, mp3, lang=None, seed=7, settings=None):
+    body = json.dumps(dict(text=text, model_id=MODEL, voice_settings=settings or SETTINGS, language_code=lang or LANG, seed=seed)).encode()
     req = urllib.request.Request('https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128' % VOICE, body,
                                  {'Content-Type': 'application/json', 'xi-api-key': os.environ.get('ELEVEN_KEY', 'proxy-injected')})
     with urllib.request.urlopen(req, timeout=120) as r, open(mp3, 'wb') as f: f.write(r.read())
