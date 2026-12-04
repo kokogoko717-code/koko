@@ -1,6 +1,6 @@
-"""Sound for «Сунна дня #1»: no music, no voice. Quiet room/air bed + glass and metal foley from events.json → mix.wav (48 k stereo)."""
+"""Sound for a Surprise Box episode: no music, no voice. Quiet room/air bed + glass and metal foley from events.json → mix.wav (48 k stereo)."""
 import json, os, sys, numpy as np, soundfile as sf
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.environ['LIB'], 'core/audio'))
 from sfx import SR, t_, env_exp, bp, lp, hp, norm, limit, add, compress
 
@@ -65,11 +65,11 @@ for e in ev['ev']:
 tt = np.arange(N) / SR
 room = lp(rng.standard_normal(N), 220, 2) * 1.0 + bp(rng.standard_normal(N), 400, 2500) * .08
 room = norm(room) * .08 * (1 + .15 * np.sin(2 * np.pi * tt / 9))
-dip = np.interp(tt, [0, .6, 10.9, 11.0, 11.45, 11.6, DUR - .6, DUR], [0, 1, 1, .08, .08, 1, 1, 0])
+dip = np.interp(tt, [0, 7.9, 8.0, 8.35, 8.5, DUR], [1, 1, .08, .08, 1, 1])
 bed[:, 0] = room * dip; bed[:, 1] = np.roll(room, 2400) * dip
 # a gentle ringing tail after the snap (glass resonance), wordless and unmusical
 mix = fx * .5 + bed
-mix *= np.interp(tt, [0, DUR - .6, DUR], [1, 1, 0])[:, None]
+mix *= np.interp(tt, [0, .015, DUR - .015, DUR], [0, 1, 1, 0])[:, None]   # loop: only click-free micro fades
 mix = mix / (np.abs(mix).max() + 1e-9)
 mix = np.stack([compress(mix[:, c], .12, 5.0, .002, .12) for c in (0, 1)], 1)
 mix = mix / (np.abs(mix).max() + 1e-9)

@@ -1,0 +1,31 @@
+{
+  "n": 4,
+  "object": "tape",
+  "next_object": "knot",
+  "name": "A TAPE MEASURE",
+  "sub": "…look at the metal tip",
+  "head": "Why is the hook loose?",
+  "body": "It's not broken. The hook slides exactly its own thickness: pushed in, it measures inside; pulled out, it measures outside. Both start at true zero.",
+  "src": "Tape measure design  ·  “true zero” sliding end hook",
+  "macro": {
+    "el": 0.45,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      38,
+      32
+    ],
+    "az": [
+      0.9,
+      0.6
+    ],
+    "tilt": 0.0001,
+    "at": [
+      25.5,
+      -9,
+      0
+    ]
+  },
+  "glow": "#fff0a8",
+  "next_glow": "#c9ffb8"
+}

@@ -119,9 +119,13 @@ sh ~/.claude/plugins/cache/lemolab/lemo-opuscar/*/skills/lemo-opuscar/scripts/se
 
 - Решение пользователя 4.12 (последнее): **американский канал**, НЕ ислам и НЕ детские мультики. Формат «**What's inside?**»: в коробке —
   **полезный сюрприз**, актуальный для американской аудитории YouTube (полезные факты о вещах, лайфхаки, «почему так устроено»).
-- Вертикальный шортс 1080×1920, ~35 с, текст на экране **по-английски**, без голоса (только звуки и тихий фон), без чужих брендов и логотипов.
-  Движок — Lemo-Opuscar Glass Product Render: `surprise-box/usa-01-pen-cap/` (стеклянная коробка → «What's inside?» → 3-2-1 →
-  предмет → «Why…?» + короткое объяснение + источник → тизер «BOX #2 · TOMORROW»). Каждый факт проверять по надёжному источнику и указывать его.
+- Вертикальный шортс 1080×1920, 28 с, текст на экране **по-английски**, без голоса (только звуки и тихий фон), без чужих брендов и логотипов.
+  Движок — Lemo-Opuscar Glass Product Render: `surprise-box/engine/` (story.js, main.js, product.js с моделями `OBJECTS`, mix.py).
+  Серии — `surprise-box/epNN-<slug>/content.json` (n, object, next_object, name, sub, head, body, src, macro{el,lookY,focusY,d,az,tilt,at?},
+  glow, next_glow) + UPLOAD.md. Сборка: `sh surprise-box/engine/build.sh surprise-box/epNN-<slug>` (~35 мин); `STILLS="11.5 24"` — только кадры.
+  Ролик 28 с **закольцован** (последний кадр = первый), в конце — силуэт РЕАЛЬНОГО предмета следующей серии в коробке «BOX #n+1 · TOMORROW»
+  и «Comment your guess ↓»: значит, next_object серии N = object серии N+1 (модель добавить в product.js заранее).
+  Очередь: #1 pencap, #2 padlock, #3 window, #4 tape; дальше — новые полезные факты о вещах (каждый проверять по источнику).
 - Название «Surprise Box» оставить. **Пользователь загружает сам**: присылать mp4 + title + description + tags (по-английски).
   Канал не подключён к vidIQ. Видео каждый день.
 - Ролик «Сунна дня #1 — сивак» (`surprise-box/sunnah-01-siwak/`, русский) для этого канала не подходит; можно отдать на «Путь к Раю».

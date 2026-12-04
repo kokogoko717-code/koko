@@ -1,0 +1,9 @@
+{
+  "n": 1, "object": "pencap", "next_object": "padlock",
+  "name": "A PEN CAP", "sub": "…now look at the top",
+  "head": "Why is there a hole?",
+  "body": "It's a safety vent. If a cap is ever swallowed by accident, the hole lets air pass through. Many pen caps are made this way on purpose.",
+  "src": "Safety standard ISO 11540  ·  caps for writing instruments",
+  "macro": { "el": 0.62, "lookY": 19, "focusY": 11 },
+  "glow": "#ffd9a8", "next_glow": "#ffc0d4"
+}

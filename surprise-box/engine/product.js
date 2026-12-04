@@ -1,0 +1,146 @@
+// Surprise Box #1: a frosted-glass cube with a hinged clear lid; inside, a tiny planet (opaque, emissive bands) with a gold ring and a moon.
+// Units: millimetres. Floor at y = -15; the box stands on it.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+export const ACC_A = new THREE.Color('#ffb45a');   // accent: amber
+export const ACC_B = new THREE.Color('#ff7aa8');   // → rose
+
+export function glass(o = {}) {
+  return new THREE.MeshPhysicalMaterial(Object.assign({
+    color: '#ffffff', metalness: 0, roughness: .015, transmission: 1, thickness: 4, ior: 1.5,
+    dispersion: 5, attenuationColor: new THREE.Color('#f6f8fa'), attenuationDistance: 200,
+    specularIntensity: 1, envMapIntensity: 1.25, side: THREE.DoubleSide,
+  }, o));
+}
+const metal = (color, rough, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color, metalness: 1, roughness: rough, envMapIntensity: 1.3 }, o));
+
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+// —— the box ——
+export const BOX = { s: 40, floor: -15 };
+export function makeBox(glowCol = '#ffd9a8') {
+  const root = new THREE.Group(); const { s, floor } = BOX;
+  const cy = floor + s / 2;
+  // walls: frosted glass (roughness/transmission animated → clear on the snap)
+  const wallMat = glass({ color: '#eef1f4', roughness: .42, transmission: .86, thickness: 10, dispersion: 1.5, envMapIntensity: 1.1 });
+  const body = new THREE.Mesh(new RoundedBoxGeometry(s, s, s, 6, 2.4), wallMat); body.position.y = cy; root.add(body);
+  // satin metal base plate + top rim
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(s + 3, 2.2, s + 3, 4, 1), metal('#2a2c30', .35)); plate.position.y = floor + 1.1; root.add(plate);
+  // lid: clear glass slab hinged on the back top edge
+  const lidPivot = new THREE.Group(); lidPivot.position.set(0, floor + s, -s / 2); root.add(lidPivot);
+  const lidMat = glass({ thickness: 3, roughness: .42, transmission: .86, color: '#eef1f4' });
+  const lid = new THREE.Mesh(new RoundedBoxGeometry(s + 2, 3, s + 2, 4, 1.2), lidMat); lid.position.set(0, 1.6, s / 2); lidPivot.add(lid);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 16), metal('#d8b46a', .18)); knob.position.set(0, 3.6, s / 2); lidPivot.add(knob);
+  const hinge = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, s * .6, 32), metal('#e6e8ea', .1)); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, floor + s + .6, -s / 2 - .4); root.add(hinge);
+  // backlight: an opaque emissive card behind the contents (the frost blurs it into a glow → silhouette of whatever is inside)
+  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(glowCol) });
+  const card = new THREE.Mesh(new THREE.CircleGeometry(15, 64), glowMat); card.position.set(0, cy, -s / 2 + 3); root.add(card);
+  const inner = new THREE.PointLight(glowCol, 0, 80, 2); inner.position.set(0, cy, -8); root.add(inner);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return {
+    root, body, lidPivot, wallMat, lidMat, cy,
+    setFrost(f) {   // 1 = frosted, 0 = clear
+      for (const m of [wallMat, lidMat]) { m.roughness = .015 + .405 * f; m.transmission = 1 - .14 * f; m.thickness = 4 + 6 * f; m.dispersion = 5 - 3.5 * f; m.color.set('#ffffff').lerp(new THREE.Color('#eef1f4'), f); }
+    },
+    setGlow(I) { glowMat.color.set(glowCol).multiplyScalar(I * 1.8); card.visible = I > .001; inner.intensity = I * 10; },
+  };
+}
+
+// —— the surprise: a (giant) pen cap with a vent hole in its top ——
+export function makePenCap() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const L = 26, R = 3.6, h = 1.15;   // length, outer radius, vent hole radius
+  // closed lathe profile: inner wall → open bottom rim → outer wall → rounded top → vent hole edge
+  const P = [];
+  P.push([R - .7, L / 2 - 1.2]); P.push([R - .7, -L / 2 + .3]); P.push([R - .35, -L / 2]); P.push([R, -L / 2 + .35]);
+  for (let i = 0; i <= 20; i++) { const u = i / 20; P.push([R * (1 - .07 * u), -L / 2 + .35 + u * (L - 3.2)]); }
+  for (let i = 1; i <= 16; i++) { const a = i / 16 * Math.PI / 2; P.push([h + (R * .93 - h) * Math.cos(a) , L / 2 - 2.85 + 2.85 * Math.sin(a)]); }
+  P.push([h, L / 2 - .2]); P.push([h, L / 2 - 1.2]); P.push([R - .7, L / 2 - 1.2]);
+  const plastic = new THREE.MeshPhysicalMaterial({ color: '#1f6fe0', roughness: .22, metalness: 0, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 1.4, side: THREE.DoubleSide });
+  const shell = new THREE.Mesh(new THREE.LatheGeometry(P.map(([x, y]) => new THREE.Vector2(x, y)), 96), plastic); body.add(shell);
+  // a dark plug deep inside so the vent reads as a hole, not a dot
+  const inside = new THREE.Mesh(new THREE.CircleGeometry(R - .72, 48), new THREE.MeshBasicMaterial({ color: '#050608' })); inside.rotation.x = Math.PI / 2; inside.position.y = L / 2 - 1.25; body.add(inside);
+  // pocket clip
+  const clipMat = new THREE.MeshPhysicalMaterial({ color: '#1a5cc0', roughness: .25, clearcoat: 1, envMapIntensity: 1.4 });
+  const clip = new THREE.Mesh(new RoundedBoxGeometry(2.2, L * .72, 1.1, 3, .45), clipMat); clip.position.set(0, L * .08, R + 1.0); body.add(clip);
+  const bridge = new THREE.Mesh(new RoundedBoxGeometry(2.2, 2.2, 1.9, 3, .5), clipMat); bridge.position.set(0, L / 2 - 2.6, R + .4); body.add(bridge);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 4, 10); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L, update(t, energy) { body.rotation.set(.1 * Math.sin(t * .5), t * .45, .28 + .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+// —— the next box's secret (only ever seen as a silhouette): a knotted shape ——
+export function makeMystery() {
+  const m = new THREE.Mesh(new THREE.TorusKnotGeometry(7, 2.2, 160, 24, 2, 3), new THREE.MeshPhysicalMaterial({ color: '#1a1a1e', roughness: .5, metalness: .5 }));
+  m.frustumCulled = false; return m;
+}
+
+// —— a padlock with a tiny drain hole in the bottom of its body ——
+export function makePadlock() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const brass = new THREE.MeshPhysicalMaterial({ color: '#d9a84a', metalness: 1, roughness: .28, clearcoat: .3, envMapIntensity: 1.5 });
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#d6dade', metalness: 1, roughness: .16, envMapIntensity: 1.5 });
+  const dark = new THREE.MeshBasicMaterial({ color: '#040405' });
+  const bw = 20, bh = 16, bd = 9;
+  const blk = new THREE.Mesh(new RoundedBoxGeometry(bw, bh, bd, 6, 2.2), brass); blk.position.y = -bh / 2 + 1; body.add(blk);
+  // shackle: a U of polished steel
+  const sr = 6.2, st = 1.5;
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(sr, st, 32, 64, Math.PI), steel); arc.position.y = 8; body.add(arc);
+  for (const x of [-sr, sr]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(st, st, 8, 32), steel); leg.position.set(x, 4, 0); body.add(leg); }
+  // keyhole on the front
+  const kh = new THREE.Group(); kh.position.set(0, -bh / 2 + 1, bd / 2 + .02);
+  const c1 = new THREE.Mesh(new THREE.CircleGeometry(1.3, 32), dark); c1.position.y = 1; kh.add(c1);
+  const c2 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3.2), dark); c2.position.y = -.6; kh.add(c2); body.add(kh);
+  // the secret: a small drain hole underneath
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), dark); hole.rotation.x = Math.PI / 2; hole.position.set(3.5, -bh + 1 - .03, 0); body.add(hole);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, .18, 12, 48), steel); ring.rotation.x = Math.PI / 2; ring.position.copy(hole.position); body.add(ring);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 4, 10); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.15 * Math.sin(t * .5), t * .45, .08 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+// —— an airplane cabin window (frame + inner pane with the tiny "breather" hole) ——
+function rrect(w, h, r) { const sh = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; }
+export function makeWindow() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const frameShape = rrect(22, 30, 9); frameShape.holes.push(rrect(14.5, 22, 6.5));
+  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(frameShape, { depth: 3, bevelEnabled: true, bevelThickness: .8, bevelSize: .8, bevelSegments: 4, curveSegments: 32 }),
+    new THREE.MeshPhysicalMaterial({ color: '#eef0f2', roughness: .45, clearcoat: .4, envMapIntensity: 1.3 }));
+  frame.position.z = -1.5; body.add(frame);
+  // outer "sky" card far behind the pane: a soft blue gradient (opaque, so it also reads through frosted glass)
+  const sky = new THREE.Mesh(new THREE.ShapeGeometry(rrect(15, 22.5, 6.6), 24), new THREE.MeshBasicMaterial({ color: '#7fb6ff' })); sky.position.z = -1.2; body.add(sky);
+  const cloud = new THREE.Mesh(new THREE.CircleGeometry(3.2, 32), new THREE.MeshBasicMaterial({ color: '#f4f8ff' })); cloud.scale.set(1.6, .7, 1); cloud.position.set(-1.5, -4, -1.1); body.add(cloud);
+  // inner pane (slightly milky acrylic) with the breather hole near the bottom
+  const pane = new THREE.Mesh(new THREE.ShapeGeometry(rrect(14.2, 21.6, 6.3), 24), new THREE.MeshPhysicalMaterial({ color: '#dfe8f0', roughness: .12, transmission: .0, transparent: true, opacity: .28, envMapIntensity: 1.5 }));
+  pane.position.z = 1.0; body.add(pane);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(.45, 24), new THREE.MeshBasicMaterial({ color: '#0a0c10' })); hole.position.set(0, -8.2, 1.05); body.add(hole);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.5, .1, 8, 32), new THREE.MeshPhysicalMaterial({ color: '#c8ccd2', metalness: 1, roughness: .2 })); ring.position.copy(hole.position); body.add(ring);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 4, 12); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.1 * Math.sin(t * .5), -.6 + .9 * Math.sin(t * .35), .06 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+// —— a tape measure (case + blade + the loose end hook) ——
+export function makeTape() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const caseShape = rrect(20, 20, 5);
+  const cs = new THREE.Mesh(new THREE.ExtrudeGeometry(caseShape, { depth: 8, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.2, bevelSegments: 4, curveSegments: 24 }),
+    new THREE.MeshPhysicalMaterial({ color: '#f2c230', roughness: .35, clearcoat: .6, envMapIntensity: 1.2 }));
+  cs.position.z = -4; body.add(cs);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1, 40), new THREE.MeshPhysicalMaterial({ color: '#2a2c30', roughness: .5 })); disc.rotation.x = Math.PI / 2; disc.position.z = 5.4; body.add(disc);
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#e8d27a', metalness: .6, roughness: .3, envMapIntensity: 1.4 });
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(16, .3, 5), steel); blade.position.set(18, -9.5, 0); body.add(blade);
+  for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.18, .32, i % 2 ? 1.4 : 2.4), new THREE.MeshBasicMaterial({ color: '#202020' })); m.position.set(11 + i * 2, -9.32, 1.2 - (i % 2 ? .5 : 0)); body.add(m); }
+  const hookMat = new THREE.MeshPhysicalMaterial({ color: '#dfe3ea', metalness: .55, roughness: .3, envMapIntensity: 1.6 });
+  const hookFlat = new THREE.Mesh(new THREE.BoxGeometry(2.6, .4, 5.4), hookMat); hookFlat.position.set(25.6, -9.4, 0); body.add(hookFlat);
+  const hookLip = new THREE.Mesh(new THREE.BoxGeometry(.5, 3.2, 5.4), hookMat); hookLip.position.set(27, -8.2, 0); body.add(hookLip);
+  for (const z of [-1.4, 1.4]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .6, 16), hookMat); r.position.set(25.2, -9.2, z); body.add(r); }
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 4, 12); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); body.position.x = -6;
+  return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.12 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

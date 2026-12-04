@@ -1,0 +1,9 @@
+{
+  "n": 3, "object": "window", "next_object": "tape",
+  "name": "AN AIRPLANE WINDOW", "sub": "…look near the bottom",
+  "head": "Why is there a tiny hole in it?",
+  "body": "It's a breather hole. It balances the air between the panes, so the strong outer pane holds the cabin pressure, and it stops the window from fogging up.",
+  "src": "Aircraft cabin window design  ·  breather (bleed) hole",
+  "macro": { "el": 0.05, "lookY": 4, "focusY": -8, "d": [60, 52], "tilt": 0.0001, "az": [-0.15, 0.1] },
+  "glow": "#b8e0ff", "next_glow": "#fff0a8"
+}

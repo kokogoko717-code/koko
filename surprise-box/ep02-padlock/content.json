@@ -1,0 +1,9 @@
+{
+  "n": 2, "object": "padlock", "next_object": "window",
+  "name": "A PADLOCK", "sub": "…now look underneath",
+  "head": "What is the tiny hole at the bottom?",
+  "body": "It's a drain hole. Rain that gets inside runs out instead of sitting in the lock, where it could rust or freeze. Many outdoor padlocks have one.",
+  "src": "Outdoor padlock design  ·  drainage hole",
+  "macro": { "el": 0.1, "lookY": 2, "focusY": -10, "d": [80, 70], "tilt": -1.2, "az": [-0.12, 0.12] },
+  "glow": "#ffc0d4", "next_glow": "#b8e0ff"
+}
