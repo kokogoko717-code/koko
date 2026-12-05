@@ -1,0 +1,112 @@
+{
+ "hook": {
+  "sub": "Ты можешь получить награду за дело, которое сделал другой человек. Как?"
+ },
+ "intro": {
+  "sub": "Пророк ﷺ сказал:"
+ },
+ "page": {
+  "ar": [
+   "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"
+  ],
+  "ar_v": [
+   "مَنْ دَلَّ عَلَى خَيْرٍ",
+   "فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"
+  ],
+  "tr": "Ман далля ‘аля хайрин фа ляху мислю аджри фа‘илих",
+  "tr_say": "Ман далля аля хайрин фа ляху мислю аджри фаилих.",
+  "ru": "«Тот, кто указал на благое, получит такую же награду, как и совершивший его»"
+ },
+ "reps": 2,
+ "src": "Муслим 1893",
+ "advice": [
+  {
+   "sub": "Научи ребёнка короткому дуа — и каждый раз, когда он его читает, награда и тебе."
+  },
+  {
+   "sub": "Позови друга на намаз. Перешли полезный урок тому, кому он нужен."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Отправь это видео одному человеку — и награда будет твоей. Подпишись на «Путь к Раю»."
+  }
+ ],
+ "paradise": [
+  {
+   "scene": "river",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_ru",
+   "scene": "garden"
+  },
+  {
+   "from": "a1",
+   "scene": "sunset"
+  },
+  {
+   "from": "c1",
+   "scene": "falls"
+  }
+ ],
+ "info": [
+  {
+   "from": "d1_0_ru+0.2",
+   "to": "a1-0.3",
+   "kind": "compare",
+   "title": "Муслим 1893",
+   "left": {
+    "value": "1",
+    "label": "указал на благо",
+    "icon": "speech"
+   },
+   "right": {
+    "value": "1",
+    "label": "награда как у сделавшего",
+    "icon": "star"
+   },
+   "sign": "="
+  },
+  {
+   "from": "a1-0.2",
+   "to": "c1+3",
+   "kind": "steps",
+   "title": "Укажи на благо сегодня:",
+   "items": [
+    {
+     "icon": "moon",
+     "text": "Научи ребёнка дуа",
+     "at": "a1"
+    },
+    {
+     "icon": "mat",
+     "text": "Позови друга на намаз",
+     "at": "a2"
+    },
+    {
+     "icon": "book",
+     "text": "Перешли полезный урок",
+     "at": "a2+2.4"
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "You can be rewarded for a deed someone else did. How?",
+   "intro": "The Prophet ﷺ said:",
+   "translit": "Man dalla 'ala khayrin fa lahu mithlu ajri fa'ilih",
+   "meaning": "“Whoever guides someone to goodness will have a reward like the one who does it.”",
+   "advice": [
+    "Teach a child a short dua — every time they say it, you are rewarded too.",
+    "Invite a friend to prayer. Send a useful lesson to someone who needs it."
+   ],
+   "cta": [
+    "Send this video to one person — and the reward is yours. Subscribe to “Path to Paradise”."
+   ],
+   "title": "Guide to Good, Get the Same Reward — Hadith (Muslim 1893)",
+   "desc": "“Whoever guides someone to goodness will have a reward like the one who does it.” (Sahih Muslim 1893)\n#shorts #hadith #islam"
+  }
+ }
+}

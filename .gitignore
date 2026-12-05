@@ -60,3 +60,4 @@ fonar/*/*.mp4
 fonar/*/fonts/
 fonar/*/voice/
 kartina/*-info/voice/
+*/*/build.log

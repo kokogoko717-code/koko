@@ -1,0 +1,109 @@
+{
+ "hook": {
+  "sub": "Это дуа Пророк ﷺ говорил чаще всего (ат-Тирмизи 3522).",
+  "say": "Это дуа Пророк ﷺ говорил чаще всего."
+ },
+ "intro": {
+  "sub": "Выучи его сегодня:"
+ },
+ "page": {
+  "ar": [
+   "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"
+  ],
+  "ar_v": [
+   "يَا مُقَلِّبَ الْقُلُوبِ",
+   "ثَبِّتْ قَلْبِي عَلَى دِينِكَ"
+  ],
+  "tr": "Йа Мукаллибаль-кулюб, саббит кальби ‘аля диник",
+  "tr_say": "Йа мукаллибаль кулюб, саббит кальби аля диник.",
+  "ru": "О Переворачивающий сердца, укрепи моё сердце в Твоей религии."
+ },
+ "reps": 3,
+ "src": "ат-Тирмизи 3522 (хасан), 2140",
+ "advice": [
+  {
+   "sub": "Анас спросил: «Ты боишься за нас?» Пророк ﷺ ответил: «Да. Сердца — между двумя перстами Аллаха, Он поворачивает их как пожелает» (ат-Тирмизи 2140).",
+   "say": "Анас спросил: «Ты боишься за нас?» Пророк ﷺ ответил: «Да. Сердца — между двумя перстами Аллаха, Он поворачивает их как пожелает»."
+  },
+  {
+   "sub": "Повтори это дуа сегодня вечером — и каждый день."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Подпишись на «Путь к Раю» и напиши «Амин»."
+  }
+ ],
+ "lantern": [
+  {
+   "scene": "sad",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr",
+   "scene": "masjid",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr#2",
+   "scene": "pustynya",
+   "move": "driftR"
+  },
+  {
+   "from": "a1",
+   "scene": "sad",
+   "move": "pull"
+  }
+ ],
+ "info": [
+  {
+   "from": "h1+0.3",
+   "to": "si+1.5",
+   "kind": "count",
+   "value": 1,
+   "label": "дуа, которое Пророк ﷺ говорил чаще всего",
+   "note": "ат-Тирмизи 3522",
+   "icon": "heart"
+  },
+  {
+   "from": "a2-0.2",
+   "to": "c1+3",
+   "kind": "steps",
+   "title": "Сегодня вечером:",
+   "items": [
+    {
+     "icon": "heart",
+     "text": "Скажи: «Йа Мукаллибаль-кулюб…»",
+     "at": "a2"
+    },
+    {
+     "icon": "moon",
+     "text": "Повтори перед сном",
+     "at": "a2+1.4"
+    },
+    {
+     "icon": "book",
+     "text": "Научи этому дуа близких",
+     "at": "c1"
+    }
+   ]
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "The Prophet ﷺ said this dua more than any other (at-Tirmidhi 3522).",
+   "intro": "Learn it today:",
+   "translit": "Ya Muqallibal-qulub, thabbit qalbi 'ala dinik",
+   "meaning": "O Turner of the hearts, keep my heart firm upon Your religion.",
+   "advice": [
+    "Anas asked: “Do you fear for us?” The Prophet ﷺ said: “Yes. The hearts are between two fingers of the fingers of Allah; He turns them as He wills” (at-Tirmidhi 2140).",
+    "Repeat this dua tonight — and every day."
+   ],
+   "cta": [
+    "Subscribe to “Path to Paradise” and write “Ameen”."
+   ],
+   "title": "O Turner of the Hearts — the Dua the Prophet ﷺ Said Most (Tirmidhi 3522)",
+   "desc": "“O Turner of the hearts, keep my heart firm upon Your religion.” (at-Tirmidhi 3522, 2140)\n#shorts #dua #islam"
+  }
+ }
+}
