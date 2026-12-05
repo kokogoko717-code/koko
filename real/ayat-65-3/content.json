@@ -1,0 +1,52 @@
+{
+ "hook": {
+  "sub": "Переживаешь за свой удел и пропитание? Послушай, что обещает Аллах."
+ },
+ "intro": {
+  "sub": "Сура «ат-Таляк». «Тому, кто боится Аллаха, Он создаёт выход из положения» (65:2) — и дальше:",
+  "say": "Сура ат-Таляк. «Тому, кто боится Аллаха, Он создаёт выход из положения». И дальше:"
+ },
+ "page": {
+  "quran": "65:3",
+  "ar": [
+   "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا"
+  ],
+  "ar_v": [
+   "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",
+   "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+   "إِنَّ اللَّهَ بَالِغُ أَمْرِهِ",
+   "قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا"
+  ],
+  "tr": "Ва йарзукху мин хайсу ля йахтасиб, ва ман йатаваккаль ‘аля-Ллахи фа хува хасбух, инна-Ллаха балигу амрих, кад джа‘аля-Ллаху ли кулли шай’ин кадра",
+  "tr_say": "Ва ярзукху мин хайсу ля яхтасиб.",
+  "ru": "…и наделяет его уделом оттуда, откуда он даже не предполагает. Тому, кто уповает на Аллаха, достаточно Его. Аллах доводит до конца Своё дело. Аллах установил меру для каждой вещи."
+ },
+ "reps": 1,
+ "src": "Коран 65:2–3, перевод смыслов Э. Кулиева",
+ "advice": [
+  {
+   "sub": "Делай то, что в твоих силах, бойся Аллаха и уповай на Него — удел придёт."
+  }
+ ],
+ "cta": [
+  {
+   "sub": "Напиши «Хасбуналлах» и подпишись на «Путь к Раю»."
+  }
+ ],
+ "i18n": {
+  "en": {
+   "hook": "Worried about your provision? Listen to what Allah promises.",
+   "intro": "Surah At-Talaq. “Whoever fears Allah — He will make for him a way out” (65:2) — and then:",
+   "translit": "Wa yarzuqhu min haythu la yahtasib, wa man yatawakkal 'ala-llahi fa huwa hasbuh, inna-llaha baligu amrih, qad ja'ala-llahu li kulli shay'in qadra",
+   "meaning": "And will provide for him from where he does not expect. And whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent.",
+   "advice": [
+    "Do what is in your power, fear Allah and rely on Him — your provision will come."
+   ],
+   "cta": [
+    "Write “Hasbunallah” and subscribe to “Path to Paradise”."
+   ],
+   "title": "He Will Provide From Where You Do Not Expect — Quran 65:3",
+   "desc": "Quran 65:2–3 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)\n#shorts #quran #rizq #islam"
+  }
+ }
+}
