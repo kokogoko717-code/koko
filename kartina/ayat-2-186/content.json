@@ -1,0 +1,43 @@
+{
+ "hook": {"sub": "Тебе кажется, что Аллах не слышит твоё дуа? Послушай этот аят."},
+ "intro": {"sub": "Сура «аль-Бакара», аят 186:"},
+ "page": {
+  "quran": "2:186",
+  "ar": ["وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ"],
+  "ar_v": ["وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ", "أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ", "فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي", "لَعَلَّهُمْ يَرْشُدُونَ"],
+  "tr": "Ва иза са’аляка ‘ибади ‘анни фа-инни кариб, уджибу да‘вата-д-да‘и иза да‘ан, фаль-йастаджибу ли валь-йу’мину би ля‘аллахум йаршудун",
+  "tr_say": "Ва иза саалека ибади анни фаинни кариб, уджибу даъвата ддаи иза даан, фальястаджибу ли вальюъмину би ляъаллахум яршудун.",
+  "ru": "Если Мои рабы спросят тебя обо Мне, то ведь Я близок и отвечаю на зов молящегося, когда он взывает ко Мне. Пусть же они отвечают Мне и веруют в Меня, — быть может, они последуют верным путём."
+ },
+ "reps": 1,
+ "src": "Коран 2:186, перевод смыслов Э. Кулиева",
+ "advice": [
+  {"sub": "Аллах близок. Проси Его прямо сейчас, своими словами."},
+  {"sub": "Отвечай Аллаху: намаз и послушание — и верь, что Он слышит."}
+ ],
+ "cta": [{"sub": "О чём ты сегодня попросишь Аллаха? Напиши «Амин». Подпишись на «Путь к Раю»."}],
+ "paradise": [
+  {"scene": "sunset", "move": "rise"},
+  {"from": "d1_0_tr", "scene": "falls", "move": "push"},
+  {"from": "d1_0_ru", "scene": "river", "move": "driftL"},
+  {"from": "a1", "scene": "garden", "move": "push"}
+ ],
+ "info": [
+  {"from": "a1-0.3", "to": "c1+3", "kind": "steps", "title": "Аллах близок (Коран 2:186):",
+   "items": [
+    {"icon": "moon", "text": "Проси Аллаха — Он слышит", "at": "a1"},
+    {"icon": "mat", "text": "Отвечай Ему послушанием", "at": "a2"},
+    {"icon": "star", "text": "Верь — и Он поведёт верным путём", "at": "a2+2.2"}
+   ]}
+ ],
+ "i18n": {"en": {
+  "hook": "Do you feel Allah does not hear your dua? Listen to this verse.",
+  "intro": "Surah Al-Baqarah, verse 186:",
+  "translit": "Wa idha sa'alaka 'ibadi 'anni fa-inni qarib, ujibu da'wata-d-da'i idha da'an, fal-yastajibu li wal-yu'minu bi la'allahum yarshudun",
+  "meaning": "And when My servants ask you, [O Muhammad], concerning Me — indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided.",
+  "advice": ["Allah is near. Ask Him right now, in your own words.", "Respond to Allah: prayer and obedience — and trust that He hears."],
+  "cta": ["What will you ask Allah for today? Write “Ameen”. Subscribe to “Path to Paradise”."],
+  "title": "Indeed I Am Near — Quran 2:186",
+  "desc": "“And when My servants ask you concerning Me — indeed I am near. I respond to the invocation of the supplicant when he calls upon Me.” (Quran 2:186, Sahih International)\nRecitation: Mishary Rashid Alafasy (everyayah.com)\n#shorts #quran #ayah #dua #islam"
+ }}
+}
