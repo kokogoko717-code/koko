@@ -268,7 +268,7 @@ def main():
     fr_ = font('Lora.ttf', c.get('ru_size', 54 if len(c['ru']) < 150 else 48))
     pa, nla = layout(ar_words, fa, 920, True, int(fa.size * 1.75), 0, 22)
     ar_h = nla * int(fa.size * 1.75)
-    fpb = font('Amiri-Regular.ttf', int(fr_.size * 1.5))          # ﷺ есть только в арабском шрифте, крупнее
+    fpb = font('Amiri-Regular.ttf', int(fr_.size * 1.2))          # ﷺ есть только в арабском шрифте, крупнее
     rf = [fpb if 'ﷺ' in w else fr_ for w in ru_words]
     pr, nlr = layout(ru_words, fr_, 900, False, int(fr_.size * 1.42), 0, 16, rf)
     ru_h = nlr * int(fr_.size * 1.42)
