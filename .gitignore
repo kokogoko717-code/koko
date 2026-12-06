@@ -64,3 +64,6 @@ kartina/*-info/voice/
 real/*/out/
 real/*/voice/
 real/*/*.mp4
+loop/*/out/
+loop/*/voice/*.mp3
+loop/*/*.mp4

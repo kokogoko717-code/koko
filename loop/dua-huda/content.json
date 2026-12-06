@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "night",
+ "label": "ДУА ДНЯ",
+ "hook": "Короткое дуа, которое выучишь за 10 секунд",
+ "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+ "ru": "«О Аллах, я прошу Тебя о верном руководстве, богобоязненности, целомудрии и достатке»",
+ "ru_say": "О Аллах, я прошу Тебя о верном руководстве, богобоязненности, целомудрии и достатке.",
+ "src": "Сахих Муслим 2721",
+ "cta": "Напиши «Амин», если выучил",
+ "en": {
+  "hook": "A short dua you can learn in 10 seconds",
+  "meaning": "“O Allah, I ask You for guidance, piety, chastity and self-sufficiency.” (Sahih Muslim 2721)",
+  "title": "Short Dua for Guidance — Allahumma inni as’aluka al-huda",
+  "desc": "Sahih Muslim 2721 (sunnah.com)"
+ }
+}
