@@ -69,3 +69,4 @@ loop/*/voice/*.mp3
 loop/*/*.mp4
 loop/build.log
 loop/*/poster.jpg
+loop/build*.log

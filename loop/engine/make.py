@@ -118,11 +118,11 @@ def sprite(text, f, color, rtl=False, glow=None, pad=26):
     return a[..., :3][..., ::-1] * a[..., 3:], a[..., 3:], (x0 - pad, y0 - pad)   # BGR premultiplied, alpha, offset
 
 
-def layout(words, f, maxw, rtl, line_h, top, space):
+def layout(words, f, maxw, rtl, line_h, top, space, fonts=None):
     """Перенос по строкам; координаты каждого слова (по центру строки, справа налево для арабского)."""
     d0 = ImageDraw.Draw(Image.new('L', (8, 8)))
     kw = dict(direction='rtl', language='ar') if rtl else {}
-    wd = [d0.textlength(w, font=f, **kw) for w in words]
+    wd = [d0.textlength(w, font=(fonts[i] if fonts else f), **kw) for i, w in enumerate(words)]
     lines, cur, cw = [], [], 0
     for i, w in enumerate(wd):
         if cur and cw + space + w > maxw: lines.append(cur); cur, cw = [], 0
@@ -268,16 +268,17 @@ def main():
     fr_ = font('Lora.ttf', c.get('ru_size', 54 if len(c['ru']) < 150 else 48))
     pa, nla = layout(ar_words, fa, 920, True, int(fa.size * 1.75), 0, 22)
     ar_h = nla * int(fa.size * 1.75)
-    pr, nlr = layout(ru_words, fr_, 900, False, int(fr_.size * 1.42), 0, 16)
+    fpb = font('Amiri-Regular.ttf', int(fr_.size * 1.5))          # ﷺ есть только в арабском шрифте, крупнее
+    rf = [fpb if 'ﷺ' in w else fr_ for w in ru_words]
+    pr, nlr = layout(ru_words, fr_, 900, False, int(fr_.size * 1.42), 0, 16, rf)
     ru_h = nlr * int(fr_.size * 1.42)
     ar_top = 560; ru_top = max(ar_top + ar_h + 70, 1080)
     if ru_top + ru_h > 1600: ru_top = 1600 - ru_h
     pa = [(x, y + ar_top) for x, y in pa]; pr = [(x, y + ru_top) for x, y in pr]
     GOLD, WHITE, DIM = (255, 214, 120, 255), (250, 246, 236, 255), (250, 246, 236, 115)
     S_ar = [(sprite(w, fa, DIM, True), sprite(w, fa, WHITE, True), sprite(w, fa, GOLD, True, glow=((255, 190, 80), 14, .9))) for w in ar_words]
-    fpb = font('Amiri-Regular.ttf', fr_.size)          # ﷺ есть только в арабском шрифте
-    S_ru = [(sprite(w, fpb if 'ﷺ' in w else fr_, DIM), sprite(w, fpb if 'ﷺ' in w else fr_, WHITE),
-             sprite(w, fpb if 'ﷺ' in w else fr_, GOLD, glow=((255, 190, 80), 10, .75))) for w in ru_words]
+    S_ru = [(sprite(w, rf[k], DIM), sprite(w, rf[k], WHITE), sprite(w, rf[k], GOLD, glow=((255, 190, 80), 10, .75)))
+            for k, w in enumerate(ru_words)]
     hook = sprite(c['hook'], font(INTER_B, 76), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55))
     hk_w = hook[1].shape[1] - 52
     if hk_w > 960:   # длинный крючок — в две строки
@@ -296,6 +297,8 @@ def main():
     def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2   # pad 26 с двух сторон
 
     bg = Background(c.get('scene', 'night'), total)
+    yy = np.arange(H, dtype=np.float32)
+    SHADE = (1 - 0.22 * np.clip(np.minimum((yy - 380) / 160, (1880 - yy) / 260), 0, 1))[:, None, None]   # мягкое затемнение под текстом
     out = os.path.join(proj, name + '.mp4')
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS),
                            '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
@@ -307,7 +310,7 @@ def main():
         t = i / FPS
         f = bg.frame(t)
         # затемнение под текстом — читается на любом фоне
-        f[440:1700] *= 0.80
+        f *= SHADE
         # крючок и подпись — всё время (первый и последний кадр одинаковы)
         put(f, label, (cx(label), 150))
         for k, hs in enumerate(hook): put(f, hs, (cx(hs), 225 + k * 92))
