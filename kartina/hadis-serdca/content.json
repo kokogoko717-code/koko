@@ -1,46 +1,108 @@
 {
- "hook": {"sub": "Аллах не смотрит на твою внешность и твоё богатство. На что же Он смотрит?"},
- "intro": {"sub": "Пророк ﷺ сказал:"},
+ "hook": {
+  "sub": "Аллах не смотрит на твою внешность и твоё богатство. На что же Он смотрит?"
+ },
+ "intro": {
+  "sub": "Пророк ﷺ сказал:"
+ },
  "page": {
-  "ar": ["إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"],
-  "ar_v": ["إِنَّ اللَّهَ لَا يَنْظُرُ", "إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ", "وَلَكِنْ يَنْظُرُ", "إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"],
+  "ar": [
+   "إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"
+  ],
+  "ar_v": [
+   "إِنَّ اللَّهَ لَا يَنْظُرُ",
+   "إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ",
+   "وَلَكِنْ يَنْظُرُ",
+   "إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"
+  ],
   "tr": "Инна-Ллаха ля йанзуру иля сувари-кум ва амвали-кум, ва лякин йанзуру иля кулюби-кум ва а‘мали-кум",
   "tr_say": "Инналлаха ля янзуру иля суварикум ва амваликум, ва лякин янзуру иля кулюбикум ва амаликум.",
   "ru": "«Поистине, Аллах не смотрит на ваши облики и ваше имущество, но смотрит на ваши сердца и ваши дела»"
  },
- "reps": 2,
+ "reps": 1,
  "src": "Муслим 2564",
  "advice": [
-  {"sub": "Перед каждым делом спроси себя: ради кого я это делаю?"},
-  {"sub": "Очищай сердце от зависти и гордости — и делай добро, даже маленькое."}
+  {
+   "sub": "Перед каждым делом спроси себя: ради кого я это делаю?"
+  }
  ],
- "cta": [{"sub": "Что ты сегодня сделаешь ради Аллаха? Напиши в комментариях. Подпишись на «Путь к Раю»."}],
+ "cta": [
+  {
+   "sub": "Что ты сегодня сделаешь ради Аллаха? Напиши в комментариях. Подпишись на «Путь к Раю»."
+  }
+ ],
  "paradise": [
-  {"scene": "garden", "move": "push"},
-  {"from": "d1_0_tr", "scene": "river", "move": "driftL"},
-  {"from": "d1_0_ru", "scene": "falls", "move": "rise"},
-  {"from": "a1", "scene": "sunset", "move": "push"},
-  {"from": "a2", "scene": "garden", "move": "pull"}
+  {
+   "scene": "garden",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr",
+   "scene": "river",
+   "move": "driftL"
+  },
+  {
+   "from": "d1_0_ru",
+   "scene": "falls",
+   "move": "rise"
+  },
+  {
+   "from": "a1",
+   "scene": "sunset",
+   "move": "push"
+  }
  ],
  "info": [
-  {"from": "d1_0_ru+0.2", "to": "a1-0.3", "kind": "compare", "title": "Муслим 2564",
-   "left": {"value": "✕", "label": "облик и имущество", "icon": "coin"},
-   "right": {"value": "✓", "label": "сердце и дела", "icon": "heart"}, "sign": "≠"},
-  {"from": "a1-0.2", "to": "c1+3", "kind": "steps", "title": "Сердце и дела сегодня:",
+  {
+   "from": "d1_0_ru+0.2",
+   "to": "a1-0.3",
+   "kind": "compare",
+   "title": "Муслим 2564",
+   "left": {
+    "value": "✕",
+    "label": "облик и имущество",
+    "icon": "coin"
+   },
+   "right": {
+    "value": "✓",
+    "label": "сердце и дела",
+    "icon": "heart"
+   },
+   "sign": "≠"
+  },
+  {
+   "from": "a1-0.2",
+   "to": "c1+3",
+   "kind": "steps",
+   "title": "Сердце и дела сегодня:",
    "items": [
-    {"icon": "heart", "text": "Чистое намерение", "at": "a1"},
-    {"icon": "path", "text": "Без зависти и гордости", "at": "a2"},
-    {"icon": "star", "text": "Маленькое доброе дело", "at": "a2+2.2"}
-   ]}
+    {
+     "icon": "heart",
+     "text": "Чистое намерение",
+     "at": "a1"
+    },
+    {
+     "icon": "star",
+     "text": "Маленькое доброе дело",
+     "at": "a1+2"
+    }
+   ]
+  }
  ],
- "i18n": {"en": {
-  "hook": "Allah does not look at your appearance or your wealth. So what does He look at?",
-  "intro": "The Prophet ﷺ said:",
-  "translit": "Inna-llaha la yanzuru ila suwarikum wa amwalikum, wa lakin yanzuru ila qulubikum wa a'malikum",
-  "meaning": "“Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds.”",
-  "advice": ["Before every deed, ask yourself: who am I doing this for?", "Clean your heart from envy and pride — and do good, even if small."],
-  "cta": ["What will you do for Allah today? Write it in the comments. Subscribe to “Path to Paradise”."],
-  "title": "Allah Looks at Your Heart and Deeds — Hadith (Muslim 2564)",
-  "desc": "“Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds.” (Sahih Muslim 2564)\n#shorts #hadith #islam"
- }}
+ "i18n": {
+  "en": {
+   "hook": "Allah does not look at your appearance or your wealth. So what does He look at?",
+   "intro": "The Prophet ﷺ said:",
+   "translit": "Inna-llaha la yanzuru ila suwarikum wa amwalikum, wa lakin yanzuru ila qulubikum wa a'malikum",
+   "meaning": "“Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds.”",
+   "advice": [
+    "Before every deed, ask yourself: who am I doing this for?"
+   ],
+   "cta": [
+    "What will you do for Allah today? Write it in the comments. Subscribe to “Path to Paradise”."
+   ],
+   "title": "Allah Looks at Your Heart and Deeds — Hadith (Muslim 2564)",
+   "desc": "“Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds.” (Sahih Muslim 2564)\n#shorts #hadith #islam"
+  }
+ }
 }

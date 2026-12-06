@@ -1,46 +1,91 @@
 {
- "hook": {"sub": "Вечер наступил. Скажи эти слова — так говорил Пророк ﷺ каждый вечер.", "say": "Вечер наступил. Скажи эти слова — так говорил Пророк ﷺ каждый вечер."},
- "intro": {"sub": "Дуа вечера:"},
+ "hook": {
+  "sub": "Вечер наступил. Скажи эти слова — так говорил Пророк ﷺ каждый вечер.",
+  "say": "Вечер наступил. Скажи эти слова — так говорил Пророк ﷺ каждый вечер."
+ },
+ "intro": {
+  "sub": "Дуа вечера:"
+ },
  "page": {
-  "ar": ["اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ"],
-  "ar_v": ["اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا", "وَبِكَ نَحْيَا وَبِكَ نَمُوتُ", "وَإِلَيْكَ الْمَصِيرُ"],
+  "ar": [
+   "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ"
+  ],
+  "ar_v": [
+   "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا",
+   "وَبِكَ نَحْيَا وَبِكَ نَمُوتُ",
+   "وَإِلَيْكَ الْمَصِيرُ"
+  ],
   "tr": "Аллахумма бика амсайна, ва бика асбахна, ва бика нахйа, ва бика намуту, ва иляйка-ль-масыр",
   "tr_say": "Аллахумма бика амсайна, ва бика асбахна, ва бика нахья, ва бика намуту, ва иляйкаль масыр.",
   "ru": "О Аллах, с Тобой мы дожили до вечера и с Тобой дожили до утра, с Тобой мы живём и с Тобой умираем, и к Тебе — возвращение."
  },
- "reps": 2,
+ "reps": 1,
  "src": "ат-Тирмизи 3391 (хасан сахих), Абу Дауд 5068",
  "advice": [
-  {"sub": "Утром говори так же, но в конце: «ва иляйка-н-нушур» — «и к Тебе — воскрешение» (ат-Тирмизи 3391).", "say": "Утром говори так же, но в конце: ва иляйкан нушур — и к Тебе воскрешение."},
-  {"sub": "Каждый вечер вручай свою жизнь Аллаху — и засыпай спокойно."}
+  {
+   "sub": "Утром говори так же, но в конце: «ва иляйка-н-нушур» — «и к Тебе — воскрешение» (ат-Тирмизи 3391).",
+   "say": "Утром говори так же, но в конце: ва иляйкан нушур — и к Тебе воскрешение."
+  }
  ],
- "cta": [{"sub": "Сохрани это видео и читай каждый вечер. Напиши «Амин» и подпишись на «Путь к Раю»."}],
+ "cta": [
+  {
+   "sub": "Сохрани это видео и читай каждый вечер. Напиши «Амин» и подпишись на «Путь к Раю»."
+  }
+ ],
  "lantern": [
-  {"scene": "pustynya", "move": "push"},
-  {"from": "d1_0_tr", "scene": "masjid", "move": "push"},
-  {"from": "d1_0_ru", "scene": "sad", "move": "driftL"},
-  {"from": "a1", "scene": "pustynya", "move": "driftR"},
-  {"from": "a2", "scene": "sad", "move": "pull"}
+  {
+   "scene": "pustynya",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_tr",
+   "scene": "masjid",
+   "move": "push"
+  },
+  {
+   "from": "d1_0_ru",
+   "scene": "sad",
+   "move": "driftL"
+  },
+  {
+   "from": "a1",
+   "scene": "pustynya",
+   "move": "driftR"
+  }
  ],
  "info": [
-  {"from": "a1-0.2", "to": "a2-0.3", "kind": "compare", "title": "Конец дуа (ат-Тирмизи 3391)",
-   "left": {"value": "Вечер", "label": "«…ва иляйка-ль-масыр»", "icon": "moon"},
-   "right": {"value": "Утро", "label": "«…ва иляйка-н-нушур»", "icon": "sun"}, "sign": "·"},
-  {"from": "a2-0.2", "to": "c1+3", "kind": "steps", "title": "Сегодня вечером:",
-   "items": [
-    {"icon": "moon", "text": "Скажи дуа вечера", "at": "a2"},
-    {"icon": "heart", "text": "Вручи день Аллаху", "at": "a2+1.6"},
-    {"icon": "book", "text": "Сохрани и повторяй", "at": "c1"}
-   ]}
+  {
+   "from": "a1-0.2",
+   "to": "c1+3",
+   "kind": "compare",
+   "title": "Конец дуа (ат-Тирмизи 3391)",
+   "left": {
+    "value": "Вечер",
+    "label": "«…ва иляйка-ль-масыр»",
+    "icon": "moon"
+   },
+   "right": {
+    "value": "Утро",
+    "label": "«…ва иляйка-н-нушур»",
+    "icon": "sun"
+   },
+   "sign": "·"
+  }
  ],
- "i18n": {"en": {
-  "hook": "Evening has come. Say these words — the Prophet ﷺ said them every evening.",
-  "intro": "Evening dua:",
-  "translit": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir",
-  "meaning": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
-  "advice": ["In the morning say the same, but end with: “wa ilayka-n-nushur” — “and to You is the resurrection” (at-Tirmidhi 3391).", "Every evening entrust your life to Allah — and sleep in peace."],
-  "cta": ["Save this video and say it every evening. Write “Ameen” and subscribe to “Path to Paradise”."],
-  "title": "Evening Dua: Allahumma Bika Amsayna — (at-Tirmidhi 3391)",
-  "desc": "“O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.” (Jami' at-Tirmidhi 3391, Abu Dawud 5068)\n#shorts #dua #islam"
- }}
+ "i18n": {
+  "en": {
+   "hook": "Evening has come. Say these words — the Prophet ﷺ said them every evening.",
+   "intro": "Evening dua:",
+   "translit": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir",
+   "meaning": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
+   "advice": [
+    "In the morning say the same, but end with: “wa ilayka-n-nushur” — “and to You is the resurrection” (at-Tirmidhi 3391)."
+   ],
+   "cta": [
+    "Save this video and say it every evening. Write “Ameen” and subscribe to “Path to Paradise”."
+   ],
+   "title": "Evening Dua: Allahumma Bika Amsayna — (at-Tirmidhi 3391)",
+   "desc": "“O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.” (Jami' at-Tirmidhi 3391, Abu Dawud 5068)\n#shorts #dua #islam"
+  }
+ }
 }
