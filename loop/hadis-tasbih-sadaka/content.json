@@ -1,0 +1,16 @@
+{
+ "kind": "hadith", "scene": "dawn",
+ "label": "ХАДИС ДНЯ",
+ "hook": "Нет денег на садаку? Она есть у каждого",
+ "ar": "إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً، وَكُلِّ تَهْلِيلَةٍ صَدَقَةً، وَأَمْرٌ بِالْمَعْرُوفِ صَدَقَةٌ، وَنَهْيٌ عَنْ مُنْكَرٍ صَدَقَةٌ",
+ "ru": "Пророк ﷺ сказал: «Каждый тасбих — милостыня, каждый такбир — милостыня, каждый тахмид — милостыня, каждый тахлиль — милостыня, побуждение к одобряемому — милостыня, удержание от порицаемого — милостыня»",
+ "ru_say": "Пророк ﷺ сказал: Каждый тасбих — милостыня, каждый такбир — милостыня, каждый тахмид — милостыня, каждый тахлиль — милостыня, побуждение к одобряемому — милостыня, удержание от порицаемого — милостыня.",
+ "src": "Сахих Муслим 1006 (фрагмент) · 40 хадисов ан-Навави, № 25",
+ "cta": "Напиши «СубханАллах» — это уже садака",
+ "en": {
+  "hook": "No money for charity? Everyone has this charity",
+  "meaning": "The Prophet ﷺ said: “In every tasbih there is charity, every takbir is charity, every tahmid is charity, every tahlil is charity, enjoining good is charity, forbidding evil is charity.” (Sahih Muslim 1006, excerpt)",
+  "title": "Charity Without Money — Every Subhan Allah Is Sadaqah (Muslim 1006)",
+  "desc": "Sahih Muslim 1006; An-Nawawi's Forty Hadith no. 25 (sunnah.com)"
+ }
+}

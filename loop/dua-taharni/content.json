@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "rain",
+ "label": "ДУА ДНЯ",
+ "hook": "Дуа, которое смывает грехи, как снег",
+ "ar": "اللَّهُمَّ طَهِّرْنِي بِالثَّلْجِ وَالْبَرَدِ وَالْمَاءِ الْبَارِدِ، اللَّهُمَّ طَهِّرْنِي مِنَ الذُّنُوبِ وَالْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الْوَسَخِ",
+ "ru": "«О Аллах, очисти меня снегом, градом и прохладной водой. О Аллах, очисти меня от грехов и прегрешений, как очищают белую одежду от грязи»",
+ "ru_say": "О Аллах, очисти меня снегом, градом и прохладной водой. О Аллах, очисти меня от грехов и прегрешений, как очищают белую одежду от грязи.",
+ "src": "Сахих Муслим 476",
+ "cta": "Напиши «Амин»",
+ "en": {
+  "hook": "A dua that washes sins away like snow",
+  "meaning": "“O Allah, purify me with snow, hail and cold water. O Allah, purify me from sins and errors as a white garment is cleansed of dirt.” (Sahih Muslim 476)",
+  "title": "Dua to Wash Away Sins — Allahumma tahhirni bith-thalj (Muslim 476)",
+  "desc": "Sahih Muslim 476 (sunnah.com)"
+ }
+}

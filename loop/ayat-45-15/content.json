@@ -1,0 +1,16 @@
+{
+ "kind": "ayah", "scene": "night",
+ "label": "АЯТ ДНЯ · СУРА АЛЬ-ДЖАСИЯ, 15",
+ "hook": "Всё, что ты делаешь, — для тебя самого",
+ "quran": "45:15",
+ "ru": "Кто поступает праведно, тот поступает во благо себе. А кто творит зло, тот поступает во вред себе. А затем вы будете возвращены к вашему Господу",
+ "ru_say": "Кто поступает праведно, тот поступает во благо себе. А кто творит зло, тот поступает во вред себе. А затем вы будете возвращены к вашему Господу.",
+ "src": "Коран 45:15 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "Какое доброе дело ты сделал сегодня?",
+ "en": {
+  "hook": "Everything you do is for yourself",
+  "meaning": "Whoever does a good deed — it is for himself; and whoever does evil — it is against the self. Then to your Lord you will be returned. (Quran 45:15, Sahih International)",
+  "title": "Whoever Does Good, It Is for Himself — Quran 45:15",
+  "desc": "Quran 45:15 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}

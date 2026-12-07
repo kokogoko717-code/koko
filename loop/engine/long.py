@@ -1,0 +1,212 @@
+"""Длинное видео 1920×1080 в стиле «Петли»: реалистичный фон (огни/рассвет/дождь), арабский по словам в такт чтению,
+русский по словам, счётчик повторов. Для зикров и дуа с повторами (утренний зикр, вечерний зикр и т. п.).
+
+content.json:
+  scene, label (над заголовком), hook (на вступлении), intro (русский голос), outro
+  items: [{head, src, virtue? (русский голос перед), quran "112:1-4" | ar, tr (перевод — голосом после 1-го чтения), times}]
+Голос: аят — аль-Афаси (md5), дуа/зикр — ElevenLabs ar с проверкой распознаванием; русский — XCV7OOxwKwPMAdSwpD4R.
+Кэш голоса в voice/ (повторная сборка без кредитов). Главы для описания — chapters.txt.
+
+Запуск: PY loop/engine/long.py longs/<slug>
+"""
+import json, os, sys, subprocess, hashlib
+import numpy as np, soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import make as M  # noqa: E402
+
+M.W, M.H = 1920, 1080
+W, H, FPS = 1920, 1080, 24
+DIG = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar_num(n): return ''.join(DIG[int(c)] for c in str(n))
+
+
+def quran_text(ref):
+    s, a = ref.split(':'); a0, a1 = (a.split('-') + [a])[:2]
+    q = json.load(open(os.path.join(M.QDIR, 'quran.json')))
+    vs = q[int(s) - 1]['verses']
+    return ' '.join(vs[n - 1]['text'].replace('۞', '').strip() + ' ﴿' + ar_num(n) + '﴾' for n in range(int(a0), int(a1) + 1))
+
+
+def key(x): return hashlib.md5(x.encode()).hexdigest()[:10]
+
+
+def ru_wav(vd, text):
+    p = os.path.join(vd, 'ru_' + key(text) + '.wav')
+    if not os.path.exists(p):
+        say = text.replace('ﷺ', M.PBUH)
+        M.T.tts(say, p[:-4] + '.mp3'); M.T.to_wav(p[:-4] + '.mp3', p)
+        norm(p)
+    return p
+
+
+def ar_wav(vd, it):
+    src = it.get('quran') or it['ar']
+    p = os.path.join(vd, 'ar_' + key(src) + '.wav')
+    if not os.path.exists(p):
+        if it.get('quran'): M.T.quran_audio(it['quran'], p)
+        else: M.T.arabic_tts(it['ar'], p)
+        norm(p)
+    return p
+
+
+def norm(p):
+    t = p[:-4] + '.tmp.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', '-ac', '1',
+                    '-c:a', 'pcm_s24le', t], check=True)
+    os.replace(t, p)
+
+
+def aligned(vd, wav, text, lang, prompt):
+    j = wav[:-4] + '.align.json'
+    if os.path.exists(j): return json.load(open(j))
+    t, d = M.align(wav, text.split(), lang, prompt)
+    json.dump(dict(t=t, d=d), open(j, 'w')); return dict(t=t, d=d)
+
+
+def main():
+    proj = os.path.abspath(sys.argv[1]); name = os.path.basename(proj)
+    c = json.load(open(os.path.join(proj, 'content.json'), encoding='utf-8'))
+    vd = os.path.join(proj, 'voice'); os.makedirs(vd, exist_ok=True)
+    for it in c['items']:
+        if it.get('quran'): it['ar_show'] = quran_text(it['quran'])
+
+    # ---- события: ('ru', text, item|None) / ('ar', item, rep)
+    ev = [('ru', c['intro'], None)]
+    for it in c['items']:
+        if it.get('virtue'): ev.append(('ru', it['virtue'], it))
+        for r in range(1, it['times'] + 1):
+            ev.append(('ar', it, r))
+            if r == 1 and it.get('tr'): ev.append(('ru', it['tr'], it))
+    ev.append(('ru', c['outro'], None))
+
+    sr = 48000; t = 0.6; tl = []; chapters = []
+    for e in ev:
+        if e[0] == 'ru':
+            w = ru_wav(vd, e[1]); A = aligned(vd, w, e[1], 'ru', e[1].replace('ﷺ', M.PBUH))
+        else:
+            it = e[1]; w = ar_wav(vd, it); txt = it.get('ar_show') or it['ar']; A = aligned(vd, w, txt, 'ar', txt)
+            if e[2] == 1 and (not chapters or chapters[-1][1] != it['head']):
+                pass
+        it = e[1] if e[0] == 'ar' else e[2]
+        if it is not None and (not chapters or chapters[-1][1] != it['head']):
+            chapters.append((t, it['head']))
+        tl.append(dict(kind=e[0], text=e[1] if e[0] == 'ru' else None, item=it, rep=e[2] if e[0] == 'ar' else 0,
+                       wav=w, t0=t, A=A))
+        gap = 0.35 if (e[0] == 'ar' and e[1]['times'] >= 10) else 0.8
+        t += A['d'] + gap
+    total = t + 1.0
+    print('длина %.1f мин, событий %d' % (total / 60, len(tl)))
+
+    mix = np.zeros(int(total * sr) + 10)
+    cache = {}
+    for e in tl:
+        if e['wav'] not in cache: cache[e['wav']] = sf.read(e['wav'])[0]
+        x = cache[e['wav']]; i = int(e['t0'] * sr); mix[i:i + len(x)] += x[:len(mix) - i]
+    os.makedirs(os.path.join(proj, 'out'), exist_ok=True)
+    wav = os.path.join(proj, 'out', 'mix.wav'); sf.write(wav, mix, sr, subtype='PCM_24')
+
+    # ---- главы для описания
+    def mmss(x): return '%d:%02d' % (x // 60, x % 60)
+    ch = ['0:00 Вступление'] + ['%s %s' % (mmss(int(a)), b) for a, b in chapters] + ['%s Итог' % mmss(int(tl[-1]['t0']))]
+    open(os.path.join(proj, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(ch) + '\n')
+
+    # ---- шрифты и спрайты (кэш по тексту)
+    fa = M.font('Amiri-Bold.ttf', 66); fr = M.font('Lora.ttf', 42)
+    fpb = M.font('Amiri-Regular.ttf', int(fr.size * 1.2))
+    GOLD, WHITE, DIM = (255, 214, 120, 255), (250, 246, 236, 255), (250, 246, 236, 110)
+    blocks = {}
+
+    def block(text, rtl):
+        k = (text, rtl)
+        if k in blocks: return blocks[k]
+        words = text.split()
+        if rtl:
+            pos, nl = M.layout(words, fa, 1560, True, int(fa.size * 1.7), 0, 20)
+            S = [(M.sprite(w, fa, DIM, True), M.sprite(w, fa, WHITE, True), M.sprite(w, fa, GOLD, True, glow=((255, 190, 80), 12, .9)))
+                 for w in words]
+            hh = nl * int(fa.size * 1.7)
+        else:
+            fl = [fpb if 'ﷺ' in w else fr for w in words]
+            pos, nl = M.layout(words, fr, 1560, False, int(fr.size * 1.4), 0, 14, fl)
+            S = [(M.sprite(w, fl[i], DIM), M.sprite(w, fl[i], WHITE), M.sprite(w, fl[i], GOLD, glow=((255, 190, 80), 9, .75)))
+                 for i, w in enumerate(words)]
+            hh = nl * int(fr.size * 1.4)
+        blocks[k] = (pos, S, hh); return blocks[k]
+
+    heads, labels = {}, {}
+
+    def head(text, size=50, color=(255, 255, 255, 255), fnt=M.INTER_B):
+        k = (text, size)
+        if k not in heads:
+            f = M.font(fnt, size)
+            while M.ImageDraw.Draw(M.Image.new('L', (8, 8))).textlength(text, font=f) > 1700: f = M.font(fnt, f.size - 2)
+            heads[k] = M.sprite(text, f, color, glow=((0, 0, 0), 12, .5))
+        return heads[k]
+
+    def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2
+
+    def draw_block(f, text, rtl, top, t_rel=None, A=None, alpha=1.0, done_white=True):
+        pos, S, hh = block(text, rtl)
+        y0 = top
+        tt = (A['t'] + [A['d']]) if A else None
+        for k, (d, wt, g) in enumerate(S):
+            xy = (pos[k][0], pos[k][1] + y0)
+            if A is None or t_rel is None:
+                M.put(f, wt if done_white else d, xy, alpha)
+            elif t_rel < tt[k]: M.put(f, d, xy, alpha)
+            elif t_rel < tt[k + 1] and t_rel < A['d']: M.put(f, d, xy, alpha); M.put(f, g, xy, alpha)
+            else: M.put(f, wt, xy, alpha)
+        return hh
+
+    bg = M.Background(c.get('scene', 'dawn'), 48.0)
+    yy = np.arange(H, dtype=np.float32)
+    SHADE = (1 - 0.30 * np.clip(np.minimum((yy - 40) / 120, (1060 - yy) / 120), 0, 1))[:, None, None]
+    lab = head(c['label'], 30, (255, 214, 120, 255), M.INTER_SB)
+    mark = head('ПУТЬ К РАЮ', 24, (255, 255, 255, 120), M.INTER_SB)
+    hook = head(c['hook'], 60)
+
+    out = os.path.join(proj, name + '.mp4')
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS),
+                           '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
+                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6000k', '-bufsize', '12000k',
+                           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % total, '-movflags', '+faststart', out],
+                          stdin=subprocess.PIPE)
+    n = int(total * FPS); j = 0
+    for i in range(n):
+        t = i / FPS
+        while j + 1 < len(tl) and tl[j + 1]['t0'] <= t: j += 1
+        e = tl[j]; it = e['item']; tr = t - e['t0']
+        f = bg.frame(t % 48.0) * SHADE
+        M.put(f, lab, (cx(lab), 40))
+        M.put(f, mark, (60, 1020))
+        if it is None:   # вступление / итог: крючок + русский текст по словам
+            M.put(f, hook, (cx(hook), 150))
+            draw_block(f, e['text'], False, 520, tr, e['A'])
+        else:
+            hs = head(it['head']); M.put(f, hs, (cx(hs), 92))
+            src = head(it['src'], 26, (235, 230, 220, 200), M.INTER_SB); M.put(f, src, (cx(src), 960))
+            ar = it.get('ar_show') or it['ar']
+            if e['kind'] == 'ar':
+                hh = draw_block(f, ar, True, 230, tr, e['A'])
+                if it.get('tr') and e['rep'] > 1:
+                    draw_block(f, it['tr'], False, 260 + hh, alpha=0.55)
+                if it['times'] > 1:
+                    cnt = head('%d / %d' % (e['rep'], it['times']), 64, (255, 214, 120, 255))
+                    M.put(f, cnt, (W - 300, 950))
+            else:
+                hh = draw_block(f, ar, True, 230, done_white=e['text'] == it.get('tr'))
+                draw_block(f, e['text'], False, 260 + hh, tr, e['A'])
+        f += np.random.default_rng(i % 97).normal(0, 2.0, (H, W, 1)).astype(np.float32)
+        ff.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
+        if i % 1200 == 0: print('%d/%d' % (i, n), flush=True)
+    ff.stdin.close(); ff.wait()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.1f' % (chapters[0][0] + 20 if chapters else 30), '-i', out,
+                    '-frames:v', '1', '-q:v', '3', os.path.join(proj, 'poster.jpg')], check=True)
+    print('done:', out)
+
+
+if __name__ == '__main__':
+    main()
