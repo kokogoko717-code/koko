@@ -70,3 +70,6 @@ loop/*/*.mp4
 loop/build.log
 loop/*/poster.jpg
 loop/build*.log
+longs/*/build.log
+longs/utrenniy-zikr/out/
+longs/utrenniy-zikr/*.mp4
