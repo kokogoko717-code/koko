@@ -264,16 +264,22 @@ def main():
     wav = os.path.join(proj, 'out', 'mix.wav'); sf.write(wav, mix, sr, subtype='PCM_24')
 
     # ---- текст
-    fa = font('Amiri-Bold.ttf', c.get('ar_size', 84 if len(ar_words) <= 12 else 72))
-    fr_ = font('Lora.ttf', c.get('ru_size', 54 if len(c['ru']) < 150 else 48))
-    pa, nla = layout(ar_words, fa, 920, True, int(fa.size * 1.75), 0, 22)
-    ar_h = nla * int(fa.size * 1.75)
-    fpb = font('Amiri-Regular.ttf', int(fr_.size * 1.2))          # ﷺ есть только в арабском шрифте, крупнее
-    rf = [fpb if 'ﷺ' in w else fr_ for w in ru_words]
-    pr, nlr = layout(ru_words, fr_, 900, False, int(fr_.size * 1.42), 0, 16, rf)
-    ru_h = nlr * int(fr_.size * 1.42)
-    ar_top = 560; ru_top = max(ar_top + ar_h + 70, 1080)
-    if ru_top + ru_h > 1600: ru_top = 1600 - ru_h
+    # размеры подбираются так, чтобы арабский и русский блоки не наезжали друг на друга (низ ≤ 1610)
+    asz = c.get('ar_size', 84 if len(ar_words) <= 12 else 72)
+    rsz = c.get('ru_size', 54 if len(c['ru']) < 150 else 48)
+    ar_top = 470
+    while True:
+        fa = font('Amiri-Bold.ttf', asz); fr_ = font('Lora.ttf', rsz)
+        pa, nla = layout(ar_words, fa, 940, True, int(fa.size * 1.7), 0, 20)
+        ar_h = nla * int(fa.size * 1.7)
+        fpb = font('Amiri-Regular.ttf', int(fr_.size * 1.2))          # ﷺ есть только в арабском шрифте, крупнее
+        rf = [fpb if 'ﷺ' in w else fr_ for w in ru_words]
+        pr, nlr = layout(ru_words, fr_, 920, False, int(fr_.size * 1.4), 0, 14, rf)
+        ru_h = nlr * int(fr_.size * 1.4)
+        ru_top = max(ar_top + ar_h + 60, 1060)
+        if ru_top + ru_h <= 1610 or rsz <= 36: break
+        if rsz > 42: rsz -= 2
+        else: asz -= 4; rsz = max(rsz - 1, 36)
     pa = [(x, y + ar_top) for x, y in pa]; pr = [(x, y + ru_top) for x, y in pr]
     GOLD, WHITE, DIM = (255, 214, 120, 255), (250, 246, 236, 255), (250, 246, 236, 115)
     S_ar = [(sprite(w, fa, DIM, True), sprite(w, fa, WHITE, True), sprite(w, fa, GOLD, True, glow=((255, 190, 80), 14, .9))) for w in ar_words]
