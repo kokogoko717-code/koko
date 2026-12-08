@@ -30,6 +30,24 @@ def quran_text(ref):
     return ' '.join(vs[n - 1]['text'].replace('۞', '').strip() + ' ﴿' + ar_num(n) + '﴾' for n in range(int(a0), int(a1) + 1))
 
 
+def surah_items(c):
+    s = c['surah']; q = json.load(open(os.path.join(M.QDIR, 'quran.json')))[s - 1]
+    r = json.load(open(os.path.join(M.QDIR, 'quran_ru.json')))[s - 1]['verses']
+    gw, gc = c.get('group_words', 22), c.get('group_chars', 300)
+    items, cur = [], []
+    def flush():
+        a0, a1 = cur[0], cur[-1]
+        items.append(dict(head='%s · аяты %d–%d' % (c['surah_name'], a0, a1) if a1 > a0 else '%s · аят %d' % (c['surah_name'], a0),
+                          src=c['src'], quran='%d:%d-%d' % (s, a0, a1), times=1,
+                          tr_text=' '.join('(%d) %s' % (n, r[n - 1]['translation']) for n in cur)))
+    for n in range(1, len(q['verses']) + 1):
+        w = sum(len(q['verses'][k - 1]['text'].split()) for k in cur + [n])
+        ch = sum(len(r[k - 1]['translation']) for k in cur + [n])
+        if cur and (w > gw or ch > gc): flush(); cur = []
+        cur.append(n)
+    flush(); return items
+
+
 def key(x): return hashlib.md5(x.encode()).hexdigest()[:10]
 
 
@@ -70,6 +88,8 @@ def main():
     proj = os.path.abspath(sys.argv[1]); name = os.path.basename(proj)
     c = json.load(open(os.path.join(proj, 'content.json'), encoding='utf-8'))
     vd = os.path.join(proj, 'voice'); os.makedirs(vd, exist_ok=True)
+    if c.get('surah'):   # вся сура группами аятов: {"surah": 36, "group_words": 22, "group_chars": 300}
+        c['items'] = surah_items(c)
     for it in c['items']:
         if it.get('quran'): it['ar_show'] = quran_text(it['quran'])
 
@@ -114,8 +134,7 @@ def main():
     open(os.path.join(proj, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(ch) + '\n')
 
     # ---- шрифты и спрайты (кэш по тексту)
-    fa = M.font('Amiri-Bold.ttf', 66); fr = M.font('Lora.ttf', 42)
-    fpb = M.font('Amiri-Regular.ttf', int(fr.size * 1.2))
+    FA = M.font('Amiri-Bold.ttf', 66); FR = M.font('Lora.ttf', 42)
     GOLD, WHITE, DIM = (255, 214, 120, 255), (250, 246, 236, 255), (250, 246, 236, 110)
     blocks = {}
 
@@ -123,6 +142,9 @@ def main():
         k = (text, rtl)
         if k in blocks: return blocks[k]
         words = text.split()
+        fa = FA if not (rtl and len(words) > 24) else M.font('Amiri-Bold.ttf', 56 if len(words) <= 40 else 48)
+        fr = FR if len(text) <= 320 else M.font('Lora.ttf', 36)
+        fpb = M.font('Amiri-Regular.ttf', int(fr.size * 1.2))
         if rtl:
             pos, nl = M.layout(words, fa, 1560, True, int(fa.size * 1.7), 0, 20)
             S = [(M.sprite(w, fa, DIM, True), M.sprite(w, fa, WHITE, True), M.sprite(w, fa, GOLD, True, glow=((255, 190, 80), 12, .9)))
@@ -193,6 +215,8 @@ def main():
                 hh = draw_block(f, ar, True, 230, tr, e['A'])
                 if it.get('tr') and e['rep'] > 1:
                     draw_block(f, it['tr'], False, 260 + hh, alpha=0.55)
+                if it.get('tr_text'):
+                    draw_block(f, it['tr_text'], False, 250 + hh, alpha=0.85)
                 if it['times'] > 1:
                     cnt = head('%d / %d' % (e['rep'], it['times']), 64, (255, 214, 120, 255))
                     M.put(f, cnt, (W - 300, 950))
