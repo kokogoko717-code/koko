@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "rain",
+ "label": "ДУА ДНЯ · В ЗЕМНОМ ПОКЛОНЕ",
+ "hook": "Одно дуа — и прощены грехи, о которых ты забыл",
+ "ar": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ",
+ "ru": "«О Аллах! Прости мне все мои грехи, малые и большие, давние и последние, явные и сокрытые»",
+ "ru_say": "О Аллах! Прости мне все мои грехи, малые и большие, давние и последние, явные и сокрытые.",
+ "src": "Сахих Муслим 483 · Пророк ﷺ говорил это в земном поклоне",
+ "cta": "Скажи его в суджуде сегодня. Напиши «Амин»",
+ "en": {
+  "hook": "One dua for the sins you have even forgotten",
+  "meaning": "“O Allah, forgive me all my sins, the small and the great, the first and the last, the open and the secret.” (Sahih Muslim 483, said in prostration)",
+  "title": "Dua for Forgiveness of All Sins in Sujud — Sahih Muslim 483",
+  "desc": "Sahih Muslim 483 (sunnah.com)"
+ }
+}
