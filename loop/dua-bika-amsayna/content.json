@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "night",
+ "label": "ВЕЧЕРНЕЕ ДУА",
+ "hook": "Слова, которые Пророк ﷺ говорил каждый вечер",
+ "ar": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+ "ru": "«О Аллах, с Тобой мы дожили до вечера и с Тобой дожили до утра, с Тобой мы живём и с Тобой умираем, и к Тебе — возвращение»",
+ "ru_say": "О Аллах, с Тобой мы дожили до вечера и с Тобой дожили до утра, с Тобой мы живём и с Тобой умираем, и к Тебе — возвращение.",
+ "src": "ат-Тирмизи 3391 (хасан сахих), Абу Дауд 5068",
+ "cta": "Сохрани и читай каждый вечер. Напиши «Амин»",
+ "en": {
+  "hook": "The words the Prophet ﷺ said every evening",
+  "meaning": "“O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the return.” (at-Tirmidhi 3391, Abu Dawud 5068)",
+  "title": "Evening Dua — Allahumma bika amsayna",
+  "desc": "Jami at-Tirmidhi 3391, Sunan Abu Dawud 5068 (sunnah.com)"
+ }
+}
