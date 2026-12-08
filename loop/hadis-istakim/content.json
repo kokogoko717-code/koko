@@ -1,15 +1,16 @@
 {
- "kind": "hadith", "scene": "dawn",
+ "kind": "hadith",
+ "scene": "dawn",
  "label": "ХАДИС ДНЯ",
  "hook": "Весь ислам — в двух словах. В каких?",
- "ar": "قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ",
- "ru": "«Скажи: “Я уверовал в Аллаха”, а затем будь стоек»",
- "ru_say": "Скажи: Я уверовал в Аллаха, а затем будь стоек.",
+ "ar": "قُلْتُ: يَا رَسُولَ اللَّهِ، قُلْ لِي فِي الْإِسْلَامِ قَوْلًا لَا أَسْأَلُ عَنْهُ أَحَدًا غَيْرَكَ. قَالَ: قُلْ: آمَنْتُ بِاللَّهِ، ثُمَّ اسْتَقِمْ",
+ "ru": "Суфьян ибн Абдуллах сказал: «О Посланник Аллаха, скажи мне об исламе такие слова, о которых я не спрошу никого, кроме тебя». Он ﷺ ответил: «Скажи: “Я уверовал в Аллаха”, а затем будь стоек»",
+ "ru_say": "Суфьян ибн Абдуллах сказал: О Посланник Аллаха, скажи мне об исламе такие слова, о которых я не спрошу никого, кроме тебя. Он ответил: Скажи: Я уверовал в Аллаха, а затем будь стоек.",
  "src": "Сахих Муслим 38 · 40 хадисов ан-Навави, № 21",
  "cta": "Напиши: Я уверовал в Аллаха",
  "en": {
   "hook": "All of Islam in two words. Which ones?",
-  "meaning": "“Say: I believe in Allah, and then be steadfast.” (Sahih Muslim 38; an-Nawawi’s 40 Hadith, no. 21)",
+  "meaning": "Sufyan ibn Abdullah said: “O Messenger of Allah, tell me something about Islam that I will not need to ask anyone else.” He ﷺ said: “Say: I believe in Allah, and then be steadfast.” (Sahih Muslim 38; an-Nawawi’s 40 Hadith, no. 21)",
   "title": "Say: I Believe in Allah, Then Be Steadfast — Sahih Muslim 38",
   "desc": "Sahih Muslim 38; an-Nawawi’s Forty Hadith no. 21 (sunnah.com)"
  }
