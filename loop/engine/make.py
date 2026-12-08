@@ -99,8 +99,44 @@ INTER_B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 INTER_SB = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 
 
+def _finish(im, off):
+    a = np.asarray(im).astype(np.float32) / 255
+    return a[..., :3][..., ::-1] * a[..., 3:], a[..., 3:], off   # BGR premultiplied, alpha, offset
+
+
+def sprite_pbuh(text, f, color, glow=None, pad=26):
+    """Русская строка со знаком ﷺ: его нет в Inter/Lora — рисуем этот знак шрифтом Amiri, по общей базовой линии."""
+    fp = font('Amiri-Regular.ttf', int(f.size * 1.2))
+    parts = [(s, f) for s in text.split('ﷺ')]
+    segs = []
+    for i, (s, ff) in enumerate(parts):
+        if s: segs.append((s, ff))
+        if i < len(parts) - 1: segs.append(('ﷺ', fp))
+    d0 = ImageDraw.Draw(Image.new('L', (8, 8)))
+    xs, x = [], 0
+    for s, ff in segs: xs.append(x); x += d0.textlength(s, font=ff)
+    asc = max(ff.getmetrics()[0] for _, ff in segs); desc = max(ff.getmetrics()[1] for _, ff in segs)
+    W, Hh = int(x) + 2 * pad, asc + desc + 2 * pad
+
+    def draw(dr, dx, dy, fill):
+        for (s, ff), sx in zip(segs, xs): dr.text((pad + sx + dx, pad + asc + dy), s, font=ff, fill=fill, anchor='ls')
+    im = Image.new('RGBA', (W, Hh), (0, 0, 0, 0))
+    if glow:
+        g = Image.new('L', im.size, 0); draw(ImageDraw.Draw(g), 0, 0, 255)
+        g = g.filter(ImageFilter.GaussianBlur(glow[1]))
+        im.paste(Image.new('RGBA', im.size, glow[0] + (255,)), (0, 0), g.point(lambda v: int(v * glow[2])))
+    sh = Image.new('L', im.size, 0); draw(ImageDraw.Draw(sh), 3, 4, 150)
+    sh = sh.filter(ImageFilter.GaussianBlur(5))
+    base = Image.new('RGBA', im.size, (0, 0, 0, 0)); base.paste(Image.new('RGBA', im.size, (0, 0, 0, 255)), (0, 0), sh)
+    im = Image.alpha_composite(base, im)
+    draw(ImageDraw.Draw(im), 0, 0, color)
+    return im
+
+
 def sprite(text, f, color, rtl=False, glow=None, pad=26):
     kw = dict(direction='rtl', language='ar') if rtl else {}
+    if not rtl and 'ﷺ' in text and len(text) > 1:
+        return _finish(sprite_pbuh(text, f, color, glow, pad), (-pad, -pad))
     d0 = ImageDraw.Draw(Image.new('L', (8, 8)))
     x0, y0, x1, y1 = d0.textbbox((0, 0), text, font=f, **kw)
     im = Image.new('RGBA', (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), (0, 0, 0, 0))
