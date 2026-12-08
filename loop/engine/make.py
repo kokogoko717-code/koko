@@ -324,7 +324,8 @@ def main():
     hook = sprite(c['hook'], font(INTER_B, 76), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55))
     hk_w = hook[1].shape[1] - 52
     if hk_w > 960:   # длинный крючок — в две строки
-        words = c['hook'].split(); mid = len(words) // 2
+        words = c['hook'].replace(' ﷺ', '\u00a0ﷺ').split(' ')   # ﷺ не отрывать от слова
+        mid = min(range(1, len(words)), key=lambda m: max(len(' '.join(words[:m])), len(' '.join(words[m:]))))   # строки поровну по длине
         hook = [sprite(' '.join(words[:mid]), font(INTER_B, 72), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55)),
                 sprite(' '.join(words[mid:]), font(INTER_B, 72), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55))]
     else:
