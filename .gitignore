@@ -74,3 +74,4 @@ longs/*/build.log
 longs/utrenniy-zikr/out/
 longs/utrenniy-zikr/*.mp4
 __pycache__/
+longs/*/concat.txt
