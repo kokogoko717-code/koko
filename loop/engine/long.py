@@ -9,6 +9,7 @@ content.json:
 
 Запуск: PY loop/engine/long.py longs/<slug>
 """
+import multiprocessing
 import json, os, sys, subprocess, hashlib
 import numpy as np, soundfile as sf
 
@@ -191,45 +192,83 @@ def main():
     hook = head(c['hook'], 60)
 
     out = os.path.join(proj, name + '.mp4')
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS),
-                           '-i', '-', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
-                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6000k', '-bufsize', '12000k',
-                           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % total, '-movflags', '+faststart', out],
-                          stdin=subprocess.PIPE)
-    n = int(total * FPS); j = 0
-    for i in range(n):
-        t = i / FPS
-        while j + 1 < len(tl) and tl[j + 1]['t0'] <= t: j += 1
-        e = tl[j]; it = e['item']; tr = t - e['t0']
-        f = bg.frame(t % 48.0) * SHADE
-        M.put(f, lab, (cx(lab), 40))
-        M.put(f, mark, (60, 1020))
-        if it is None:   # вступление / итог: крючок + русский текст по словам
-            M.put(f, hook, (cx(hook), 150))
-            draw_block(f, e['text'], False, 520, tr, e['A'])
-        else:
-            hs = head(it['head']); M.put(f, hs, (cx(hs), 92))
-            src = head(it['src'], 26, (235, 230, 220, 200), M.INTER_SB); M.put(f, src, (cx(src), 960))
-            ar = it.get('ar_show') or it['ar']
-            if e['kind'] == 'ar':
-                hh = draw_block(f, ar, True, 230, tr, e['A'])
-                if it.get('tr') and e['rep'] > 1:
-                    draw_block(f, it['tr'], False, 260 + hh, alpha=0.55)
-                if it.get('tr_text'):
-                    draw_block(f, it['tr_text'], False, 250 + hh, alpha=0.85)
-                if it['times'] > 1:
-                    cnt = head('%d / %d' % (e['rep'], it['times']), 64, (255, 214, 120, 255))
-                    M.put(f, cnt, (W - 300, 950))
+    n = int(total * FPS)
+    vbr = c.get('vbitrate')   # напр. "480k" для видео > 1 ч (< 500 МБ)
+    venc = (['-b:v', vbr, '-maxrate', '%dk' % int(int(vbr[:-1]) * 1.6), '-bufsize', '%dk' % int(int(vbr[:-1]) * 3.2)]
+            if vbr else ['-crf', '20', '-maxrate', '6000k', '-bufsize', '12000k'])
+
+    def render(a, b, path):
+        """Кадры [a, b) -> path (только видео). Пишет во временный файл и переименовывает в конце."""
+        tmp = path + '.part.mp4'
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H),
+                               '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-threads', '2'] + venc +
+                              ['-pix_fmt', 'yuv420p', '-an', tmp], stdin=subprocess.PIPE)
+        j = 0
+        for i in range(a, b):
+            t = i / FPS
+            while j + 1 < len(tl) and tl[j + 1]['t0'] <= t: j += 1
+            e = tl[j]; it = e['item']; tr = t - e['t0']
+            f = bg.frame(t % 48.0) * SHADE
+            M.put(f, lab, (cx(lab), 40))
+            M.put(f, mark, (60, 1020))
+            if it is None:   # вступление / итог: крючок + русский текст по словам
+                M.put(f, hook, (cx(hook), 150))
+                draw_block(f, e['text'], False, 520, tr, e['A'])
             else:
-                hh = draw_block(f, ar, True, 230, done_white=e['text'] == it.get('tr'))
-                draw_block(f, e['text'], False, 260 + hh, tr, e['A'])
-        f += np.random.default_rng(i % 97).normal(0, 2.0, (H, W, 1)).astype(np.float32)
-        ff.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
-        if i % 1200 == 0: print('%d/%d' % (i, n), flush=True)
-    ff.stdin.close(); ff.wait()
+                hs = head(it['head']); M.put(f, hs, (cx(hs), 92))
+                src = head(it['src'], 26, (235, 230, 220, 200), M.INTER_SB); M.put(f, src, (cx(src), 960))
+                ar = it.get('ar_show') or it['ar']
+                if e['kind'] == 'ar':
+                    hh = draw_block(f, ar, True, 230, tr, e['A'])
+                    if it.get('tr') and e['rep'] > 1:
+                        draw_block(f, it['tr'], False, 260 + hh, alpha=0.55)
+                    if it.get('tr_text'):
+                        draw_block(f, it['tr_text'], False, 250 + hh, alpha=0.85)
+                    if it['times'] > 1:
+                        cnt = head('%d / %d' % (e['rep'], it['times']), 64, (255, 214, 120, 255))
+                        M.put(f, cnt, (W - 300, 950))
+                else:
+                    hh = draw_block(f, ar, True, 230, done_white=e['text'] == it.get('tr'))
+                    draw_block(f, e['text'], False, 260 + hh, tr, e['A'])
+            f += np.random.default_rng(i % 97).normal(0, 2.0, (H, W, 1)).astype(np.float32)
+            ff.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
+            if i % 1200 == 0: print('%d/%d' % (i, n), flush=True)
+        ff.stdin.close(); ff.wait()
+        if ff.returncode: raise RuntimeError('ffmpeg %s' % path)
+        os.replace(tmp, path)
+
+    # Части по ~5 мин: рендер можно продолжить после перезапуска (готовые части пропускаются), параллельно на ядрах.
+    PART = 300 * FPS
+    pdir = os.path.join(proj, 'out', 'parts'); os.makedirs(pdir, exist_ok=True)
+    jobs = [(a, min(a + PART, n), os.path.join(pdir, 'p%03d_%s.mp4' % (a // PART, vbr or 'crf')))
+            for a in range(0, n, PART)]
+    todo = [jb for jb in jobs if not os.path.exists(jb[2])]
+    print('частей %d, осталось %d' % (len(jobs), len(todo)), flush=True)
+    global _RENDER
+    _RENDER = render
+    workers = max(1, min(len(todo), int(os.environ.get('LONG_WORKERS', max(1, (os.cpu_count() or 2) - 1)))))
+    if todo:
+        with multiprocessing.get_context('fork').Pool(workers) as pool:
+            for p in pool.imap_unordered(_work, todo):
+                print('часть готова:', os.path.basename(p), flush=True)
+    lst = os.path.join(pdir, 'list.txt')
+    with open(lst, 'w') as fh:
+        for jb in jobs: fh.write("file '%s'\n" % jb[2])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav,
+                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k' if vbr else '192k', '-t', '%.3f' % total,
+                    '-movflags', '+faststart', out], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.1f' % (chapters[0][0] + 20 if chapters else 30), '-i', out,
                     '-frames:v', '1', '-q:v', '3', os.path.join(proj, 'poster.jpg')], check=True)
     print('done:', out)
+
+
+_RENDER = None
+
+
+def _work(jb):
+    _RENDER(*jb)
+    return jb[2]
 
 
 if __name__ == '__main__':
