@@ -14,3 +14,6 @@
 | длинное | Сура аль-Мульк — 1 час | https://youtu.be/YoRfG6u13K0 |
 | длинное | Сура Ясин — 1 час | https://youtu.be/4WrFsEBsSoU |
 | длинное | Утренний зикр | https://youtu.be/JbtpHoXK7l4 |
+| хадис | Раджаб — один из 4 запретных месяцев (аль-Бухари 3197) | https://youtu.be/IG0TcPwQbUU |
+| дуа | Дуа от тревоги, грусти и долгов (аль-Бухари 6369) | https://youtu.be/vMN60C7x7KE |
+| длинное | Вечерний зикр — азкары перед сном | https://youtu.be/X5hobh87siQ |
