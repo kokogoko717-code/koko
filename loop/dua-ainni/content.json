@@ -1,0 +1,17 @@
+{
+ "kind": "dua",
+ "scene": "rain",
+ "label": "ДУА ДНЯ · ПОСЛЕ КАЖДОГО НАМАЗА",
+ "hook": "Пророк ﷺ сказал: «Не оставляй это после намаза»",
+ "ar": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+ "ru": "«О Аллах, помоги мне поминать Тебя, благодарить Тебя и хорошо поклоняться Тебе»",
+ "ru_say": "О Аллах, помоги мне поминать Тебя, благодарить Тебя и хорошо поклоняться Тебе.",
+ "src": "Абу Дауд 1522, ан-Насаи 1303 (сахих) · завет Пророка ﷺ Муазу",
+ "cta": "Скажи после следующего намаза. Напиши «Амин»",
+ "en": {
+  "hook": "The Prophet ﷺ said: “Do not leave this after prayer”",
+  "meaning": "“O Allah, help me to remember You, to thank You and to worship You well.” The Prophet ﷺ advised Mu‘adh not to leave it at the end of every prayer. (Abu Dawud 1522, an-Nasa’i 1303, sahih)",
+  "title": "Dua After Every Prayer — Allahumma a‘inni ‘ala dhikrika",
+  "desc": "Sunan Abi Dawud 1522, Sunan an-Nasa’i 1303 (sunnah.com)"
+ }
+}

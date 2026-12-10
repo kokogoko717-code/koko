@@ -1,0 +1,17 @@
+{
+ "kind": "hadith",
+ "scene": "night",
+ "label": "ХАДИС ДНЯ",
+ "hook": "Кто лучший из людей? Пророк ﷺ ответил",
+ "ar": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+ "ru": "Пророк ﷺ сказал: «Лучший из вас — тот, кто изучает Коран и обучает ему»",
+ "ru_say": "Пророк ﷺ сказал: Лучший из вас — тот, кто изучает Коран и обучает ему.",
+ "src": "Сахих аль-Бухари 5027",
+ "cta": "Какую суру ты учишь сейчас? Напиши",
+ "en": {
+  "hook": "Who is the best of people? The Prophet ﷺ answered",
+  "meaning": "The Prophet ﷺ said: “The best among you are those who learn the Qur’an and teach it.” (Sahih al-Bukhari 5027)",
+  "title": "The Best of You Learn the Quran and Teach It — Sahih al-Bukhari 5027",
+  "desc": "Sahih al-Bukhari 5027 (sunnah.com)"
+ }
+}
