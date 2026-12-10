@@ -121,13 +121,16 @@ def main():
     total = t + 1.0
     print('длина %.1f мин, событий %d' % (total / 60, len(tl)))
 
-    mix = np.zeros(int(total * sr) + 10)
-    cache = {}
-    for e in tl:
-        if e['wav'] not in cache: cache[e['wav']] = sf.read(e['wav'])[0]
-        x = cache[e['wav']]; i = int(e['t0'] * sr); mix[i:i + len(x)] += x[:len(mix) - i]
     os.makedirs(os.path.join(proj, 'out'), exist_ok=True)
-    wav = os.path.join(proj, 'out', 'mix.wav'); sf.write(wav, mix, sr, subtype='PCM_24')
+    wav = os.path.join(proj, 'out', 'mix.wav')
+    if not (os.environ.get('LONG_KEEPMIX') and os.path.exists(wav)):   # LONG_KEEPMIX=1: звук не менялся, взять готовый
+        mix = np.zeros(int(total * sr) + 10, dtype=np.float32)
+        cache = {}
+        for e in tl:
+            if e['wav'] not in cache: cache[e['wav']] = sf.read(e['wav'], dtype='float32')[0]
+            x = cache[e['wav']]; i = int(e['t0'] * sr); mix[i:i + len(x)] += x[:len(mix) - i]
+        sf.write(wav, mix, sr, subtype='PCM_24')
+        del mix, cache   # освободить память до запуска параллельных воркеров
 
     # ---- главы для описания
     def mmss(x): return '%d:%02d' % (x // 60, x % 60)
@@ -139,12 +142,23 @@ def main():
     GOLD, WHITE, DIM = (255, 214, 120, 255), (250, 246, 236, 255), (250, 246, 236, 110)
     blocks = {}
 
-    def block(text, rtl):
-        k = (text, rtl)
+    def measure(text, rtl, sc=1.0):   # высота блока без создания спрайтов (экономия памяти)
+        words = text.split()
+        fa = FA if not (rtl and len(words) > 24) else M.font('Amiri-Bold.ttf', 56 if len(words) <= 40 else 48)
+        fr = FR if len(text) <= 320 else M.font('Lora.ttf', 36)
+        if sc != 1.0: fa = M.font('Amiri-Bold.ttf', int(fa.size * sc)); fr = M.font('Lora.ttf', int(fr.size * sc))
+        if rtl: return M.layout(words, fa, 1560, True, int(fa.size * 1.7), 0, 20)[1] * int(fa.size * 1.7)
+        fpb = M.font('Amiri-Regular.ttf', int(fr.size * 1.2)); fl = [fpb if 'ﷺ' in w else fr for w in words]
+        return M.layout(words, fr, 1560, False, int(fr.size * 1.4), 0, 14, fl)[1] * int(fr.size * 1.4)
+
+    def block(text, rtl, sc=1.0):
+        k = (text, rtl, sc)
         if k in blocks: return blocks[k]
         words = text.split()
         fa = FA if not (rtl and len(words) > 24) else M.font('Amiri-Bold.ttf', 56 if len(words) <= 40 else 48)
         fr = FR if len(text) <= 320 else M.font('Lora.ttf', 36)
+        if sc != 1.0:   # очень длинный аят: уменьшить, чтобы всё влезло между заголовком и источником
+            fa = M.font('Amiri-Bold.ttf', int(fa.size * sc)); fr = M.font('Lora.ttf', int(fr.size * sc))
         fpb = M.font('Amiri-Regular.ttf', int(fr.size * 1.2))
         if rtl:
             pos, nl = M.layout(words, fa, 1560, True, int(fa.size * 1.7), 0, 20)
@@ -171,8 +185,8 @@ def main():
 
     def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2
 
-    def draw_block(f, text, rtl, top, t_rel=None, A=None, alpha=1.0, done_white=True):
-        pos, S, hh = block(text, rtl)
+    def draw_block(f, text, rtl, top, t_rel=None, A=None, alpha=1.0, done_white=True, sc=1.0):
+        pos, S, hh = block(text, rtl, sc)
         y0 = top
         tt = (A['t'] + [A['d']]) if A else None
         for k, (d, wt, g) in enumerate(S):
@@ -191,6 +205,16 @@ def main():
     mark = head('ПУТЬ К РАЮ', 24, (255, 255, 255, 120), M.INTER_SB)
     hook = head(c['hook'], 60)
 
+    # масштаб для длинных аятов: арабский + перевод должны уместиться в 230..940 px
+    for it in c['items']:
+        ar = it.get('ar_show') or it['ar']; ru = it.get('tr') or it.get('tr_text') or ''
+        sc = 1.0
+        while sc > 0.5 and measure(ar, True, sc) + 30 + (measure(ru, False, sc) if ru else 0) > 700: sc = round(sc - 0.05, 2)
+        it['sc'] = sc
+        if sc < 1.0:
+            ts = [e['t0'] for e in tl if e['item'] is it]; te = [e['t0'] + e['A']['d'] for e in tl if e['item'] is it]
+            print('уменьшено %.2f: %s  %.0f-%.0f с' % (sc, it['head'], min(ts), max(te)), flush=True)
+    if os.environ.get('LONG_DRY'): return
     out = os.path.join(proj, name + '.mp4')
     n = int(total * FPS)
     vbr = c.get('vbitrate')   # напр. "480k" для видео > 1 ч (< 500 МБ)
@@ -219,17 +243,17 @@ def main():
                 src = head(it['src'], 26, (235, 230, 220, 200), M.INTER_SB); M.put(f, src, (cx(src), 960))
                 ar = it.get('ar_show') or it['ar']
                 if e['kind'] == 'ar':
-                    hh = draw_block(f, ar, True, 230, tr, e['A'])
+                    hh = draw_block(f, ar, True, 230, tr, e['A'], sc=it['sc'])
                     if it.get('tr') and e['rep'] > 1:
-                        draw_block(f, it['tr'], False, 260 + hh, alpha=0.55)
+                        draw_block(f, it['tr'], False, 260 + hh, alpha=0.55, sc=it['sc'])
                     if it.get('tr_text'):
-                        draw_block(f, it['tr_text'], False, 250 + hh, alpha=0.85)
+                        draw_block(f, it['tr_text'], False, 250 + hh, alpha=0.85, sc=it['sc'])
                     if it['times'] > 1:
                         cnt = head('%d / %d' % (e['rep'], it['times']), 64, (255, 214, 120, 255))
                         M.put(f, cnt, (W - 300, 950))
                 else:
-                    hh = draw_block(f, ar, True, 230, done_white=e['text'] == it.get('tr'))
-                    draw_block(f, e['text'], False, 260 + hh, tr, e['A'])
+                    hh = draw_block(f, ar, True, 230, done_white=e['text'] == it.get('tr'), sc=it['sc'])
+                    draw_block(f, e['text'], False, 260 + hh, tr, e['A'], sc=it['sc'])
             f += np.random.default_rng(i % 97).normal(0, 2.0, (H, W, 1)).astype(np.float32)
             ff.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
             if i % 1200 == 0: print('%d/%d' % (i, n), flush=True)
