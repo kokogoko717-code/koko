@@ -1,0 +1,16 @@
+{
+ "kind": "ayah", "scene": "rain",
+ "label": "АЯТ ДНЯ · СУРА ГАФИР, 60",
+ "hook": "Думаешь, твоё дуа не услышано?",
+ "quran": "40:60",
+ "ru": "Ваш Господь сказал: «Взывайте ко Мне, и Я отвечу вам. Воистину, те, которые превозносятся над поклонением Мне, войдут в Геенну униженными»",
+ "ru_say": "Ваш Господь сказал: Взывайте ко Мне, и Я отвечу вам. Воистину, те, которые превозносятся над поклонением Мне, войдут в Геенну униженными.",
+ "src": "Коран 40:60 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "О чём твоё дуа сегодня? Напиши «Амин»",
+ "en": {
+  "hook": "Do you think your dua is not heard?",
+  "meaning": "“And your Lord says: Call upon Me; I will respond to you. Indeed, those who disdain My worship will enter Hell rendered contemptible.” (Quran 40:60, Sahih International)",
+  "title": "“Call upon Me, I will respond to you” — Quran 40:60",
+  "desc": "Quran 40:60 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}

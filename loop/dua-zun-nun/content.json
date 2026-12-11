@@ -1,0 +1,17 @@
+{
+ "kind": "dua",
+ "scene": "night",
+ "label": "ДУА ДНЯ · ДУА ЮНУСА (ЗУ-Н-НУНА)",
+ "hook": "Тяжело на душе? Это дуа Аллах принимает",
+ "ar": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+ "ru": "«Нет божества, кроме Тебя! Пречист Ты! Воистину, я был одним из беззаконников»",
+ "ru_say": "Нет божества, кроме Тебя! Пречист Ты! Воистину, я был одним из беззаконников.",
+ "src": "Коран 21:87 · ат-Тирмизи 3505 (сахих)",
+ "cta": "Скажи его сейчас. Напиши «Амин»",
+ "en": {
+  "hook": "Heavy heart? Allah answers this dua",
+  "meaning": "“There is no god but You, glory be to You; indeed I have been of the wrongdoers.” (Quran 21:87). The Prophet ﷺ said: no Muslim ever supplicates with it for anything except that Allah responds to him. (at-Tirmidhi 3505, sahih)",
+  "title": "Dua of Yunus — La ilaha illa Anta subhanaka",
+  "desc": "Quran 21:87; Jami‘ at-Tirmidhi 3505 (sunnah.com)"
+ }
+}
