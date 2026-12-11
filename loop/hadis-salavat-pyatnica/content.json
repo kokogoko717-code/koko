@@ -1,0 +1,17 @@
+{
+ "kind": "hadith",
+ "scene": "dawn",
+ "label": "ПЯТНИЦА · ХАДИС ДНЯ",
+ "hook": "Пятница: 1 салават = 10 благословений",
+ "ar": "مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا",
+ "ru": "Пророк ﷺ сказал: «Кто благословит меня один раз, того Аллах благословит десять раз»",
+ "ru_say": "Пророк ﷺ сказал: Кто благословит меня один раз, того Аллах благословит десять раз.",
+ "src": "Сахих Муслим 408",
+ "cta": "Напиши: Аллахумма салли ‘аля Мухаммад ﷺ",
+ "en": {
+  "hook": "It is Friday. Send one salawat — Allah blesses you ten times",
+  "meaning": "The Prophet ﷺ said: “Whoever sends blessings upon me once, Allah will send blessings upon him tenfold.” (Sahih Muslim 408)",
+  "title": "Friday Salawat: One Blessing, Ten From Allah — Sahih Muslim 408",
+  "desc": "Sahih Muslim 408 (sunnah.com). On Friday: “Send blessings upon me abundantly on that day” (Abu Dawud 1047)."
+ }
+}
