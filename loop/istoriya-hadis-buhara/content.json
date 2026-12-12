@@ -1,0 +1,28 @@
+{
+ "kind": "story", "scene": "dawn",
+ "label": "ИСТОРИЯ · ХАДИСЫ",
+ "hook": "Где написали главные книги хадисов?",
+ "cards": [
+  {"big": "ХАДИС", "ru": "Хадис — это слова, дела и одобрение Пророка ﷺ, переданные от человека к человеку."},
+  {"big": "ИСНАД + МАТН", "ru": "У хадиса есть цепочка передатчиков — иснад — и сам текст — матн. По цепочке учёные проверяют, достоверен ли он."},
+  {"big": "БУХАРА", "ru": "Имам аль-Бухари родился в Бухаре — сегодня это Узбекистан. Свой «Сахих» он составлял шестнадцать лет."},
+  {"big": "600 000 → 7 000", "ru": "По его словам, он выбирал из шестисот тысяч хадисов — а в книгу вошло около семи тысяч, вместе с повторами.", "say": "По его словам, он выбирал из шестисот тысяч хадисов — а в книгу вошло около семи тысяч, вместе с повторами."},
+  {"big": "НИШАПУР · ТЕРМЕЗ · НАСА", "ru": "Имам Муслим — из Нишапура в Иране, ат-Тирмизи — из Термеза в Узбекистане, ан-Насаи — из Насы в Туркменистане."},
+  {"big": "1200 ЛЕТ", "ru": "Больше тысячи двухсот лет мусульмане всего мира учат Сунну по книгам этих учёных."}
+ ],
+ "src": "Тарих Багдад (аль-Хатиб аль-Багдади) · Сийар а‘лям ан-нубаля (аз-Захаби)",
+ "cta": "А ты из какого города? Напиши",
+ "en": {
+  "hook": "Where were the main books of hadith written?",
+  "cards": [
+   "A hadith is the words, deeds and approval of the Prophet ﷺ, passed from person to person.",
+   "Every hadith has a chain of narrators (isnad) and a text (matn). Scholars check the chain to know if it is authentic.",
+   "Imam al-Bukhari was born in Bukhara — today Uzbekistan. He spent sixteen years compiling his Sahih.",
+   "In his own words, he chose from 600,000 hadith — about 7,000 entered the book, including repetitions.",
+   "Imam Muslim was from Nishapur (Iran), at-Tirmidhi from Termez (Uzbekistan), an-Nasa'i from Nasa (Turkmenistan).",
+   "For more than 1,200 years Muslims around the world have learned the Sunnah from their books."
+  ],
+  "title": "Where Were the Books of Hadith Written? Bukhara, Nishapur, Termez",
+  "desc": "Imam al-Bukhari (Bukhara), Imam Muslim (Nishapur), at-Tirmidhi (Termez), an-Nasa'i (Nasa)."
+ }
+}
