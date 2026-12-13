@@ -76,7 +76,7 @@ def main():
     while M.ImageDraw.Draw(M.Image.new('L', (8, 8))).textlength(c['src'], font=font(INTER_SB, fs)) > 940: fs -= 1
     src = sprite(c['src'], font(INTER_SB, fs), (235, 230, 220, 200))
     cta = sprite(c['cta'], font(INTER_SB, 40), (255, 255, 255, 240)) if c.get('cta') else None
-    mark = sprite('ПУТЬ К РАЮ', font(INTER_SB, 26), (255, 255, 255, 120))
+    mark = sprite('ПУТЬ К РАЮ · ПОДПИШИСЬ — КАЖДЫЙ ДЕНЬ ХАДИС, АЯТ, ДУА', font(INTER_SB, 26), (255, 255, 255, 150))
 
     def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2
 
