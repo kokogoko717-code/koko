@@ -1,0 +1,17 @@
+{
+ "kind": "dua",
+ "scene": "rain",
+ "label": "ДУА ДНЯ · ДУА МУСЫ · КОРАН 28:24",
+ "hook": "Нужда и долги? Скажи дуа Мусы",
+ "quran": "28:24",
+ "ru": "Он напоил для них скотину, а затем вернулся в тень и сказал: «Господи! Воистину, я нуждаюсь в любом благе, которое Ты ниспошлешь мне»",
+ "ru_say": "Он напоил для них скотину, а затем вернулся в тень и сказал: Господи! Воистину, я нуждаюсь в любом благе, которое Ты ниспошлешь мне.",
+ "src": "Коран 28:24 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "Попроси Аллаха о своей нужде. Напиши «Амин»",
+ "en": {
+  "hook": "In need? Say the dua of Musa",
+  "meaning": "So he watered [their flocks] for them; then he went back to the shade and said, “My Lord, indeed I am, for whatever good You would send down to me, in need.” (Quran 28:24, Sahih International)",
+  "title": "Dua of Musa for every need — Quran 28:24",
+  "desc": "Quran 28:24 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}
