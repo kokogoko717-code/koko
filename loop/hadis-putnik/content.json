@@ -1,0 +1,18 @@
+{
+ "kind": "hadith",
+ "scene": "dawn",
+ "person": {"kind": "man", "pose": "walk"},
+ "label": "ХАДИС ДНЯ",
+ "hook": "Ты здесь навсегда? Нет — ты путник",
+ "ar": "أَخَذَ رَسُولُ اللَّهِ ﷺ بِمَنْكِبِي فَقَالَ: كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+ "ru": "Ибн Умар сказал: «Посланник Аллаха ﷺ взял меня за плечо и сказал: “Будь в этом мире словно чужестранец или путник”»",
+ "ru_say": "Ибн Умар сказал: Посланник Аллаха, мир ему и благословение Аллаха, взял меня за плечо и сказал: Будь в этом мире словно чужестранец или путник.",
+ "src": "Сахих аль-Бухари 6416 · 40 хадисов ан-Навави, № 40",
+ "cta": "Куда ведёт твоя дорога? Напиши",
+ "en": {
+  "hook": "Are you here forever? No — you are a traveler",
+  "meaning": "Ibn ‘Umar said: The Messenger of Allah ﷺ took hold of my shoulder and said: “Be in this world as though you were a stranger or a traveler.” (Sahih al-Bukhari 6416; an-Nawawi’s 40 Hadith, no. 40)",
+  "title": "Be in This World Like a Traveler — Sahih al-Bukhari 6416",
+  "desc": "Sahih al-Bukhari 6416; an-Nawawi’s Forty Hadith no. 40 (sunnah.com)"
+ }
+}

@@ -13,6 +13,7 @@ content.json:
   ru_say что звучит по-русски (ﷺ → «мир ему и благословение»)
   src    источник (строка внизу)          cta  строка-приглашение к комментарию (на экране, без голоса)
   en: {hook, meaning, title, desc}     — английские субтитры для зрителей со всего мира
+  person {kind: man|woman, pose: dua|stand|walk} — человек по смыслу (силуэт со спины против света; walk — путник на дороге)
 
 Запуск: PY loop/engine/make.py loop/<slug>      (голос кэшируется в voice/, повторная сборка без кредитов)
 """
@@ -29,6 +30,8 @@ QDIR = os.environ.get('QURAN_JSON', '/tmp/claude-0/qn/package/dist')
 sys.modules['script'] = types.ModuleType('script')       # tts_eleven импортирует script — здесь он не нужен
 sys.path.insert(0, os.path.join(ROOT, 'shorts', 'engine'))
 import tts_eleven as T  # noqa: E402
+sys.path.insert(0, HERE)
+from person import make_person  # noqa: E402
 
 PBUH = 'мир ему и благословение Аллаха'
 
@@ -340,6 +343,7 @@ def main():
     def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2   # pad 26 с двух сторон
 
     bg = Background(c.get('scene', 'night'), total)
+    who = make_person(c['person'], W, H, total) if c.get('person') else None   # человек: силуэт со спины против света
     yy = np.arange(H, dtype=np.float32)
     SHADE = (1 - 0.22 * np.clip(np.minimum((yy - 380) / 160, (1880 - yy) / 260), 0, 1))[:, None, None]   # мягкое затемнение под текстом
     out = os.path.join(proj, name + '.mp4')
@@ -352,6 +356,7 @@ def main():
     for i in range(n):
         t = i / FPS
         f = bg.frame(t)
+        if who is not None: f = who.apply(f, t)
         # затемнение под текстом — читается на любом фоне
         f *= SHADE
         # крючок и подпись — всё время (первый и последний кадр одинаковы)
