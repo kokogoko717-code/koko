@@ -36,7 +36,7 @@ for e in ev('vo'):
     put(vo, x, e['t'], .9)
     s = int(e['t'] * SR); speech[s:s + len(x)] = 1
 # ducking curve: smoothed speech mask
-k = int(.25 * SR); sm = np.convolve(speech, np.ones(k) / k, 'same')
+k = int(.25 * SR); cs = np.concatenate([[0], np.cumsum(speech)]); i = np.arange(N); sm = (cs[np.minimum(N, i + k // 2)] - cs[np.maximum(0, i - k // 2)]) / k
 duck = 1 - .86 * np.clip(sm * 1.5, 0, 1)          # about −17 dB under the voice
 
 # ================================================================== the world

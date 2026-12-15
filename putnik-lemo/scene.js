@@ -384,7 +384,7 @@ function drawSubs(t) {
   const sub = SUBS.find(s => t >= s[1] && t < s[2]);
   const sa = sub ? Math.min(1, (t - sub[1]) / .12, (sub[2] - t) / .12) : 0;
   const lab = t >= T.arPlate[0] + .3 && t < T.arPlate[3] ? Math.min(1, (t - T.arPlate[0] - .3) / .3, (T.arPlate[3] - t) / .3) : 0;
-  const src = t >= T.endPlate[1] ? Math.min(1, (t - T.endPlate[1]) / .3) : 0;
+  const src = t >= T.endPlate[0] ? Math.min(1, (t - T.endPlate[0]) / .3) : 0;
   const key = [sub ? sub[0] : '', sa.toFixed(2), lab.toFixed(2), src.toFixed(2)].join();
   if (key === subKey) return; subKey = key;
   const g = subCanvas.getContext('2d'); g.clearRect(0, 0, W_, H_); subBoxes = [];
