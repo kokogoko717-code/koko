@@ -1,0 +1,17 @@
+{
+ "kind": "dua", "scene": "dawn",
+ "label": "ПЯТНИЦА · САЛАВАТ",
+ "hook": "Сегодня пятница! Скажи салават — Аллах благословит тебя 10 раз",
+ "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+ "ru": "«О Аллах, благослови Мухаммада и семейство Мухаммада, как Ты благословил Ибрахима и семейство Ибрахима, поистине, Ты — Достойный хвалы, Славный! О Аллах, ниспошли благодать Мухаммаду и семейству Мухаммада, как Ты ниспослал благодать Ибрахиму и семейству Ибрахима, поистине, Ты — Достойный хвалы, Славный!»",
+ "ru_say": "О Аллах, благослови Мухаммада и семейство Мухаммада, как Ты благословил Ибрахима и семейство Ибрахима, поистине, Ты — Достойный хвалы, Славный! О Аллах, ниспошли благодать Мухаммаду и семейству Мухаммада, как Ты ниспослал благодать Ибрахиму и семейству Ибрахима, поистине, Ты — Достойный хвалы, Славный!",
+ "src": "аль-Бухари 3370 · Муслим 408",
+ "cta": "Напиши салават в комментариях ﷺ",
+ "person": {"kind": "man", "pose": "dua"},
+ "en": {
+  "hook": "It is Friday! Send salawat — Allah blesses you ten times",
+  "meaning": "“O Allah, send prayers upon Muhammad and the family of Muhammad, as You sent prayers upon Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.” (Sahih al-Bukhari 3370)",
+  "title": "Friday Salawat — Allahumma salli ala Muhammad (Salat Ibrahimiyya)",
+  "desc": "Sahih al-Bukhari 3370; Sahih Muslim 408; Sunan Abi Dawud 1047 (sunnah.com)"
+ }
+}
