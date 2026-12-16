@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "rain",
+ "label": "ДУА ДНЯ",
+ "hook": "Боишься потерять то, что имеешь? Читай это дуа",
+ "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",
+ "ru": "«О Аллах, прибегаю к Тебе от исчезновения Твоей милости, от перемены дарованного Тобой благополучия, от внезапности Твоей кары и от всякого Твоего гнева»",
+ "ru_say": "О Аллах, прибегаю к Тебе от исчезновения Твоей милости, от перемены дарованного Тобой благополучия, от внезапности Твоей кары и от всякого Твоего гнева.",
+ "src": "Муслим 2739",
+ "cta": "Напиши «Амин»",
+ "en": {
+  "hook": "Afraid of losing what you have? Say this dua",
+  "meaning": "“O Allah, I seek refuge in You from the loss of Your blessing, the change of the well-being You gave, the suddenness of Your punishment and all of Your displeasure.” (Sahih Muslim 2739)",
+  "title": "Dua to Keep Your Blessings — Allahumma inni a‘udhu bika min zawali ni‘matik",
+  "desc": "Sahih Muslim 2739 (sunnah.com)"
+ }
+}

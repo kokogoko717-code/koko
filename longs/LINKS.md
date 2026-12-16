@@ -32,3 +32,6 @@
 | хадис | Не гневайся (аль-Бухари 6116) | https://youtu.be/1I6tXMpo6w8 |
 | длинное | Сура Каф — 1 час (Муслим 873) | https://youtu.be/qXsdz7S6Mgs |
 | дуа | Дуа Мусы при нужде (Коран 28:24) | https://youtu.be/nFySU3IUsgI |
+| аят | Говорите наилучшие слова (17:53) | https://youtu.be/v3BN1B2h7m4 |
+| длинное | Сура аль-Инсан — описание Рая | https://youtu.be/Qxlg4cJeSks |
+| дуа | Дуа за семью и детей (25:74) | https://youtu.be/uG542SzOu6k |
