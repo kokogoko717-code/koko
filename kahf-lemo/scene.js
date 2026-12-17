@@ -241,7 +241,7 @@ function setSky(t) {
   let az = 4, el = -6, front = -.02, stars = 1, warm = 0, lightDir = moonL.clone();
   if (L) {
     // the sun on the right of the cave at rising (az +), over the top, on the left at setting (az −) — 18:17
-    az = lerp(68, -68, L.p); el = lerp(-6, 38 * Math.sin(Math.PI * L.p) - 2, L.fade);
+    az = lerp(17, -17, L.p); el = lerp(-6, 30 * Math.sin(Math.PI * L.p) - 1, L.fade);
     front = lerp(-.02, .75, L.day * L.fade); stars = 1 - L.day * L.fade; warm = (1 - Math.sin(Math.PI * L.p)) * L.day * L.fade * .9;
     lightDir = moonL.clone().lerp(sunDir(az, Math.max(6, el)), L.day * L.fade).normalize();
   }
