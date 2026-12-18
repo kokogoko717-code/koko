@@ -6,6 +6,9 @@
 плагин `lemo-opuscar@lemolab`, скилл `/lemo-opuscar:lemo-opuscar`. Не используй для видео
 другие генераторы (vidIQ, ElevenLabs video и т. п.), если пользователь явно не попросил.
 
+Скилл `remotion-motion-graphics` (`.claude/skills/`, из haidrrrry/claude-remotion-skill) — **только по прямой просьбе
+пользователя** (решение 18.12); сам по себе для видео канала его не включать.
+
 Если плагина нет (новый контейнер), установи его:
 
 ```sh
