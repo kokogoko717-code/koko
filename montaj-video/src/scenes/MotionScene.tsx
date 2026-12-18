@@ -73,13 +73,21 @@ const KineticTitle: React.FC<{ text: string; delay: number; size: number }> = ({
   );
 };
 
-const Steps: React.FC<{ items: string[]; delay: number }> = ({ items, delay }) => {
+// Steps light up exactly when the speaker says them (`at`, clip seconds).
+const Steps: React.FC<{ items: { text: string; at: number }[]; sceneFrom: number }> = ({
+  items,
+  sceneFrom,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 26, width: 860 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 26, width: 900 }}>
       {items.map((it, i) => {
-        const p = spring({ frame: frame - delay - i * 8, fps, config: theme.spring.smooth });
+        const startF = Math.round((it.at - sceneFrom) * fps) - 6;
+        const p = spring({ frame: frame - Math.min(startF, 14 + i * 6), fps, config: theme.spring.smooth });
+        const on = spring({ frame: frame - startF, fps, config: theme.spring.bouncy });
+        const next = items[i + 1];
+        const isCur = frame >= startF && (!next || frame < Math.round((next.at - sceneFrom) * fps) - 6);
         return (
           <div
             key={i}
@@ -87,13 +95,15 @@ const Steps: React.FC<{ items: string[]; delay: number }> = ({ items, delay }) =
               display: "flex",
               alignItems: "center",
               gap: 30,
-              padding: "26px 34px",
+              padding: "28px 34px",
               borderRadius: 30,
-              background: "rgba(255,255,255,0.07)",
-              border: "1px solid rgba(255,255,255,0.14)",
-              boxShadow: "0 40px 80px -30px rgba(0,0,0,0.7)",
-              opacity: p,
-              transform: `perspective(1200px) translateX(${interpolate(p, [0, 1], [-120, 0])}px) rotateY(${interpolate(p, [0, 1], [35, 0])}deg)`,
+              background: isCur ? "rgba(242,184,75,0.16)" : "rgba(255,255,255,0.06)",
+              border: `2px solid ${isCur ? theme.colors.primary : "rgba(255,255,255,0.12)"}`,
+              boxShadow: isCur
+                ? `0 40px 80px -30px rgba(0,0,0,0.7), 0 0 50px ${theme.colors.glow}`
+                : "0 40px 80px -30px rgba(0,0,0,0.7)",
+              opacity: p * interpolate(on, [0, 1], [0.45, 1], clamp),
+              transform: `perspective(1200px) translateX(${interpolate(p, [0, 1], [-120, 0])}px) rotateY(${interpolate(p, [0, 1], [35, 0])}deg) scale(${interpolate(on, [0, 1], [0.94, isCur ? 1.04 : 1], clamp)})`,
             }}
           >
             <div
@@ -107,7 +117,8 @@ const Steps: React.FC<{ items: string[]; delay: number }> = ({ items, delay }) =
                 fontFamily: theme.fonts.display,
                 fontSize: 50,
                 color: theme.colors.ink,
-                background: i === 0 ? theme.colors.primary : theme.colors.textDim,
+                background: isCur ? theme.colors.primary : theme.colors.textDim,
+                transform: `rotate(${interpolate(on, [0, 1], [-90, 0], clamp)}deg)`,
               }}
             >
               {i + 1}
@@ -115,12 +126,12 @@ const Steps: React.FC<{ items: string[]; delay: number }> = ({ items, delay }) =
             <div
               style={{
                 fontFamily: theme.fonts.displayBold,
-                fontSize: 54,
+                fontSize: 56,
                 lineHeight: 1.1,
                 color: theme.colors.text,
               }}
             >
-              {it}
+              {it.text}
             </div>
           </div>
         );
@@ -129,30 +140,83 @@ const Steps: React.FC<{ items: string[]; delay: number }> = ({ items, delay }) =
   );
 };
 
-const Counter: React.FC<{ value: number; suffix?: string; delay: number }> = ({
-  value,
-  suffix = "",
-  delay,
-}) => {
+// Arabic dua: each word glows gold as it is recited; transliteration + source below.
+const Dua: React.FC<{ scene: Scene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = spring({ frame: frame - delay, fps, config: { damping: 30, stiffness: 60 } });
-  const v = Math.round(interpolate(p, [0, 1], [0, value]));
+  const ar = scene.ar ?? [];
+  const t = scene.from + frame / fps;
+  const tr = spring({ frame: frame - 20, fps, config: theme.spring.smooth });
   return (
-    <div
-      style={{
-        fontFamily: theme.fonts.display,
-        fontSize: 300,
-        lineHeight: 1,
-        letterSpacing: "-0.04em",
-        color: theme.colors.primary,
-        fontVariantNumeric: "tabular-nums",
-        textShadow: `0 0 80px ${theme.colors.glow}`,
-        transform: `scale(${interpolate(p, [0, 1], [0.7, 1])})`,
-      }}
-    >
-      {v}
-      {suffix}
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 46 }}>
+      <div
+        dir="rtl"
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          columnGap: 26,
+          rowGap: 10,
+          padding: "0 70px",
+        }}
+      >
+        {ar.map((w, i) => {
+          const f = Math.round((w.at - scene.from) * fps);
+          const p = spring({ frame: frame - Math.min(f - 6, 4 + i * 2), fps, config: theme.spring.snappy });
+          const lit = t >= w.at - 0.05;
+          const hot = lit && (i === ar.length - 1 ? t < w.at + 0.9 : t < ar[i + 1].at);
+          const g = spring({ frame: frame - f, fps, config: theme.spring.bouncy });
+          return (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                fontFamily: theme.fonts.arabic,
+                fontSize: 104,
+                lineHeight: 1.55,
+                color: lit ? (hot ? theme.colors.primary : theme.colors.text) : "rgba(255,255,255,0.35)",
+                textShadow: hot ? `0 0 50px ${theme.colors.glow}` : "none",
+                opacity: p,
+                transform: `translateY(${interpolate(p, [0, 1], [30, 0])}px) scale(${hot ? interpolate(g, [0, 1], [1.2, 1.08]) : 1})`,
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </div>
+      {scene.translit && (
+        <div
+          style={{
+            fontFamily: theme.fonts.serif,
+            fontSize: 48,
+            lineHeight: 1.3,
+            color: theme.colors.textDim,
+            textAlign: "center",
+            padding: "0 100px",
+            opacity: tr,
+            transform: `translateY(${interpolate(tr, [0, 1], [24, 0])}px)`,
+          }}
+        >
+          {scene.translit}
+        </div>
+      )}
+      {scene.source && (
+        <div
+          style={{
+            fontFamily: theme.fonts.body,
+            fontSize: 34,
+            letterSpacing: "0.04em",
+            color: theme.colors.textDim,
+            border: "1px solid rgba(255,255,255,0.25)",
+            borderRadius: 40,
+            padding: "12px 28px",
+            opacity: spring({ frame: frame - 30, fps, config: theme.spring.smooth }),
+          }}
+        >
+          {scene.source}
+        </div>
+      )}
     </div>
   );
 };
@@ -187,9 +251,14 @@ export const MotionScene: React.FC<{ scene: Scene }> = ({ scene }) => {
             <Star3D size={360} delay={2} />
           </div>
         )}
-        {scene.kind === "number" && (
-          <div style={{ position: "absolute", top: 380 }}>
-            <Rings3D size={760} delay={0} />
+        {scene.kind === "dua" && (
+          <div style={{ marginBottom: -10 }}>
+            <Star3D size={230} delay={0} depth={10} />
+          </div>
+        )}
+        {scene.kind === "rings" && (
+          <div style={{ position: "absolute", top: 560 }}>
+            <Rings3D size={800} delay={0} />
           </div>
         )}
         {scene.kicker && (
@@ -205,15 +274,15 @@ export const MotionScene: React.FC<{ scene: Scene }> = ({ scene }) => {
             {scene.kicker}
           </div>
         )}
-        {scene.kind === "number" && scene.value !== undefined && (
-          <Counter value={scene.value} suffix={scene.suffix} delay={6} />
+        {scene.big && (
+          <KineticTitle
+            text={scene.big}
+            delay={6}
+            size={scene.kind === "list" ? 120 : scene.big.length > 22 ? 112 : 132}
+          />
         )}
-        <KineticTitle
-          text={scene.big}
-          delay={8}
-          size={scene.kind === "list" ? 92 : scene.big.length > 22 ? 104 : 132}
-        />
-        {scene.kind === "list" && scene.items && <Steps items={scene.items} delay={18} />}
+        {scene.kind === "dua" && <Dua scene={scene} />}
+        {scene.kind === "list" && scene.items && <Steps items={scene.items} sceneFrom={scene.from} />}
         {scene.sub && (
           <div
             style={{

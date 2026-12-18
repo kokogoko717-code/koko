@@ -6,6 +6,7 @@ const files: [string, string][] = [
   [theme.fonts.displayBold, "fonts/InterDisplay-ExtraBold.otf"],
   [theme.fonts.body, "fonts/Inter-Medium.otf"],
   [theme.fonts.serif, "fonts/Lora-Italic.ttf"],
+  [theme.fonts.arabic, "fonts/Amiri-Bold.ttf"],
 ];
 
 let loaded = false;

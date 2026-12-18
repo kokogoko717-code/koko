@@ -19,6 +19,7 @@ export const theme = {
     displayBold: "InterDisplayXB",
     body: "InterMedium",
     serif: "LoraItalic",
+    arabic: "AmiriBold",
   },
   ease: {
     out: Easing.bezier(0.16, 1, 0.3, 1),
