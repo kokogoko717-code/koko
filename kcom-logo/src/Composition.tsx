@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   Composition,
   Easing,
   Img,
@@ -13,7 +14,9 @@ import {
 } from "remotion";
 
 const FPS = 30;
-const DURATION = 270;
+const DURATION = 330;
+const SPIN_START = 236;
+const SPIN_END = 298;
 
 // Layer boxes in the original 960x1280 logo (see public/layers.json)
 const L = {
@@ -410,14 +413,29 @@ const Logo: React.FC = () => {
 
   // Whole-logo camera move in 3D
   const camIn = interpolate(frame, [20, 150], [0, 1], { ...clamp, easing: easeOut });
+  // Final move: tilted 3D spin that lands perfectly straight
+  const spin = interpolate(frame, [SPIN_START, SPIN_END], [0, 1], {
+    ...clamp,
+    easing: Easing.bezier(0.65, 0, 0.25, 1),
+  });
+  const tilt = Math.sin(spin * Math.PI); // 0 -> 1 -> 0
+  const sway = interpolate(frame, [SPIN_START - 30, SPIN_START], [1, 0], clamp);
   const groupRotY =
-    interpolate(camIn, [0, 1], [32, 0]) + Math.sin(frame / 38) * 5 * camIn;
-  const groupRotX = interpolate(camIn, [0, 1], [14, 0]) + Math.sin(frame / 52) * 3;
-  const groupZ = interpolate(frame, [20, 150, 270], [-420, 0, 60], {
+    interpolate(camIn, [0, 1], [32, 0]) +
+    Math.sin(frame / 38) * 5 * camIn * sway +
+    spin * 360;
+  const groupRotX =
+    interpolate(camIn, [0, 1], [14, 0]) + Math.sin(frame / 52) * 3 * sway + tilt * 22;
+  const groupRotZ = tilt * -24;
+  const settle =
+    frame > SPIN_END
+      ? 1 + 0.035 * Math.exp(-(frame - SPIN_END) / 6) * Math.cos((frame - SPIN_END) / 2.2)
+      : 1 - tilt * 0.18;
+  const groupZ = interpolate(frame, [20, 150, 270], [-420, 0, 0], {
     ...clamp,
     easing: easeOut,
   });
-  const breathe = 1 + Math.sin(frame / 25) * 0.006;
+  const breathe = (1 + Math.sin(frame / 25) * 0.006 * sway) * settle;
 
   // Dome: flips in around Y from the depth
   const dome = sp(26, 12);
@@ -447,11 +465,11 @@ const Logo: React.FC = () => {
   const lines = interpolate(frame, [118, 150], [0, 1], { ...clamp, easing: easeOut });
   const medal = sp(122, 11);
 
-  const glow = interpolate(frame, [150, 175, 270], [0, 1, 0.55], clamp);
+  const glow = interpolate(frame, [150, 175, 270, 298, 306, 330], [0, 1, 0.55, 0.5, 1.2, 0.8], clamp);
 
   const shine1 = interpolate(frame, [62, 95], [0, 1], clamp);
   const shine2 = interpolate(frame, [168, 208], [0, 1], clamp);
-  const shine3 = interpolate(frame, [228, 262], [0, 1], clamp);
+  const shine3 = interpolate(frame, [302, 326], [0, 1], clamp);
 
   const ornCenter = { x: 400, w: 160 };
 
@@ -463,7 +481,7 @@ const Logo: React.FC = () => {
           left: "50%",
           top: "50%",
           transformStyle: "preserve-3d",
-          transform: `translateZ(${groupZ}px) rotateX(${groupRotX}deg) rotateY(${groupRotY}deg) scale(${breathe})`,
+          transform: `translateZ(${groupZ}px) rotateX(${groupRotX}deg) rotateY(${groupRotY}deg) rotateZ(${groupRotZ}deg) scale(${breathe})`,
         }}
       >
         {/* Dome */}
@@ -579,8 +597,6 @@ const Logo: React.FC = () => {
 };
 
 const Vignette: React.FC = () => {
-  const frame = useCurrentFrame();
-  const fadeOut = interpolate(frame, [DURATION - 12, DURATION], [0, 1], clamp);
   return (
     <>
       <AbsoluteFill
@@ -589,7 +605,6 @@ const Vignette: React.FC = () => {
             "radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,10,4,0.75) 100%)",
         }}
       />
-      <AbsoluteFill style={{ background: "#000", opacity: fadeOut }} />
     </>
   );
 };
@@ -602,9 +617,12 @@ export const LogoReveal: React.FC = () => {
       <Particles />
       <Rings start={50} />
       <Rings start={158} />
+      <Rings start={SPIN_END} />
       <Logo />
       <OpeningStreak />
       <LensFlare start={170} />
+      <LensFlare start={SPIN_END - 6} />
+      <Audio src={staticFile("sfx.wav")} />
       <Vignette />
     </AbsoluteFill>
   );
