@@ -337,7 +337,12 @@ def main():
     fs = 30
     while ImageDraw.Draw(Image.new('L', (8, 8))).textlength(c['src'], font=font(INTER_SB, fs)) > 940: fs -= 1
     src = sprite(c['src'], font(INTER_SB, fs), (235, 230, 220, 200))
-    cta = sprite(c['cta'], font(INTER_SB, 38), (255, 255, 255, 235)) if c.get('cta') else None
+    cta = None
+    if c.get('cta'):   # эмодзи шрифт Inter не рисует (квадрат) — убираем; длинную строку уменьшаем до ширины 960
+        ct = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]', '', c['cta']).strip()
+        cs = 38
+        while ImageDraw.Draw(Image.new('L', (8, 8))).textlength(ct, font=font(INTER_SB, cs)) > 960 and cs > 26: cs -= 1
+        cta = sprite(ct, font(INTER_SB, cs), (255, 255, 255, 235))
     mark = sprite('ПУТЬ К РАЮ · ПОДПИШИСЬ — КАЖДЫЙ ДЕНЬ ХАДИС, АЯТ, ДУА', font(INTER_SB, 26), (255, 255, 255, 150))
 
     def cx(spr): return (W - (spr[1].shape[1] - 52)) / 2   # pad 26 с двух сторон
