@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "rain",
+ "label": "ДУА НА КАЖДЫЙ ДЕНЬ",
+ "hook": "Тебе сейчас очень тяжело?",
+ "ar": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الْأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+ "ru": "«Нет божества, кроме Аллаха, Великого, Кроткого. Нет божества, кроме Аллаха, Господа великого Трона. Нет божества, кроме Аллаха, Господа небес, Господа земли и Господа благородного Трона»",
+ "ru_say": "Нет божества, кроме Аллаха, Великого, Кроткого. Нет божества, кроме Аллаха, Господа великого Трона. Нет божества, кроме Аллаха, Господа небес, Господа земли и Господа благородного Трона.",
+ "src": "аль-Бухари 6346, Муслим 2730",
+ "cta": "Напиши «Ля иляха илля Ллах» — и скажи это в трудный час",
+ "en": {
+  "hook": "Going through a hard time?",
+  "meaning": "“None has the right to be worshipped but Allah, the Majestic, the Forbearing. None has the right to be worshipped but Allah, Lord of the Mighty Throne. None has the right to be worshipped but Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne.” (Sahih al-Bukhari 6346, Sahih Muslim 2730)",
+  "title": "Dua in Times of Distress — La ilaha illallahul-Azimul-Halim",
+  "desc": "Sahih al-Bukhari 6346, Sahih Muslim 2730 (sunnah.com)"
+ }
+}

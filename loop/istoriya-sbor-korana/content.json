@@ -1,0 +1,42 @@
+{
+ "kind": "story",
+ "scene": "dawn",
+ "label": "ИСТОРИЯ · КОРАН",
+ "hook": "Как Коран стал одной книгой?",
+ "cards": [
+  {
+   "big": "ПАМЯТЬ",
+   "ru": "При Пророке ﷺ Коран хранили в сердцах и записывали на пальмовых ветвях и камнях."
+  },
+  {
+   "big": "ЯМАМА",
+   "ru": "В битве при Ямаме погибло много чтецов. Умар испугался, что часть Корана уйдёт с ними."
+  },
+  {
+   "big": "АБУ БАКР",
+   "ru": "Абу Бакр поручил Зейду ибн Сабиту собрать Коран. Зейд: «Сдвинуть гору было бы легче»."
+  },
+  {
+   "big": "УСМАН",
+   "ru": "Усман велел переписать собранные листы и отправил списки во все края."
+  },
+  {
+   "big": "1400 ЛЕТ",
+   "ru": "С тех пор весь мир читает один и тот же Коран — слово в слово."
+  }
+ ],
+ "src": "Сахих аль-Бухари 4986, 4987",
+ "cta": "Сколько сур ты знаешь наизусть? Напиши",
+ "en": {
+  "hook": "How did the Quran become one book?",
+  "cards": [
+   "In the Prophet's ﷺ time the Quran was kept in hearts and written on palm stalks and stones.",
+   "Many reciters were killed at Yamama. Umar feared part of the Quran would be lost with them.",
+   "Abu Bakr asked Zayd ibn Thabit to collect the Quran. Zayd: “Moving a mountain would have been easier.”",
+   "Uthman had the collected sheets copied and sent the copies to every region.",
+   "Since then the whole world reads the same Quran — word for word."
+  ],
+  "title": "How Was the Quran Compiled? Abu Bakr, Zayd ibn Thabit, Uthman",
+  "desc": "Sahih al-Bukhari 4986, 4987 (sunnah.com)"
+ }
+}
