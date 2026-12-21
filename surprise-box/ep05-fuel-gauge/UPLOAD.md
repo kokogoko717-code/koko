@@ -15,4 +15,4 @@ Source: the fuel door indicator was proposed by Ford designer Jim Moylan (1986) 
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Did you know this one? 👇 What is in Box #6?
+**Pinned comment:** Did you know this one? 👇 Box #6 is something you touch every day… guess?

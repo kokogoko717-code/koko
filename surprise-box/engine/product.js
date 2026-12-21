@@ -174,4 +174,23 @@ export function makeGauge() {
   return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.12 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), .04 * Math.sin(t * .7)); needle.rotation.z = .55 + .25 * Math.sin(t * .8); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a strip of keyboard keys with the home-row bumps on F and J ——
+function keyTex(ch) { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const c = cv.getContext('2d');
+  c.fillStyle = '#e9eaec'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#2b2e34'; c.font = 'bold 110px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ch, 128, 120);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+export function makeKeys() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(44, 3, 12), new THREE.MeshPhysicalMaterial({ color: '#2a2d33', roughness: .45, metalness: .3 })); base.position.y = -2.5; body.add(base);
+  const side = new THREE.MeshPhysicalMaterial({ color: '#d9dbdf', roughness: .5, clearcoat: .2 });
+  'DFGHJK'.split('').forEach((ch, i) => {
+    const x = -16.5 + i * 6.6, top = new THREE.MeshPhysicalMaterial({ map: keyTex(ch), roughness: .5 });
+    const key = new THREE.Mesh(new THREE.BoxGeometry(5.8, 3, 5.8), [side, side, top, side, side, side]); key.position.set(x, 0.5, 0); body.add(key);
+    if (ch === 'F' || ch === 'J') { const b = new THREE.Mesh(new THREE.CapsuleGeometry(.22, 1.4, 6, 16), new THREE.MeshPhysicalMaterial({ color: '#f4f5f7', roughness: .35 }));
+      b.rotation.z = Math.PI / 2; b.position.set(x, 2.1, 1.7); body.add(b); }
+  });
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 10, 10); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 44, update(t, energy) { body.rotation.set(.55 + .08 * Math.sin(t * .5), -.4 + .6 * Math.sin(t * .35), .04 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

@@ -1,0 +1,9 @@
+{
+  "n": 6, "object": "keys", "next_object": "knot",
+  "name": "KEYBOARD KEYS", "sub": "…feel the F and the J",
+  "head": "Why do F and J have little bumps?",
+  "body": "They mark the home row. Your index fingers rest on F and J, so you can find your place by touch and type without looking down.",
+  "src": "Home-row tactile markers  ·  US Patent 6,667,697 (2003)",
+  "macro": { "el": 0.35, "lookY": 0, "focusY": 0, "d": [30, 25], "az": [0.25, 0.05], "tilt": 0.55, "at": [-9.9, 2.1, 1.7] },
+  "glow": "#c9ffb8", "next_glow": "#c9ffb8"
+}

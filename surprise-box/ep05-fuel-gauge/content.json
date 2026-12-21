@@ -1,9 +1,31 @@
 {
-  "n": 5, "object": "gauge", "next_object": "knot",
-  "name": "A FUEL GAUGE", "sub": "…look next to the pump",
+  "n": 5,
+  "object": "gauge",
+  "next_object": "keys",
+  "name": "A FUEL GAUGE",
+  "sub": "…look next to the pump",
   "head": "What is the tiny arrow for?",
   "body": "It points to the side of the car where the fuel door is. No more guessing at the gas station — most modern cars have it.",
   "src": "Fuel door indicator  ·  introduced on Ford cars in the late 1980s",
-  "macro": { "el": 0.15, "lookY": 0, "focusY": 0, "d": [44, 38], "az": [0.1, -0.1], "tilt": 0.0001, "at": [1.0, -3.5, 1] },
-  "glow": "#ffd25a", "next_glow": "#c9ffb8"
+  "macro": {
+    "el": 0.15,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      44,
+      38
+    ],
+    "az": [
+      0.1,
+      -0.1
+    ],
+    "tilt": 0.0001,
+    "at": [
+      1.0,
+      -3.5,
+      1
+    ]
+  },
+  "glow": "#ffd25a",
+  "next_glow": "#c9ffb8"
 }
