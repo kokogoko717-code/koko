@@ -1,0 +1,16 @@
+{
+ "kind": "ayah", "scene": "dawn",
+ "label": "АЯТ ДНЯ · СУРА АЛЬ-ХУДЖУРАТ, 10",
+ "hook": "Поссорился с братом?",
+ "quran": "49:10",
+ "ru": "Воистину, верующие — братья. Посему примиряйте братьев и бойтесь Аллаха, — быть может, вы будете помилованы",
+ "ru_say": "Воистину, верующие — братья. Посему примиряйте братьев и бойтесь Аллаха, — быть может, вы будете помилованы.",
+ "src": "Коран 49:10 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "Напиши «Амин» — и помирись сегодня",
+ "en": {
+  "hook": "Argued with your brother?",
+  "meaning": "The believers are but brothers, so make settlement between your brothers. And fear Allah that you may receive mercy. (Quran 49:10, Sahih International)",
+  "title": "The Believers Are Brothers — Quran 49:10",
+  "desc": "Quran 49:10 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}
