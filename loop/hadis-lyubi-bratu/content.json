@@ -1,0 +1,16 @@
+{
+ "kind": "hadith", "scene": "rain",
+ "label": "ХАДИС ДНЯ · ИМАН",
+ "hook": "Твой иман полный? Проверь себя",
+ "ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+ "ru": "Пророк ﷺ сказал: «Не уверует никто из вас, пока не станет желать своему брату того же, чего желает самому себе»",
+ "ru_say": "Пророк ﷺ сказал: Не уверует никто из вас, пока не станет желать своему брату того же, чего желает самому себе.",
+ "src": "аль-Бухари 13, Муслим 45",
+ "cta": "Напиши «Амин» — и пожелай брату добра",
+ "en": {
+  "hook": "Is your faith complete? Check yourself",
+  "meaning": "The Prophet ﷺ said: “None of you truly believes until he loves for his brother what he loves for himself.” (Sahih al-Bukhari 13, Sahih Muslim 45)",
+  "title": "Love for Your Brother What You Love for Yourself — Hadith",
+  "desc": "Sahih al-Bukhari 13, Sahih Muslim 45 (sunnah.com)"
+ }
+}

@@ -80,5 +80,8 @@
 | 20.12 17:00Z | дуа | loop/dua-pered-snom-3 (аль-Бухари 6313) — ЗАГРУЖЕНО https://youtu.be/KwUTWaPaGoY |
 | 21.12 11:00Z | история | loop/istoriya-sbor-korana (аль-Бухари 4986, 4987), 47.8 с, −14.9 LUFS — ЗАГРУЖЕНО https://youtu.be/21DbeDaNefM |
 | 21.12 15:00Z | длинное | longs/maryam — сура Марьям, 22:27, 395 МБ, md5 57/57, −14.3 LUFS, обложка — ЗАГРУЖЕНО https://youtu.be/baVfgke0lvY |
-| 21.12 17:00Z | дуа | loop/dua-pri-bede (аль-Бухари 6346 = датасет 6109, Муслим 2730), 31.6 с, TTS 100 %, −15.2 LUFS — готово, загрузка 21.12 после 08:00Z (trig_014b5Cf2aXo8MSgHd9jyaRRh) |
+| 21.12 17:00Z | дуа | loop/dua-pri-bede (аль-Бухари 6346, Муслим 2730), 31.6 с, TTS 100 %, −15.2 LUFS — ЗАГРУЖЕНО https://youtu.be/smgtw6s5JtM (17:00Z) |
 | 21.12 14:00Z | аят | loop/ayat-3-139 (Кулиев, аль-Афаси md5 OK, ночь), 21.7 с, −14.5 LUFS — ФАЙЛЫ ОТПРАВЛЕНЫ ПОЛЬЗОВАТЕЛЮ 20.12 |
+| 22.12 11:00Z | хадис | loop/hadis-lyubi-bratu (аль-Бухари 13 = датасет 13, Муслим 45), 17.1 с, TTS 100 %, −15.2 LUFS — ЗАГРУЖЕНО https://youtu.be/41pTlzR8QA0 |
+| 22.12 15:00Z | длинное | longs/hujurat — сура аль-Худжурат, 8:58, 155 МБ, md5 18/18, −14.2 LUFS, обложка thumb.jpg — ЗАГРУЖЕНО https://youtu.be/QOlAoWjRBnY |
+| 22.12 17:00Z | дуа | loop/dua-pered-snom-4 (Абу Дауд 5045, ат-Тирмизи 3398), 12.1 с, TTS 100 %, −14.9 LUFS — готово, загрузка 22.12 после 08:00Z (trig_01BbHVuv4yBCgfqwF29c9Xfg) |
