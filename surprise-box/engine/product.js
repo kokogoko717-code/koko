@@ -143,4 +143,35 @@ export function makeTape() {
   return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.12 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a car fuel gauge (dial face drawn on a canvas: E/F, ticks, pump icon + the little arrow) ——
+export function makeGauge() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d');
+  const gr = c.createRadialGradient(512, 512, 80, 512, 512, 512); gr.addColorStop(0, '#1c2028'); gr.addColorStop(1, '#07080b'); c.fillStyle = gr; c.fillRect(0, 0, 1024, 1024);
+  c.strokeStyle = '#f2f2f2'; c.lineCap = 'round';
+  for (let i = 0; i <= 8; i++) { const a = Math.PI * (1.15 - .3 * i / 8 * 1) ; }
+  const A0 = Math.PI * 1.2, A1 = Math.PI * 1.8;   // arc across the top
+  for (let i = 0; i <= 8; i++) { const a = A0 + (A1 - A0) * i / 8, r0 = i % 4 ? 360 : 330; c.lineWidth = i % 4 ? 10 : 18;
+    c.beginPath(); c.moveTo(512 + Math.cos(a) * r0, 560 + Math.sin(a) * r0); c.lineTo(512 + Math.cos(a) * 420, 560 + Math.sin(a) * 420); c.stroke(); }
+  c.fillStyle = '#ff5a3c'; c.font = 'bold 100px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('E', 512 + Math.cos(A0) * 260, 560 + Math.sin(A0) * 260);
+  c.fillStyle = '#f2f2f2'; c.fillText('F', 512 + Math.cos(A1) * 260, 560 + Math.sin(A1) * 260);
+  // pump icon
+  c.save(); c.translate(470, 700); c.fillStyle = '#f2f2f2'; c.fillRect(-45, -70, 90, 140); c.fillStyle = '#07080b'; c.fillRect(-28, -52, 56, 40);
+  c.fillStyle = '#f2f2f2'; c.fillRect(-60, 62, 120, 16); c.lineWidth = 12; c.strokeStyle = '#f2f2f2'; c.beginPath(); c.moveTo(45, -40); c.lineTo(80, -10); c.lineTo(80, 40); c.lineTo(62, 50); c.stroke(); c.restore();
+  // the little arrow (points to the fuel-door side)
+  c.fillStyle = '#ffd25a'; c.beginPath(); c.moveTo(600, 700); c.lineTo(560, 670); c.lineTo(560, 730); c.closePath(); c.fill();
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const face = new THREE.Mesh(new THREE.CircleGeometry(14, 96), new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: .55, roughness: .6 }));
+  face.position.z = .6; body.add(face);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(14.6, 1.3, 24, 96), new THREE.MeshPhysicalMaterial({ color: '#d9dde3', metalness: .9, roughness: .18, envMapIntensity: 1.6 })); bezel.position.z = .8; body.add(bezel);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(15.2, 15.2, 4, 96), new THREE.MeshPhysicalMaterial({ color: '#15171b', roughness: .5 })); back.rotation.x = Math.PI / 2; back.position.z = -1.6; body.add(back);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(14.2, 96), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .03, transparent: true, opacity: .12, clearcoat: 1, envMapIntensity: 2 })); glass.position.z = 2; body.add(glass);
+  const needle = new THREE.Group(); needle.position.set(0, -1.1, 1.1); body.add(needle);
+  const nm = new THREE.Mesh(new THREE.BoxGeometry(.7, 10.5, .3), new THREE.MeshPhysicalMaterial({ color: '#ff5a3c', emissive: '#ff3a1c', emissiveIntensity: .8 })); nm.position.y = 5.2; needle.add(nm);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, .8, 32), new THREE.MeshPhysicalMaterial({ color: '#2a2d33', metalness: .8, roughness: .3 })); hub.rotation.x = Math.PI / 2; needle.add(hub);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 4, 12); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.12 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), .04 * Math.sin(t * .7)); needle.rotation.z = .55 + .25 * Math.sin(t * .8); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

@@ -1,7 +1,7 @@
 {
   "n": 4,
   "object": "tape",
-  "next_object": "knot",
+  "next_object": "gauge",
   "name": "A TAPE MEASURE",
   "sub": "…look at the metal tip",
   "head": "Why is the hook loose?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#fff0a8",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#ffd25a"
 }
