@@ -1,0 +1,37 @@
+{
+ "kind": "story",
+ "scene": "siren",
+ "label": "ЗНАМЕНИЯ АЛЛАХА · СОЛНЦЕ И ЛУНА",
+ "hook": "Почему солнце и луна — одного размера?",
+ "cards": [
+  {
+   "big": "× 400",
+   "ru": "Солнце в 400 раз больше луны — и в 400 раз дальше. Поэтому на небе они кажутся одинаковыми."
+  },
+  {
+   "big": "СВЕТ",
+   "ru": "«Он даровал солнцу сияние, а луне — свет. Он установил для нее фазы, чтобы вы вели летосчисление» — Коран 10:5"
+  },
+  {
+   "big": "ОРБИТЫ",
+   "ru": "«Солнцу не надлежит догонять луну, и ночь не опережает день. Каждый плывет по орбите» — Коран 36:40"
+  },
+  {
+   "big": "ЗНАМЕНИЕ",
+   "ru": "Пророк ﷺ сказал: «Солнце и луна — два знамения из знамений Аллаха» — аль-Бухари 1041"
+  }
+ ],
+ "src": "Коран 10:5, 36:40 (перевод смыслов Э. Кулиева) · Сахих аль-Бухари 1041",
+ "cta": "Напиши: Субхана-Ллах",
+ "en": {
+  "hook": "Why do the sun and moon look the same size?",
+  "cards": [
+   "The sun is 400 times bigger than the moon — and 400 times farther away. So in the sky they look the same.",
+   "“It is He who made the sun a shining light and the moon a derived light and determined for it phases, that you may know the number of years.” — Quran 10:5",
+   "“It is not allowable for the sun to reach the moon, nor does the night overtake the day, but each, in an orbit, is swimming.” — Quran 36:40",
+   "The Prophet ﷺ said: “The sun and the moon are two signs among the signs of Allah.” — Sahih al-Bukhari 1041"
+  ],
+  "title": "Why the Sun and Moon Look the Same Size — Signs of Allah",
+  "desc": "Quran 10:5, 36:40 (Sahih International) · Sahih al-Bukhari 1041 (sunnah.com)"
+ }
+}
