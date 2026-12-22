@@ -1,0 +1,31 @@
+{
+  "n": 7,
+  "object": "coin",
+  "next_object": "knot",
+  "name": "A QUARTER",
+  "sub": "…now look at the edge",
+  "head": "Why does the edge have ridges?",
+  "body": "When coins were made of gold and silver, people shaved metal off the edges. Ridges made it obvious if a coin had been clipped — and quarters still have them.",
+  "src": "U.S. Mint  ·  reeded edges were added to stop coin clipping",
+  "macro": {
+    "el": 0.15,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      30,
+      26
+    ],
+    "az": [
+      1.3,
+      1.5
+    ],
+    "tilt": 0.0001,
+    "at": [
+      11.5,
+      0,
+      0
+    ]
+  },
+  "glow": "#dfe6ff",
+  "next_glow": "#c9ffb8"
+}

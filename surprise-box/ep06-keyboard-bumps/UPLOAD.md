@@ -15,4 +15,4 @@ Source: home-row tactile markers — US Patent 6,667,697 (June E. Botich, 2003).
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Be honest — did you ever notice these bumps? 👇
+**Pinned comment:** Be honest — did you ever notice these bumps? 👇 Box #7 is in your pocket right now… guess?
