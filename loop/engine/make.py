@@ -203,14 +203,50 @@ SCENES = {
     'violet': dict(top=(88, 26, 56), bot=(135, 52, 110), vig=0.8, lights=[(255, 160, 205), (235, 120, 255), (255, 205, 235), (150, 215, 255)], rain=False, n=32),
 }
 
+# «Райские» фоны (пользователь 22.12: «разные фоны разными красивыми цветами, наши видео как Рай, каждый день расцветала»):
+# переливы из 3 цветов (RGB), которые медленно «дышат» ко второй палитре, лучи света сверху, летящие лепестки и боке.
+PARADISE = {
+    # рассвет: надежда, утро, новое начало, милость
+    'rassvet': ([(70, 50, 140), (225, 105, 125), (255, 190, 95)], [(95, 60, 160), (245, 130, 120), (255, 214, 120)]),
+    # сад Рая: награда, благо, доброе дело, братство, плоды
+    'sad':     ([(18, 105, 120), (40, 150, 95), (215, 200, 95)], [(25, 125, 135), (70, 170, 90), (240, 215, 110)]),
+    # реки Рая: вода, очищение, прощение, покой
+    'reka':    ([(35, 85, 170), (30, 165, 190), (150, 225, 200)], [(50, 95, 190), (40, 185, 195), (180, 235, 205)]),
+    # закат: терпение, вечер, конец пути, дуа
+    'zakat':   ([(85, 40, 115), (210, 80, 115), (255, 150, 70)], [(100, 45, 135), (230, 95, 105), (255, 175, 85)]),
+    # сирень: ночь, сон, тишина, покаяние, зикр
+    'siren':   ([(60, 50, 135), (145, 100, 200), (235, 160, 200)], [(75, 55, 155), (165, 115, 215), (245, 180, 210)]),
+    # золотой свет: Коран, свет, благодарность, хвала
+    'svet':    ([(115, 55, 25), (210, 125, 40), (255, 210, 120)], [(130, 65, 30), (225, 145, 50), (255, 225, 140)]),
+}
+PARADISE_ORDER = ['rassvet', 'sad', 'reka', 'zakat', 'siren', 'svet']
+for _k, (_a, _b) in PARADISE.items():
+    _l = [tuple(int(v) for v in c[::-1]) for c in _a + _b]
+    SCENES[_k] = dict(stops=[c[::-1] for c in _a], stops2=[c[::-1] for c in _b], lights=[(255, 255, 255)] + _l[1:4],
+                      rain=False, n=26, vig=0.88, rays=True, petals=True)
+
+
+def grad3(stops):
+    yy = np.linspace(0, 1, H)[:, None]
+    a, b, c = [np.array(x, np.float32) for x in stops]
+    g = np.where(yy < .5, a * (1 - yy * 2) + b * (yy * 2), b * (2 - yy * 2) + c * (yy * 2 - 1))
+    return g[:, None, :] * np.ones((1, W, 1), np.float32)
+
 
 class Background:
     def __init__(self, scene, T, seed=3):
         s = SCENES[scene]; self.s, self.T = s, T
         rng = np.random.default_rng(seed)
         yy = np.linspace(0, 1, H)[:, None, None]
-        self.base = (np.array(s['top'], np.float32) * (1 - yy) + np.array(s['bot'], np.float32) * yy) * np.ones((1, W, 1), np.float32)
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        if s.get('stops'):   # райская палитра: 3 цвета + второй вариант для «дыхания»
+            self.base = grad3(s['stops']); self.base2 = grad3(s['stops2'])
+            # затемнение под текстом (середина кадра), чтобы белые и жёлтые буквы читались на светлых цветах
+            band = np.exp(-((y - H * .42) / (H * .32)) ** 2)[..., None]
+            low = np.exp(-((y - H * .92) / (H * .10)) ** 2)[..., None]   # подписи внизу (источник, призыв)
+            self.scrim = 1 - 0.38 * band - 0.42 * low
+        else:
+            self.base = (np.array(s['top'], np.float32) * (1 - yy) + np.array(s['bot'], np.float32) * yy) * np.ones((1, W, 1), np.float32)
         glow = np.exp(-(((x - W * .3) / 520) ** 2 + ((y - H * .92) / 420) ** 2)) * .6 + np.exp(-(((x - W * .8) / 460) ** 2 + ((y - H * .12) / 380) ** 2)) * .35
         self.base += glow[..., None] * np.array(s['lights'][0], np.float32) * .35
         self.vig = np.clip(1 - 0.42 * (1 - s.get('vig', 0.45)) / 0.55 * (((x - W / 2) / (W / 1.6)) ** 2 + ((y - H / 2) / (H / 1.7)) ** 2), s.get('vig', 0.45), 1)[..., None]   # яркие фоны — слабая виньетка, цвет виден со всех сторон
@@ -232,13 +268,41 @@ class Background:
             # капли на стекле
             self.drops = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(3, 11)) for _ in range(120)]
             self.run = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(5, 9), int(rng.integers(1, 3))) for _ in range(9)]
+        if s.get('rays'):   # лучи света из верхнего угла, каждый мерцает со своей частотой (целой — петля без шва)
+            self.rays = []
+            cx, cy = W * rng.uniform(.25, .75), -H * .08
+            ang = np.arctan2(y - cy, x - cx); dist = np.hypot(x - cx, y - cy)
+            fall = np.clip(1 - dist / (H * 1.1), 0, 1) ** 1.6
+            for k in range(7):
+                a0 = math.pi / 2 + rng.uniform(-.55, .55); wd = rng.uniform(.025, .07)
+                m = np.exp(-((ang - a0) / wd) ** 2) * fall
+                self.rays.append((cv2.GaussianBlur(m.astype(np.float32), (0, 0), 6)[..., None], int(rng.integers(1, 3)), rng.uniform(0, 6.28)))
+        if s.get('petals'):   # лепестки: мягкие эллипсы разных оттенков, падают и кружатся
+            self.pet = []
+            cols = [(235, 215, 255), (255, 255, 255), (170, 225, 255), (210, 190, 255), (200, 255, 230)]
+            for k in range(28):
+                L = int(rng.uniform(9, 20)); spr = []
+                for r in range(12):
+                    im = np.zeros((4 * L, 4 * L), np.float32)
+                    cv2.ellipse(im, (2 * L, 2 * L), (L, int(L * .55)), r * 15, 0, 360, 1.0, -1, cv2.LINE_AA)
+                    spr.append(cv2.GaussianBlur(im, (0, 0), 1.2)[..., None] * np.array(cols[k % len(cols)], np.float32))
+                self.pet.append(dict(spr=spr, x=rng.uniform(0, W), y=rng.uniform(0, H), m=int(rng.integers(1, 3)),
+                                     sw=rng.uniform(30, 90), ph=rng.uniform(0, 6.28), rot=int(rng.integers(1, 3)) * (1 if k % 2 else -1),
+                                     a=rng.uniform(.35, .7)))
         n = 90   # пылинки / искры в свете
         self.dx = rng.uniform(0, W, n); self.dy = rng.uniform(0, H, n); self.dm = rng.integers(1, 3, n)
         self.dph = rng.uniform(0, 6.28, n); self.ds = rng.uniform(1.2, 3.2, n)
 
     def frame(self, t):
         s, T = self.s, self.T; w = 2 * math.pi * t / T
-        f = self.base.copy()
+        if s.get('stops'):
+            k = 0.5 - 0.5 * math.cos(w)   # медленное «дыхание» цвета: к середине петли — вторая палитра, к концу — обратно
+            f = self.base * (1 - k) + self.base2 * k
+        else:
+            f = self.base.copy()
+        if s.get('rays'):
+            for (m, fk, ph) in self.rays:
+                f += m * (40 + 30 * math.sin(w * fk + ph)) * np.array([.9, .97, 1.0], np.float32)
         for b in self.b:
             x = b['x'] + b['ax'] * math.sin(w * b['kx'] + b['ph']); y = b['y'] + b['ay'] * math.cos(w + b['ph'])
             a = b['a'] * (0.8 + 0.2 * math.sin(w * b['fk'] + b['ph']))
@@ -267,6 +331,16 @@ class Background:
         for k in range(len(px)):
             cv2.circle(dl, (int(px[k]), int(py[k])), int(self.ds[k] + .5), float(tw[k]), -1, cv2.LINE_AA)
         f += cv2.GaussianBlur(dl, (0, 0), 1.3)[..., None] * np.array([150, 210, 255], np.float32) * 0.45
+        if s.get('petals'):
+            for p in self.pet:
+                yv = (p['y'] + p['m'] * (H + 120) * t / T) % (H + 120) - 60
+                xv = p['x'] + p['sw'] * math.sin(w * p['m'] + p['ph'])
+                sp = p['spr'][(int(p['ph'] / 6.28 * 12) + math.floor(p['rot'] * 12 * t / T + 1e-6)) % 12]; h, ww = sp.shape[:2]
+                x0, y0 = int(xv - ww / 2), int(yv - h / 2)
+                X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + ww, W), min(y0 + h, H)
+                if X1 > X0 and Y1 > Y0: f[Y0:Y1, X0:X1] += sp[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0] * p['a']
+        if s.get('stops'):
+            f *= self.scrim
         f *= self.vig
         return f
 
