@@ -1,0 +1,42 @@
+{
+ "kind": "story",
+ "scene": "rassvet",
+ "label": "ИСТОРИЯ · ПРОРОКИ В КОРАНЕ",
+ "hook": "Огонь, который не обжёг",
+ "cards": [
+  {
+   "big": "ИДОЛЫ",
+   "ru": "Ибрахим спросил народ: «Что это за изваяния, которым вы предаётесь?» — Коран 21:52"
+  },
+  {
+   "big": "РАЗБИЛ",
+   "ru": "Он разбил всех идолов, кроме главного: «Спросите их самих, если они способны разговаривать» — 21:58, 63"
+  },
+  {
+   "big": "КОСТЁР",
+   "ru": "Они сказали: «Сожгите его и помогите вашим богам!» — 21:68"
+  },
+  {
+   "big": "ПРОХЛАДА",
+   "ru": "Мы сказали: «О огонь! Стань для Ибрахима прохладой и спасением!» — 21:69"
+  },
+  {
+   "big": "ТАВАККУЛЬ",
+   "ru": "Когда его бросили в огонь, Ибрахим сказал: «Хасбуна Ллаху ва ниʿмаль-вакиль» — аль-Бухари 4563"
+  }
+ ],
+ "src": "Коран 21:51–70 (перевод смыслов Э. Кулиева) · Сахих аль-Бухари 4563",
+ "cta": "Напиши: Хасбуна Ллаху ва ниʿмаль-вакиль",
+ "en": {
+  "hook": "The fire that did not burn",
+  "cards": [
+   "Ibrahim asked his people: “What are these statues to which you are devoted?” — Quran 21:52",
+   "He broke all the idols except the biggest: “Ask them, if they should be able to speak.” — 21:58, 63",
+   "They said: “Burn him and support your gods!” — 21:68",
+   "We said: “O fire, be coolness and safety upon Ibrahim.” — 21:69",
+   "When he was thrown into the fire, Ibrahim said: “Allah is sufficient for us, and He is the best Disposer of affairs.” — Sahih al-Bukhari 4563"
+  ],
+  "title": "Ibrahim and the Fire — Story from the Quran 21:51-70",
+  "desc": "Quran 21:51-70 (Sahih International) · Sahih al-Bukhari 4563 (sunnah.com)"
+ }
+}

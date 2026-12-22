@@ -1,0 +1,16 @@
+{
+ "kind": "dua", "scene": "reka",
+ "label": "ЗИКР ДЛЯ СПОКОЙСТВИЯ · СОКРОВИЩЕ РАЯ",
+ "hook": "Сокровище Рая — в одной фразе",
+ "ar": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+ "ru": "Пророк ﷺ сказал: «Говори: “Нет мощи и силы ни у кого, кроме Аллаха”, ведь это — сокровище из сокровищ Рая»",
+ "ru_say": "Пророк ﷺ сказал: Говори: Нет мощи и силы ни у кого, кроме Аллаха, ведь это — сокровище из сокровищ Рая.",
+ "src": "аль-Бухари 6384, Муслим 2704",
+ "cta": "Напиши: Ля хауля ва ля куввата илля биллях",
+ "en": {
+  "hook": "A treasure of Paradise — in one phrase",
+  "meaning": "The Prophet ﷺ said: “Say: La hawla wa la quwwata illa billah (There is no might nor power except with Allah), for it is one of the treasures of Paradise.” (Sahih al-Bukhari 6384, Sahih Muslim 2704)",
+  "title": "A Treasure of Paradise — La hawla wa la quwwata illa billah",
+  "desc": "Sahih al-Bukhari 6384, Sahih Muslim 2704 (sunnah.com)"
+ }
+}
