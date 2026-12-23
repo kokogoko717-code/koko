@@ -1,7 +1,7 @@
 {
   "n": 7,
   "object": "coin",
-  "next_object": "knot",
+  "next_object": "stop",
   "name": "A QUARTER",
   "sub": "…now look at the edge",
   "head": "Why does the edge have ridges?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#dfe6ff",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#ffb0a0"
 }

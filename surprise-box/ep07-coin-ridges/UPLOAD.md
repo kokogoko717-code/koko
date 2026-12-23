@@ -15,4 +15,4 @@ Source: U.S. Mint — reeded edges were added to deter coin clipping.
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Count them: how many ridges does a quarter have? 👇
+**Pinned comment:** Count them: how many ridges does a quarter have? 👇 Box #8 is red… guess?

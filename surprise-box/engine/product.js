@@ -213,4 +213,23 @@ export function makeCoin() {
   return { root, body: holder, glow, L: 26, update(t, energy) { holder.rotation.set(.1 * Math.sin(t * .5), -.6 + 1.0 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a stop sign on a short post (octagon — the shape reserved for STOP) ——
+export function makeStop() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const oct = (r) => { const sh = new THREE.Shape(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? sh.lineTo(x, y) : sh.moveTo(x, y); } sh.closePath(); return sh; };
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d');
+  c.fillStyle = '#c8102e'; c.fillRect(0, 0, 1024, 1024); c.fillStyle = '#ffffff'; c.font = 'bold 300px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('STOP', 512, 530);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const R = 13, front = new THREE.ShapeGeometry(oct(R - .9), 1); const uv = front.attributes.uv, pos = front.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / (2 * R) + .5, pos.getY(i) / (2 * R) + .5);
+  const face = new THREE.Mesh(front, new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: .35, roughness: .4, clearcoat: .5 })); face.position.z = .62; body.add(face);
+  const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(oct(R), { depth: 1.2, bevelEnabled: false }), new THREE.MeshPhysicalMaterial({ color: '#f4f4f4', roughness: .35, metalness: .3 })); rim.position.z = -.6; body.add(rim);
+  const backM = new THREE.Mesh(new THREE.ShapeGeometry(oct(R), 1), new THREE.MeshPhysicalMaterial({ color: '#b9bec5', metalness: .9, roughness: .45 })); backM.position.z = -.62; backM.rotation.y = Math.PI; body.add(backM);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(1.6, 30, 1.2), new THREE.MeshPhysicalMaterial({ color: '#8b9097', metalness: .9, roughness: .4 })); post.position.set(0, -16, -1.4); body.add(post);
+  body.scale.setScalar(.8); body.position.y = 6;
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.06 * Math.sin(t * .5), -.4 + .9 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
