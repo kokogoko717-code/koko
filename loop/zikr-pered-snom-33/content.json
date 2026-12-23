@@ -1,0 +1,17 @@
+{
+ "kind": "dua",
+ "scene": "siren",
+ "label": "ПЕРЕД СНОМ · ЛУЧШЕ, ЧЕМ СЛУГА",
+ "hook": "Устаёшь за день? Скажи это перед сном",
+ "ar": "سُبْحَانَ اللَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ",
+ "ru": "Пророк ﷺ сказал: «Когда ляжете в постель, скажите 33 раза “Субхана-Ллах”, 33 раза “Аль-хамду ли-Ллях” и 34 раза “Аллаху акбар” — это лучше для вас, чем слуга»",
+ "ru_say": "Пророк ﷺ сказал: Когда ляжете в постель, скажите тридцать три раза Субхана-Ллах, тридцать три раза Аль-хамду ли-Ллях и тридцать четыре раза Аллаху акбар — это лучше для вас, чем слуга.",
+ "src": "аль-Бухари 5361, Муслим 2727",
+ "cta": "Напиши «Сделаю» — и скажи сегодня перед сном",
+ "en": {
+  "hook": "Tired after the day? Say this before sleep",
+  "meaning": "The Prophet ﷺ said: “When you go to bed, say Subhan Allah 33 times, Al-hamdu lillah 33 times and Allahu Akbar 34 times — that is better for you than a servant.” (Sahih al-Bukhari 5361, Sahih Muslim 2727)",
+  "title": "Before Sleep: 33 SubhanAllah, 33 Alhamdulillah, 34 Allahu Akbar",
+  "desc": "Sahih al-Bukhari 5361, Sahih Muslim 2727 (sunnah.com)"
+ }
+}
