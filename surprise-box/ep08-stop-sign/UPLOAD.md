@@ -15,4 +15,4 @@ Source: FHWA — Manual on Uniform Traffic Control Devices (MUTCD): the octagon 
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Which road sign shape is next? 🤔 Guess Box #9 👇
+**Pinned comment:** Box #9 is something you tie every morning 👟 Guess? 👇

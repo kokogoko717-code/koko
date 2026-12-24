@@ -232,4 +232,23 @@ export function makeStop() {
   return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.06 * Math.sin(t * .5), -.4 + .9 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+// —— a shoelace with its plastic tip (the aglet) ——
+export function makeLace() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const pts = [V3(-16, -6, -2), V3(-10, 4, 1), V3(-2, 7, -1), V3(5, 2, 1), V3(9, -3, 0), V3(13, -6, 0)];
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 64; const c = cv.getContext('2d');
+  c.fillStyle = '#d23a2e'; c.fillRect(0, 0, 512, 64); c.strokeStyle = '#a3261d'; c.lineWidth = 6; for (let x = -64; x < 576; x += 16) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 32, 64); c.stroke(); }
+  const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(24, 1); tex.colorSpace = THREE.SRGBColorSpace;
+  const lace = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, .75, 20, false), new THREE.MeshPhysicalMaterial({ map: tex, roughness: .9, sheen: 1, sheenColor: '#ffffff' })); body.add(lace);
+  const end = pts[pts.length - 1], dir = curve.getTangent(1).normalize();
+  const aglet = new THREE.Mesh(new THREE.CylinderGeometry(.62, .8, 5, 32, 1, false), new THREE.MeshPhysicalMaterial({ color: '#f6f6f6', roughness: .08, transmission: .7, thickness: .6, clearcoat: 1, envMapIntensity: 1.8 }));
+  aglet.position.copy(end).addScaledVector(dir, 2.3); aglet.quaternion.setFromUnitVectors(V3(0, 1, 0), dir); body.add(aglet);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(.5, .66, 4.8, 24), new THREE.MeshPhysicalMaterial({ color: '#c2352a', roughness: .6 })); core.position.copy(aglet.position); core.quaternion.copy(aglet.quaternion); body.add(core);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 32, tip: aglet.position, update(t, energy) { body.rotation.set(.1 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

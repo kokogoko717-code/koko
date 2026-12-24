@@ -1,9 +1,31 @@
 {
-  "n": 8, "object": "stop", "next_object": "knot",
-  "name": "A STOP SIGN", "sub": "…now look at it from behind",
+  "n": 8,
+  "object": "stop",
+  "next_object": "lace",
+  "name": "A STOP SIGN",
+  "sub": "…now look at it from behind",
   "head": "Why does it have 8 sides?",
   "body": "No other sign is allowed to be an octagon. So even from the back, or covered in snow, drivers know it means STOP.",
   "src": "FHWA · Manual on Uniform Traffic Control Devices (MUTCD)",
-  "macro": { "el": 0.1, "lookY": 0, "focusY": 0, "d": [72, 64], "az": [2.7, 2.95], "tilt": 0.0001, "at": [0, 0, 0] },
-  "glow": "#ffb0a0", "next_glow": "#c9ffb8"
+  "macro": {
+    "el": 0.1,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      72,
+      64
+    ],
+    "az": [
+      2.7,
+      2.95
+    ],
+    "tilt": 0.0001,
+    "at": [
+      0,
+      0,
+      0
+    ]
+  },
+  "glow": "#ffb0a0",
+  "next_glow": "#fff3d6"
 }
