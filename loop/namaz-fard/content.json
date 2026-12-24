@@ -1,25 +1,25 @@
 {
  "kind": "story",
- "scene": "reka",
- "label": "КАК СОВЕРШАТЬ НАМАЗ №1 · ОМОВЕНИЕ",
- "hook": "Правильно ли ты делаешь омовение?",
+ "scene": "rassvet",
+ "label": "НАМАЗ — ФАРД · СОВЕРШАЙ ВОВРЕМЯ",
+ "hook": "Намаз — это обязанность?",
  "cards": [
-  {"big": "ПРИКАЗ", "ru": "«Когда вы встаете на намаз, то умойте ваши лица и ваши руки до локтей, оботрите ваши головы и умойте ваши ноги до щиколоток» — Коран 5:6"},
-  {"big": "1 · 2 · 3", "ru": "Кисти рук — три раза. Рот и нос — три раза. Лицо — три раза."},
-  {"big": "4 · 5 · 6", "ru": "Руки до локтей — сначала правую, три раза. Протереть голову. Ноги до щиколоток — сначала правую, три раза."},
-  {"big": "НАГРАДА", "ru": "Пророк ﷺ сказал: «Кто совершит омовение, как это моё, затем помолится два ракаата, не думая о постороннем, тому простятся прежние грехи» — аль-Бухари 159"}
+  {"big": "ФАРД", "ru": "«Воистину, намаз предписан верующим в определенное время» — Коран 4:103"},
+  {"big": "ОБЕРЕГАЙ", "ru": "«Оберегайте намазы, и особенно, средний (послеполуденный) намаз» — Коран 2:238"},
+  {"big": "ВОВРЕМЯ", "ru": "Пророка ﷺ спросили: «Какое дело Аллах любит больше всего?» Он ответил: «Намаз, совершённый вовремя» — аль-Бухари 527"},
+  {"big": "ГРАНЬ", "ru": "Пророк ﷺ сказал: «Между человеком и многобожием и неверием — оставление намаза» — Муслим 82"}
  ],
- "src": "Коран 5:6 (перевод смыслов Э. Кулиева) · омовение Усмана: аль-Бухари 159, 164, Муслим 226",
- "cta": "Следующий урок — время пяти намазов. Напиши «Жду»",
+ "src": "Коран 4:103, 2:238 (перевод смыслов Э. Кулиева) · аль-Бухари 527 · Муслим 82",
+ "cta": "Напиши: «Не пропущу ни одного намаза»",
  "en": {
-  "hook": "Are you doing wudu correctly?",
+  "hook": "Is prayer an obligation?",
   "cards": [
-   "“When you rise to pray, wash your faces and your forearms to the elbows, wipe over your heads and wash your feet to the ankles.” — Quran 5:6",
-   "Hands — three times. Mouth and nose — three times. Face — three times.",
-   "Arms to the elbows — right first, three times. Wipe the head. Feet to the ankles — right first, three times.",
-   "The Prophet ﷺ said: “Whoever performs ablution like this ablution of mine and then prays two rak'ahs without thinking of anything else, his past sins will be forgiven.” — Sahih al-Bukhari 159"
+   "“Indeed, prayer has been decreed upon the believers a decree of specified times.” — Quran 4:103",
+   "“Maintain with care the prayers and the middle prayer.” — Quran 2:238",
+   "The Prophet ﷺ was asked: “Which deed is most beloved to Allah?” He said: “Prayer at its proper time.” — Sahih al-Bukhari 527",
+   "The Prophet ﷺ said: “Between a man and shirk and disbelief is abandoning the prayer.” — Sahih Muslim 82"
   ],
-  "title": "How to Pray #1: Wudu Step by Step | Quran 5:6, Bukhari 159",
-  "desc": "Quran 5:6 (Sahih International) · wudu of Uthman: Sahih al-Bukhari 159, 164, Sahih Muslim 226 (sunnah.com)"
+  "title": "Salah Is Fard — Pray on Time | Quran 4:103, Bukhari 527, Muslim 82",
+  "desc": "Quran 4:103, 2:238 (Sahih International) · Sahih al-Bukhari 527 · Sahih Muslim 82 (sunnah.com)"
  }
 }
