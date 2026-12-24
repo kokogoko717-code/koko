@@ -4,13 +4,24 @@
  "label": "ИСЛАМСКИЙ ГОД · ЧТО УСПЕТЬ",
  "hook": "Сейчас Раджаб. Что успеть до Рамадана?",
  "cards": [
-  {"big": "РАДЖАБ", "ru": "«Четыре месяца из них — запретные… не поступайте в них несправедливо по отношению к себе» — Коран 9:36"},
-  {"big": "ШААБАН", "ru": "Аиша сказала: «Я не видела, чтобы он постился в каком-либо месяце больше, чем в шаабане» — аль-Бухари 1969"},
-  {"big": "РАМАДАН", "ru": "Пророк ﷺ сказал: «Ищите Ночь предопределения в нечётные ночи последней десятки Рамадана» — аль-Бухари 2017"},
-  {"big": "ШАВВАЛЬ", "ru": "«Кто постился в Рамадан, а затем добавил шесть дней Шавваля, — будто постился постоянно» — Муслим 1164"},
-  {"big": "ЗУЛЬ-ХИДЖА", "ru": "«Нет дней, в которые добрые дела лучше, чем в эти» — о первых десяти днях Зуль-хиджи, аль-Бухари 969"}
+  {
+   "big": "РАДЖАБ",
+   "ru": "«Четыре месяца из них — запретные… не поступайте в них несправедливо по отношению к себе» — Коран 9:36"
+  },
+  {
+   "big": "ШААБАН",
+   "ru": "Аиша сказала: «Я не видела, чтобы он постился в каком-либо месяце больше, чем в шаабане» — аль-Бухари 1969"
+  },
+  {
+   "big": "РАМАДАН",
+   "ru": "Пророк ﷺ сказал: «Ищите Ночь предопределения в нечётные ночи последней десятки Рамадана» — аль-Бухари 2017"
+  },
+  {
+   "big": "ШАВВАЛЬ",
+   "ru": "«Кто постился в Рамадан, а затем добавил шесть дней Шавваля, — будто постился постоянно» — Муслим 1164"
+  }
  ],
- "src": "Коран 9:36 (перевод смыслов Э. Кулиева) · аль-Бухари 1969, 2017, 969 · Муслим 1164",
+ "src": "Коран 9:36 (перевод смыслов Э. Кулиева) · аль-Бухари 1969, 2017 · Муслим 1164",
  "cta": "Какой месяц ты ждёшь больше всего? Напиши",
  "en": {
   "hook": "It's Rajab now. What to do before Ramadan?",
@@ -18,10 +29,9 @@
    "“Of these, four are sacred… so do not wrong yourselves during them.” — Quran 9:36",
    "Aisha said: “I never saw him fast in any month more than in Sha'ban.” — Sahih al-Bukhari 1969",
    "The Prophet ﷺ said: “Search for the Night of Qadr in the odd nights of the last ten days of Ramadan.” — Sahih al-Bukhari 2017",
-   "“Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted perpetually.” — Sahih Muslim 1164",
-   "“No good deeds done on other days are better than those done on these” — the first ten days of Dhul-Hijjah, Sahih al-Bukhari 969"
+   "“Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted perpetually.” — Sahih Muslim 1164"
   ],
   "title": "The Islamic Year: What to Do in Each Month | Rajab, Sha'ban, Ramadan",
-  "desc": "Quran 9:36 (Sahih International) · Sahih al-Bukhari 1969, 2017, 969 · Sahih Muslim 1164 (sunnah.com)"
+  "desc": "Quran 9:36 (Sahih International) · Sahih al-Bukhari 1969, 2017 · Sahih Muslim 1164 (sunnah.com)"
  }
 }
