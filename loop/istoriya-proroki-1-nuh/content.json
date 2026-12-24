@@ -1,0 +1,27 @@
+{
+ "kind": "story",
+ "scene": "reka",
+ "label": "ИСТОРИЯ ПРОРОКОВ №1 · НУХ",
+ "hook": "Он призывал 950 лет. Кто это?",
+ "cards": [
+  {"big": "950 ЛЕТ", "ru": "«Мы послали Нуха к его народу, и он пробыл среди них тысячу лет без пятидесяти годов» — Коран 29:14"},
+  {"big": "ПРИЗЫВ", "ru": "Нух сказал: «О мой народ! Поклоняйтесь Аллаху, ибо нет у вас другого божества, кроме Него» — Коран 7:59"},
+  {"big": "НОЧЬЮ И ДНЁМ", "ru": "«Господи! Я призывал мой народ ночью и днем, но мои проповеди лишь ускорили их бегство» — Коран 71:5–6"},
+  {"big": "ПРОЩЕНИЕ", "ru": "Он говорил им: «Просите у вашего Господа прощения, ведь Он — Всепрощающий» — Коран 71:10"},
+  {"big": "УРОК", "ru": "Нух не сдался. Призывай близких к добру — мягко, терпеливо, и с дуа за них."}
+ ],
+ "src": "Коран 29:14, 7:59, 71:5–6, 71:10 (перевод смыслов Э. Кулиева)",
+ "cta": "Кого из пророков рассказать дальше? Напиши",
+ "en": {
+  "hook": "He called people for 950 years. Who was he?",
+  "cards": [
+   "“And We certainly sent Noah to his people, and he remained among them a thousand years minus fifty years.” — Quran 29:14",
+   "Noah said: “O my people, worship Allah; you have no deity other than Him.” — Quran 7:59",
+   "“My Lord, indeed I invited my people night and day. But my invitation increased them not except in flight.” — Quran 71:5–6",
+   "“Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver.” — Quran 71:10",
+   "Noah never gave up. Call your family to good — gently, patiently, and make dua for them."
+  ],
+  "title": "Prophet Nuh: 950 Years of Calling to Allah | Stories of the Prophets #1",
+  "desc": "Quran 29:14, 7:59, 71:5–6, 71:10 (Sahih International)"
+ }
+}

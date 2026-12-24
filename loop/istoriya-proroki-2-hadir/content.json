@@ -1,0 +1,27 @@
+{
+ "kind": "story",
+ "scene": "rassvet",
+ "label": "ИСТОРИЯ ПРОРОКОВ №2 · МУСА И ХАДИР",
+ "hook": "Зачем он сломал корабль?",
+ "cards": [
+  {"big": "ПУТЬ", "ru": "Муса сказал: «Я не остановлюсь, пока не дойду до места слияния двух морей» — Коран 18:60"},
+  {"big": "ТЕРПЕНИЕ", "ru": "Хадир сказал ему: «У тебя не хватит терпения находиться рядом со мной» — Коран 18:67"},
+  {"big": "КОРАБЛЬ", "ru": "«Когда же они сели на корабль, он сделал в нем пробоину» — Коран 18:71"},
+  {"big": "ТАЙНА", "ru": "«Корабль принадлежал беднякам… перед ними находился царь, который силой отнимал все неповрежденные корабли» — Коран 18:79"},
+  {"big": "УРОК", "ru": "«Я не поступал по своему усмотрению» — Коран 18:82. За тем, что кажется бедой, бывает милость Аллаха."}
+ ],
+ "src": "Коран 18:60, 67, 71, 79, 82 (перевод смыслов Э. Кулиева)",
+ "cta": "Напиши: Альхамдулиллях за всё",
+ "en": {
+  "hook": "Why did he damage the ship?",
+  "cards": [
+   "Moses said: “I will not cease until I reach the junction of the two seas.” — Quran 18:60",
+   "Al-Khidr said: “Indeed, with me you will never be able to have patience.” — Quran 18:67",
+   "“When they had embarked on the ship, he tore it open.” — Quran 18:71",
+   "“As for the ship, it belonged to poor people working at sea… there was after them a king who seized every good ship by force.” — Quran 18:79",
+   "“I did it not of my own accord.” — Quran 18:82. Behind what looks like hardship, there may be Allah’s mercy."
+  ],
+  "title": "Musa and Khidr: Why Did He Damage the Ship? | Stories of the Prophets #2",
+  "desc": "Quran 18:60, 67, 71, 79, 82 (Sahih International)"
+ }
+}
