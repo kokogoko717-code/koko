@@ -1,5 +1,6 @@
 {
- "DUR": 30.69,
+ "DUR": 29.69,
+ "end": 25.491,
  "lines": [
   {
    "id": "v1",
@@ -42,15 +43,6 @@
    "en": "May this Friday bring peace to your family, blessing to your work and the light of faith to your heart.",
    "t0": 19.181,
    "t1": 24.491
-  },
-  {
-   "id": "v5",
-   "say": "Урматтоо менен, Коом Академи.",
-   "sub": "Урматтоо менен",
-   "en": "With respect, Koom Academy.",
-   "t0": 25.491,
-   "t1": 27.288
   }
- ],
- "brand": "Коом Академи"
+ ]
 }

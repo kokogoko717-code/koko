@@ -23,10 +23,10 @@ for k,(f,rt,pan) in enumerate(((4400,1.3,-.6),(4900,1.05,.6))):
 click=hp(R.standard_normal(int(.05*SR)),2500)*np.exp(-np.arange(int(.05*SR))/SR/.008);put(click,.15,.09)
 for i in range(5): put(bell([523,659,784,988,1175][i]),.35+i*.3,.035,(-.6+.3*i))
 rustle=bp(R.standard_normal(int(1.*SR)),1800,7000)*np.hanning(int(1.*SR))
-for t in(L['v3']['t0']-.8,L['v5']['t0']-.8): put(rustle,t,.035)
+for t in(L['v3']['t0']-.8,T['end']-.8): put(rustle,t,.035)
 d=L['v4']['t1']-L['v4']['t0']
 for f,q in zip((659,784,988),(.30,.52,.74)): put(bell(f),L['v4']['t0']+d*q,.022,0)
-e=L['v5']['t0']
+e=T['end']
 for f,t in((523,.6),(784,.95),(1047,1.7)): put(bell(f,3),e+t,.03)
 out*=np.minimum(1,(T['DUR']-tt)/.8)[:,None];out=np.stack([S.limit(out[:,c],.95) for c in(0,1)],1)
 sf.write(P+'/out/mix.wav',out,SR,subtype='PCM_24')

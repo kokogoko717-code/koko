@@ -1,4 +1,4 @@
-// «Жума маарек болсун!» — Коом Академи. Сцены и свет — из fonar/engine (Paper-cut Lightbox), текст — свой.
+// «Жума маарек болсун!» Сцены и свет — из fonar/engine (Paper-cut Lightbox), текст — свой.
 import { build } from './scenes.js';
 import { clamp, lerp, ss, seg, eio, hash, cv } from './lantern.js';
 let TL, W = 1080, H = 1920, WW, WH, SH = [], OV, og, DUR, ctx, BUF, V;
@@ -9,7 +9,7 @@ export async function setup(canvas) {
   OV = document.getElementById('ov'); OV.width = W; OV.height = H; og = OV.getContext('2d');
   V = Object.fromEntries(TL.lines.map(l => [l.id, l]));
   const m = build('masjid', WW, WH), s = build('sad', WW, WH);
-  SH = [{ S: m, t0: 0, move: 'push', first: true }, { S: s, t0: V.v3.t0 - .8, move: 'driftL' }, { S: s, t0: V.v4.t0 - .6, move: 'push' }, { S: m, t0: V.v5.t0 - .8, move: 'pull' }];
+  SH = [{ S: m, t0: 0, move: 'push', first: true }, { S: s, t0: V.v3.t0 - .8, move: 'driftL' }, { S: s, t0: V.v4.t0 - .6, move: 'push' }, { S: m, t0: TL.end - .8, move: 'pull' }];
   window.DUR = DUR; return frame;
 }
 function drawShot(g, sh, t, t1) {
@@ -78,7 +78,6 @@ function strip(g, s, font, fs, y, u, a, rtl) {
   g.shadowColor = 'rgba(4,6,20,.9)'; g.shadowBlur = 14; g.shadowOffsetY = 5; g.fillStyle = gold(g, y, fs); g.fillText(s, W / 2, y); g.restore();
 }
 const win = (t, a, b, f = .5) => ss(seg(t, a, a + f)) * (1 - ss(seg(t, b - f, b)));
-function rule(g, y, a, w) { g.save(); g.globalAlpha = a; g.fillStyle = '#f7d27a'; g.fillRect(W / 2 - w / 2, y, w * .42, 3); g.fillRect(W / 2 + w * .08, y, w * .42, 3); g.translate(W / 2, y + 1.5); g.rotate(Math.PI / 4); g.fillRect(-9, -9, 18, 18); g.restore(); }
 function overlay(t) {
   const g = og; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.shadowOffsetY = 0; g.clearRect(0, 0, W, H);
   // заголовок
@@ -94,9 +93,8 @@ function overlay(t) {
   // пожелание: три слова загораются по голосу
   const w4 = V.v4, d4 = w4.t1 - w4.t0;
   ['Тынчтык', 'Береке', 'Ыйман'].forEach((s, i) => strip(g, s, `700 112px ${F}`, 112, 450 + i * 155, eio(seg(t, w4.t0 + d4 * [.30, .52, .74][i], w4.t0 + d4 * [.30, .52, .74][i] + .7)), 1 - ss(seg(t, w4.t1 + .1, w4.t1 + .6))));
-  // подпись
-  const e = V.v5.t0; strip(g, 'КООМ', `700 160px ${F}`, 160, 470, eio(seg(t, e + .5, e + 1.3)), 1); strip(g, 'АКАДЕМИ', `700 128px ${F}`, 128, 620, eio(seg(t, e + .8, e + 1.6)), 1);
-  rule(g, 680, ss(seg(t, e + 1.4, e + 2)), 460); strip(g, 'Жума маарек болсун!', `600 58px ${F}`, 58, 765, eio(seg(t, e + 1.6, e + 2.5)), 1);
+  // финал: только пожелание
+  const e = TL.end; strip(g, 'ЖУМА', `700 150px ${F}`, 150, 460, eio(seg(t, e + .2, e + 1)), 1); strip(g, 'МААРЕК', `700 128px ${F}`, 128, 605, eio(seg(t, e + .5, e + 1.3)), 1); strip(g, 'БОЛСУН!', `700 118px ${F}`, 118, 740, eio(seg(t, e + .8, e + 1.6)), 1);
   // субтитры
   for (const l of TL.lines) { const al = win(t, l.t0 - .2, l.t1 + .5, .3); if (al <= 0) continue;
     g.save(); g.globalAlpha = al; g.font = '600 50px Lora'; const L = wrap(g, l.sub, 800), lh = 66, h = L.length * lh + 48, y0 = 1625 - h;
