@@ -1,0 +1,16 @@
+{
+ "kind": "hadith", "scene": "zakat",
+ "label": "ПЯТНИЦА · САЛАВАТ",
+ "hook": "Твой салават доходит до Пророка ﷺ",
+ "ar": "إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الْجُمُعَةِ، فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ، فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ",
+ "ru": "Пророк ﷺ сказал: «Поистине, пятница — один из лучших ваших дней. Призывайте же на меня побольше благословений в этот день, ибо ваши благословения представляются мне»",
+ "ru_say": "Пророк ﷺ сказал: Поистине, пятница — один из лучших ваших дней. Призывайте же на меня побольше благословений в этот день, ибо ваши благословения представляются мне.",
+ "src": "Абу Дауд 1047, 1531 · сахих (аль-Албани)",
+ "cta": "Напиши салават: Аллахумма салли ‘аля Мухаммад ﷺ",
+ "en": {
+  "hook": "It is Friday. Your salawat reaches the Prophet ﷺ",
+  "meaning": "The Prophet ﷺ said: “Among the most excellent of your days is Friday, so invoke many blessings on me on that day, for your blessings will be submitted to me.” (Sunan Abu Dawud 1047, 1531 — sahih)",
+  "title": "Friday Salawat: Your Blessings Reach the Prophet ﷺ | Abu Dawud 1047",
+  "desc": "Sunan Abu Dawud 1047, 1531 (sunnah.com), graded sahih by al-Albani."
+ }
+}
