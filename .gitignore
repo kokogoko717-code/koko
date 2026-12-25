@@ -75,3 +75,8 @@ longs/utrenniy-zikr/out/
 longs/utrenniy-zikr/*.mp4
 __pycache__/
 longs/*/concat.txt
+
+juma-koom-akademi/out/
+juma-koom-akademi/voice/
+juma-koom-akademi/stills/
+juma-koom-akademi/*.mp4
