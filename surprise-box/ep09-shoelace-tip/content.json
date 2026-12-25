@@ -1,9 +1,31 @@
 {
-  "n": 9, "object": "lace", "next_object": "knot",
-  "name": "A SHOELACE", "sub": "…look at the very tip",
+  "n": 9,
+  "object": "lace",
+  "next_object": "cracker",
+  "name": "A SHOELACE",
+  "sub": "…look at the very tip",
   "head": "What is that plastic tip called?",
   "body": "It's an aglet. It keeps the lace from fraying and makes it easy to push through the holes. Lose it, and the lace starts to unravel.",
   "src": "Merriam-Webster  ·  aglet: the tag or sheath at the end of a lace",
-  "macro": { "el": 0.3, "lookY": 0, "focusY": 0, "d": [26, 22], "az": [0.6, 0.35], "tilt": 0.0001, "at": [14.5, -7, 0] },
-  "glow": "#fff3d6", "next_glow": "#c9ffb8"
+  "macro": {
+    "el": 0.3,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      26,
+      22
+    ],
+    "az": [
+      0.6,
+      0.35
+    ],
+    "tilt": 0.0001,
+    "at": [
+      14.5,
+      -7,
+      0
+    ]
+  },
+  "glow": "#fff3d6",
+  "next_glow": "#ffd9a0"
 }

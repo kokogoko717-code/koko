@@ -15,4 +15,4 @@ Source: Merriam-Webster — "aglet: the tag or sheath at the end of a lace".
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Did you know the word "aglet"? 👇 Box #10 is coming…
+**Pinned comment:** Did you know the word "aglet"? 👇 Box #10 is a snack… guess?

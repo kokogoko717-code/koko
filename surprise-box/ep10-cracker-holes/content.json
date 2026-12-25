@@ -1,0 +1,31 @@
+{
+  "n": 10,
+  "object": "cracker",
+  "next_object": "knot",
+  "name": "A CRACKER",
+  "sub": "…look at the little holes",
+  "head": "Why do crackers have holes?",
+  "body": "They're called docking holes. They let steam escape while it bakes, so the cracker stays flat and crisp instead of puffing up like a pillow.",
+  "src": "Baking technique  ·  “docking” the dough before baking",
+  "macro": {
+    "el": 0.3,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      54,
+      47
+    ],
+    "az": [
+      0.6,
+      0.3
+    ],
+    "tilt": 0.0001,
+    "at": [
+      0,
+      -2,
+      1.2
+    ]
+  },
+  "glow": "#ffd9a0",
+  "next_glow": "#c9ffb8"
+}

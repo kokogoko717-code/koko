@@ -251,4 +251,24 @@ export function makeLace() {
   return { root, body, glow, L: 32, tip: aglet.position, update(t, energy) { body.rotation.set(.1 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a plain square cracker with docking holes (generic, no brand) ——
+export function makeCracker() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d');
+  c.fillStyle = '#e8c27e'; c.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${150 + Math.random() * 60 | 0},${100 + Math.random() * 40 | 0},40,${Math.random() * .25})`; c.beginPath(); c.arc(Math.random() * 1024, Math.random() * 1024, 2 + Math.random() * 10, 0, 7); c.fill(); }
+  const holes = []; for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) holes.push([200 + q * 208, 200 + r * 208]); holes.push([512, 512]);
+  for (const [x, y] of holes) { const g = c.createRadialGradient(x, y, 4, x, y, 26); g.addColorStop(0, '#5a3a14'); g.addColorStop(.6, '#8a5c24'); g.addColorStop(1, 'rgba(200,150,80,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 26, 0, 7); c.fill(); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const S = 22, sh = new THREE.Shape(); const n = 12, a = S / 2;
+  sh.moveTo(-a, -a); for (const [sx, sy, dx, dy] of [[-a, -a, 1, 0], [a, -a, 0, 1], [a, a, -1, 0], [-a, a, 0, -1]]) for (let i = 1; i <= n; i++) { const t = i / n, x = sx + dx * S * t, y = sy + dy * S * t, m = sx + dx * S * (t - .5 / n), o = sy + dy * S * (t - .5 / n); sh.quadraticCurveTo(m + dy * .6, o - dx * .6, x, y); }
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: true, bevelThickness: .4, bevelSize: .3, bevelSegments: 3, curveSegments: 6 });
+  const uv = geo.attributes.uv, pos = geo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / S + .5, pos.getY(i) / S + .5);
+  const mat = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: .22, bumpMap: tex, bumpScale: 2, roughness: .85, sheen: .5, sheenColor: '#ffe3b0' });
+  const cr = new THREE.Mesh(geo, mat); cr.position.z = -.8; body.add(cr);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 26, update(t, energy) { body.rotation.set(-.35 + .1 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
