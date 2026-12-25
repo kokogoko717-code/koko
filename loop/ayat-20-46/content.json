@@ -1,0 +1,16 @@
+{
+ "kind": "ayah", "scene": "siren",
+ "label": "АЯТ ДНЯ · СУРА ТА ХА, 46",
+ "hook": "Страшно? Аллах сказал Мусе: «Не бойтесь»",
+ "quran": "20:46",
+ "ru": "Аллах сказал: «Не бойтесь, ибо Я - с вами. Я слышу и вижу»",
+ "ru_say": "Аллах сказал: Не бойтесь, ибо Я с вами. Я слышу и вижу.",
+ "src": "Коран 20:46 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "Чего ты боишься? Напиши — и скажи: «Аллах слышит и видит»",
+ "en": {
+  "hook": "Afraid? Allah said to Musa: “Fear not”",
+  "meaning": "[Allah] said, “Fear not. Indeed, I am with you both; I hear and I see.” (Quran 20:46, Sahih International)",
+  "title": "Fear Not, I Am With You — Quran 20:46",
+  "desc": "Quran 20:46 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}
