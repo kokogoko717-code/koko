@@ -2,7 +2,9 @@
 import json,os,soundfile as sf
 P=os.path.dirname(os.path.abspath(__file__));C=json.load(open(P+'/content.json'))
 t=1.6;gap=dict(v1=1.7,v2=.9,v3=1.0,v4=1.0);L=[]
+SKIP=os.environ.get('SKIP',C.get('skip','')).split(',')   # какие строки пропустить
 for l in C['lines']:
+    if l['id'] in SKIP: continue
     d=sf.info(f"{P}/voice/{l['id']}.wav").duration
     L.append(dict(l,t0=round(t,3),t1=round(t+d,3)));t+=d+gap[l['id']]
 E=round(t,3);t+=4.2

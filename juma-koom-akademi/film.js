@@ -9,7 +9,7 @@ export async function setup(canvas) {
   OV = document.getElementById('ov'); OV.width = W; OV.height = H; og = OV.getContext('2d');
   V = Object.fromEntries(TL.lines.map(l => [l.id, l]));
   const m = build('masjid', WW, WH), s = build('sad', WW, WH);
-  SH = [{ S: m, t0: 0, move: 'push', first: true }, { S: s, t0: V.v3.t0 - .8, move: 'driftL' }, { S: s, t0: V.v4.t0 - .6, move: 'push' }, { S: m, t0: TL.end - .8, move: 'pull' }];
+  SH = [{ S: m, t0: 0, move: 'push', first: true }, ...(V.v3 ? [{ S: s, t0: V.v3.t0 - .8, move: 'driftL' }] : []), { S: s, t0: V.v4.t0 - .7, move: 'push' }, { S: m, t0: TL.end - .8, move: 'pull' }];
   window.DUR = DUR; return frame;
 }
 function drawShot(g, sh, t, t1) {
@@ -81,10 +81,10 @@ const win = (t, a, b, f = .5) => ss(seg(t, a, a + f)) * (1 - ss(seg(t, b - f, b)
 function overlay(t) {
   const g = og; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.shadowOffsetY = 0; g.clearRect(0, 0, W, H);
   // заголовок
-  let a = 1 - ss(seg(t, V.v2.t0 - .9, V.v2.t0 - .3)), F = 'Lora';
+  let a = 1 - ss(seg(t, TL.lines[1].t0 - .9, TL.lines[1].t0 - .3)), F = 'Lora';
   strip(g, 'ЖУМА', `700 150px ${F}`, 150, 460, eio(seg(t, .5, 1.3)), a); strip(g, 'МААРЕК', `700 128px ${F}`, 128, 605, eio(seg(t, .8, 1.6)), a); strip(g, 'БОЛСУН!', `700 118px ${F}`, 118, 740, eio(seg(t, 1.1, 1.9)), a);
   // хадисы: арабский текст на подложке + источник
-  for (const id of ['v2', 'v3']) { const l = V[id], s0 = l.t0 - .3, al = win(t, s0, l.t1 + .5); if (al <= 0) continue;
+  for (const id of ['v2', 'v3']) { const l = V[id]; if (!l) continue; const s0 = l.t0 - .3, al = win(t, s0, l.t1 + .5); if (al <= 0) continue;
     let fs = 92; g.font = `700 ${fs}px Naskh`; while (Math.max(...l.ar.map(x => g.measureText(x).width)) > 780) { fs -= 2; g.font = `700 ${fs}px Naskh`; }
     const LH = fs * 1.7, bw = 890, bh = LH * l.ar.length + fs * .7, top = 330;
     g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(14,14,34,.72)'; g.beginPath(); g.roundRect(W / 2 - bw / 2, top, bw, bh, 28); g.fill(); g.strokeStyle = 'rgba(246,206,120,.75)'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(W / 2 - bw / 2 + 9, top + 9, bw - 18, bh - 18, 22); g.stroke(); g.restore();
