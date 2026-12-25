@@ -1,0 +1,16 @@
+{
+ "kind": "hadith", "scene": "siren",
+ "label": "САЛАВАТ ДНЯ №1 · АН-НАСАИ",
+ "hook": "Одно слово — и 10 грехов стёрты",
+ "ar": "مَنْ صَلَّى عَلَيَّ صَلَاةً وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرَ صَلَوَاتٍ، وَحُطَّتْ عَنْهُ عَشْرُ خَطِيئَاتٍ، وَرُفِعَتْ لَهُ عَشْرُ دَرَجَاتٍ",
+ "ru": "Пророк ﷺ сказал: «Кто благословит меня один раз, того Аллах благословит десять раз, с него будут сняты десять грехов и он будет возвышен на десять степеней»",
+ "ru_say": "Пророк ﷺ сказал: Кто благословит меня один раз, того Аллах благословит десять раз, с него будут сняты десять грехов и он будет возвышен на десять степеней.",
+ "src": "Ан-Насаи 1297 · сахих (аль-Албани)",
+ "cta": "Напиши салават: Аллахумма салли ‘аля Мухаммад ﷺ",
+ "en": {
+  "hook": "One salawat — ten sins erased",
+  "meaning": "The Prophet ﷺ said: “Whoever sends salah upon me once, Allah will send salah upon him tenfold, will erase ten sins from him, and will raise him ten degrees in status.” (Sunan an-Nasa'i 1297 — sahih)",
+  "title": "One Salawat: Ten Blessings, Ten Sins Erased, Ten Ranks | An-Nasa'i 1297",
+  "desc": "Sunan an-Nasa'i 1297 (sunnah.com), graded sahih by al-Albani."
+ }
+}
