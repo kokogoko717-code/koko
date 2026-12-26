@@ -30,7 +30,25 @@ export const DUR = () => T.DUR;
 const WOMAN = { dress: PAL.teal, dressD: PAL.tealD, scarf: PAL.coral, scarfD: PAL.coralD };
 const TEACH = { dress: PAL.plum, dressD: '#4E334C', scarf: PAL.mustard, scarfD: PAL.mustardD };
 
-function bg(ctx, col) { ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); }
+const DECO = [PAL.coral, PAL.mustard, PAL.pink, PAL.blueL, PAL.avocadoL, PAL.white, PAL.tealL, PAL.coralL];
+function bg(ctx, col, t = 0, seed = 1) {
+  ctx.fillStyle = col; ctx.fillRect(0, 0, W, H);
+  // широкая диагональная полоса второго тона
+  plane(ctx, [[-100, 560 + Math.sin(t * 0.4) * 30], [W + 100, 300 + Math.sin(t * 0.4) * 30], [W + 100, 760], [-100, 1020]], tint(col, 0.18), { grain: 0.2 });
+  // плывущие разноцветные фигуры середины века: почки, бумеранги, звёзды, кружки
+  for (let i = 0; i < 12; i++) {
+    const r = (k) => { const v = Math.sin((i + 1) * 91.7 * (k + 1) + seed * 13.1) * 43758.5; return v - Math.floor(v); };
+    const x = (r(0) * (W + 200) - 100 + t * (14 + r(1) * 26) * (r(2) > 0.5 ? 1 : -1) + W * 3) % (W + 200) - 100;
+    const y = 640 + r(3) * 700 + Math.sin(t * (0.6 + r(4)) + i) * 26, rot = t * (r(5) - 0.5) * 0.8 + i, sz = 26 + r(6) * 40;
+    const c = DECO[(i + seed) % DECO.length], kind = i % 4;
+    ctx.save(); ctx.globalAlpha = 0.8;
+    if (kind === 0) shape(ctx, kidney(x, y, sz, rot), { fill: c, line: 0, grain: 0.2, off: [0, 0] });
+    else if (kind === 1) shape(ctx, boomerang(x, y, sz, rot), { fill: c, line: 0, grain: 0.2, off: [0, 0] });
+    else if (kind === 2) star(ctx, x, y, sz * 0.7, { n: 8, inner: 0.4, fill: c, rot, off: [0, 0] });
+    else { shape(ctx, ellipse(x, y, sz * 0.45, sz * 0.45, 24), { fill: c, line: 0, grain: 0.2, off: [0, 0] }); }
+    ctx.restore();
+  }
+}
 function floor(ctx, col, y) { plane(ctx, rect(-40, y, W + 80, H - y + 40), shade(col, 0.16), { grain: 0.3 }); ink(ctx, [[40, y], [W - 40, y - 2]], 4, { breaks: 0.35, seed: 5, taper: true }); }
 
 // подставка для Корана (рахля) с открытой книгой
@@ -89,13 +107,13 @@ function iris(ctx, t, t0, cx, cy, draw) {   // переход через кру�
 
 // ---------------------------------------------------------------- сцены
 function sceneHook(ctx, t) {
-  bg(ctx, PAL.mustard);
+  bg(ctx, PAL.mustard, t, 1);
   rays(ctx, W / 2, 1060, 30, 1500, tint(PAL.mustard, 0.35), { rot: t * 0.05, alpha: 0.55 });
   floor(ctx, PAL.mustard, 1380);
   // читающая: палец ведёт по строке и спотыкается (рука замирает, «?»)
   const u = twos(t), run = seg(u, 0.4, 1.4), stop = u > 1.4;
   const wob = stop ? Math.sin(u * 22) * 0.04 * Math.exp(-(u - 1.4) * 2) : 0;
-  drawWoman(ctx, { x: 360, y: 1380, s: 1.25, col: WOMAN, armF: { a1: 0.5, a2: -0.25 + run * 0.18 + wob }, handF: 'point', armB: { a1: 1.9, a2: 1.6 } }, t);
+  drawWoman(ctx, { x: 360 - (1 - eo(seg(t, 0, 0.5))) * 500, y: 1380, s: 1.25, col: WOMAN, armF: { a1: 0.5, a2: -0.25 + run * 0.18 + wob }, handF: 'point', armB: { a1: 1.9, a2: 1.6 } }, t);
   rahla(ctx, 700, 1380, 1.25, { hi: 2, hiU: run });
   const q = pop(t, 1.5);
   if (q > 0) { ctx.save(); ctx.translate(880, 1000); ctx.scale(q, q); shape(ctx, ellipse(0, 0, 60, 60, 40), { fill: PAL.white, line: 4, seed: 40 }); text(ctx, '?', 0, 30, { font: '800 86px Slab', fill: PAL.coral, align: 'center' }); ctx.restore(); }
@@ -109,9 +127,10 @@ function sceneHook(ctx, t) {
 }
 function sceneHadith(ctx, t) {
   const s = sec('hadith'), u = t - s[1];
-  bg(ctx, PAL.teal);
+  bg(ctx, PAL.teal, t, 2);
   for (let i = 0; i < 9; i++) sparkle(ctx, 80 + (i * 137) % 920, 640 + (i * 211) % 520, 14 + (i % 3) * 8, { fill: tint(PAL.teal, 0.5), rot: t * 0.3 + i });
   floor(ctx, PAL.teal, 1380);
+  if (t > T.x2) { const kb = eo(seg(t, T.x2, T.x2 + 0.6)); rays(ctx, 820, 900, 24, 200 + kb * 700, PAL.mustardL, { rot: t * 0.3, alpha: 0.45 * kb }); rays(ctx, 820, 900, 24, 160 + kb * 500, PAL.pink, { rot: -t * 0.3, alpha: 0.35 * kb, k: 0.5 }); }
   // карточка с арабским текстом (Амири), строка подсвечивается в такт чтению
   const kc = back(seg(u, 0.05, 0.4), 1.4);
   if (kc > 0) {
@@ -151,7 +170,7 @@ function calendar(ctx, x, y, t, t0) {
   }
 }
 function sceneS1(ctx, t) {
-  const s = sec('s1'); bg(ctx, PAL.blue); floor(ctx, PAL.blue, 1500);
+  const s = sec('s1'); bg(ctx, PAL.blue, t, 3); floor(ctx, PAL.blue, 1500);
   for (let i = 0; i < 6; i++) sparkle(ctx, 100 + i * 170, 420 + (i % 2) * 60, 18, { fill: tint(PAL.blue, 0.5), rot: t * 0.4 + i });
   calendar(ctx, 420, 560, t, s[1]);
   // рука кладёт карточку «дуа» на сегодняшний день: замах → быстрое движение → отскок
@@ -175,7 +194,7 @@ function tag(ctx, t, t0, str, x, y) {
   ctx.restore();
 }
 function sceneS2(ctx, t) {
-  const s = sec('s2'), u = t - s[1]; bg(ctx, PAL.avocado); floor(ctx, PAL.avocado, 1500);
+  const s = sec('s2'), u = t - s[1]; bg(ctx, PAL.avocado, t, 4); floor(ctx, PAL.avocado, 1500);
   // наушники + звуковые кольца от книги к уху; рука у «рта» — повторяет
   const P = { x: 420, y: 1500, s: 1.35, col: WOMAN, armF: { a1: -0.55, a2: -1.35 }, handF: 'open', armB: { a1: 0.9, a2: 0.2 }, handB: 'grip' };
   drawWoman(ctx, P, t);
@@ -201,7 +220,7 @@ function arch(ctx, x, y, w, h, col) {
   shape(ctx, pts, { fill: col, line: 5, seed: 860, grain: 0.3, breaks: 0.2 });
 }
 function sceneS3(ctx, t) {
-  const s = sec('s3'), u = twos(t - s[1]); bg(ctx, PAL.pink);
+  const s = sec('s3'), u = twos(t - s[1]); bg(ctx, PAL.pink, t, 5);
   arch(ctx, W / 2, 1460, 860, 880, tint(PAL.pink, 0.45));
   for (let i = 0; i < 3; i++) shape(ctx, ellipse(W / 2 - 220 + i * 220, 800, 26, 40, 20), { fill: PAL.white, line: 3, seed: 870 + i });   // окна-светильники
   floor(ctx, PAL.pink, 1460);
@@ -214,7 +233,7 @@ function sceneS3(ctx, t) {
   tag(ctx, t, s[1] + 1.0, 'В мечети или на проверенных уроках', 540, 1560);
 }
 function sceneEnd(ctx, t) {
-  const s = sec('end'), u = t - s[1]; bg(ctx, PAL.mustard);
+  const s = sec('end'), u = t - s[1]; bg(ctx, PAL.mustard, t, 6);
   rays(ctx, W / 2, 980, 30, 1600, tint(PAL.mustard, 0.35), { rot: t * 0.04, alpha: 0.5 });
   text(ctx, 'Понемногу,', W / 2, 330, { font: '120px Oleo', fill: PAL.ink, plate: PAL.white, off: [7, 7], align: 'center', rot: -0.04 });
   text(ctx, 'но каждый день', W / 2, 460, { font: '800 80px Slab', fill: PAL.ink, plate: PAL.coral, off: [6, 5], align: 'center' });
@@ -225,7 +244,7 @@ function sceneEnd(ctx, t) {
     text(ctx, d, cx, cy + 100, { font: '600 34px Jost', fill: PAL.ink, align: 'center' });
     if (k > 0) { ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ink(ctx, [[-26, 2], [-6, 24], [30, -24]], 12, { seed: 910 + i, color: PAL.tealD, taper: false }); ctx.restore(); }
   });
-  drawWoman(ctx, { x: 540, y: 1430, s: 1.1, col: WOMAN, armF: { a1: -0.9, a2: -1.6 }, handF: 'open', armB: { a1: 1.8, a2: 1.6 } }, t);
+  drawWoman(ctx, { x: 540, y: 1430, s: 1.1, col: WOMAN, armF: { a1: -0.9, a2: -1.6 + Math.sin(t * 7) * 0.35 }, handF: 'open', armB: { a1: 1.8, a2: 1.6 } }, t);
   const kc = back(seg(u, 2.2, 2.55));
   if (kc > 0) { ctx.save(); ctx.translate(W / 2, 1590); ctx.scale(kc, kc);
     shape(ctx, rrect(-450, -70, 900, 140, 20), { fill: PAL.paper, line: 4, seed: 920, off: [6, 6] });
