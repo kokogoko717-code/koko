@@ -1,0 +1,16 @@
+{
+ "kind": "ayah", "scene": "svet",
+ "label": "АЯТ ДНЯ · АЛЬ-БАКАРА, 45",
+ "hook": "Тяжело? Аллах дал две опоры",
+ "quran": "2:45",
+ "ru": "Обратитесь за помощью к терпению и намазу. Воистину, намаз является тяжким бременем для всех, кроме смиренных",
+ "ru_say": "Обратитесь за помощью к терпению и намазу. Воистину, намаз является тяжким бременем для всех, кроме смиренных.",
+ "src": "Коран 2:45 · перевод смыслов Э. Кулиева · чтение: Мишари аль-Афаси",
+ "cta": "Что помогает тебе в трудности? Напиши",
+ "en": {
+  "hook": "Struggling? Allah gave two supports",
+  "meaning": "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive. (Quran 2:45, Sahih International)",
+  "title": "Seek Help Through Patience and Prayer — Quran 2:45",
+  "desc": "Quran 2:45 (Sahih International). Recitation: Mishary Rashid Alafasy (everyayah.com)"
+ }
+}
