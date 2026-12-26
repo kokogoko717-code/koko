@@ -1,7 +1,7 @@
 {
   "n": 10,
   "object": "cracker",
-  "next_object": "knot",
+  "next_object": "microwave",
   "name": "A CRACKER",
   "sub": "…look at the little holes",
   "head": "Why do crackers have holes?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#ffd9a0",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#ffc070"
 }

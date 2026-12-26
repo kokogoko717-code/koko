@@ -271,4 +271,27 @@ export function makeCracker() {
   return { root, body, glow, L: 26, update(t, energy) { body.rotation.set(-.35 + .1 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .05 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a microwave oven door: frame, glass and the perforated metal screen ——
+export function makeMicrowave() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const W = 30, H = 20;
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(W + 4, H + 4, 2), new THREE.MeshPhysicalMaterial({ color: '#1c1e22', roughness: .35, clearcoat: .6 })); frame.position.z = -1; body.add(frame);
+  const cv = document.createElement('canvas'); cv.width = 1536; cv.height = 1024; const c = cv.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#ffcf7a'); g.addColorStop(1, '#ff9a3c'); c.fillStyle = g; c.fillRect(0, 0, 1536, 1024);
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(768, 640, 380, 120, 0, 0, 7); c.fill();
+  const inside = new THREE.CanvasTexture(cv); inside.colorSpace = THREE.SRGBColorSpace;
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: inside, color: '#8a8a8a' })); back.position.z = .1; body.add(back);
+  const m = document.createElement('canvas'); m.width = 1536; m.height = 1024; const d = m.getContext('2d');
+  d.fillStyle = '#ffffff'; d.fillRect(0, 0, 1536, 1024); d.fillStyle = '#000000';
+  for (let y = 12, r = 0; y < 1024; y += 22, r++) for (let x = 12 + (r % 2) * 11; x < 1536; x += 22) { d.beginPath(); d.arc(x, y, 7, 0, 7); d.fill(); }
+  const alpha = new THREE.CanvasTexture(m);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysicalMaterial({ color: '#2a2d33', metalness: .8, roughness: .45, alphaMap: alpha, transparent: true, alphaTest: .5, side: THREE.DoubleSide }));
+  screen.position.z = .35; body.add(screen);
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .04, transparent: true, opacity: .1, clearcoat: 1, envMapIntensity: 2 })); glass.position.z = .7; body.add(glass);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(1.4, H, 1.6), new THREE.MeshPhysicalMaterial({ color: '#c9ccd2', metalness: 1, roughness: .2 })); handle.position.set(W / 2 + 3.5, 0, .4); body.add(handle);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.08 * Math.sin(t * .5), -.45 + .8 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

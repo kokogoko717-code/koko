@@ -1,0 +1,9 @@
+{
+  "n": 11, "object": "microwave", "next_object": "knot",
+  "name": "A MICROWAVE DOOR", "sub": "…look at the tiny dots",
+  "head": "Why is there a metal mesh?",
+  "body": "The holes are much smaller than the microwaves (about 12 cm long), so the waves bounce back inside. Light is tiny enough to get through — so you can still watch your food.",
+  "src": "U.S. FDA  ·  Microwave Oven Radiation",
+  "macro": { "el": 0.05, "lookY": 0, "focusY": 0, "d": [46, 40], "az": [0.15, -0.05], "tilt": 0.0001, "at": [0, -3, 0.3] },
+  "glow": "#ffc070", "next_glow": "#c9ffb8"
+}
