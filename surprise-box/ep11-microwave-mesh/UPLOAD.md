@@ -15,4 +15,4 @@ Source: U.S. Food and Drug Administration (FDA) — "Microwave Oven Radiation".
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Did you ever wonder about those dots? 👇
+**Pinned comment:** Did you ever wonder about those dots? 👇 Box #12 tells you when to go… guess?

@@ -294,4 +294,23 @@ export function makeMicrowave() {
   return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.08 * Math.sin(t * .5), -.45 + .8 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a vertical traffic signal (red on top) ——
+export function makeSignal() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const housing = new THREE.Mesh(new THREE.BoxGeometry(11, 30, 7), new THREE.MeshPhysicalMaterial({ color: '#e0b21c', roughness: .45, clearcoat: .4 })); body.add(housing);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(15, 33, .6), new THREE.MeshPhysicalMaterial({ color: '#141518', roughness: .6 })); plate.position.z = -3.8; body.add(plate);
+  const cols = ['#ff2a1c', '#ffb21c', '#2aff7a'], lit = [1, .06, .06];
+  cols.forEach((col, i) => { const y = 9.5 - i * 9.5;
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(3.6, 48), new THREE.MeshPhysicalMaterial({ color: i ? new THREE.Color(col).multiplyScalar(.18) : col, emissive: col, emissiveIntensity: lit[i] * 2.2, roughness: .2, clearcoat: 1 }));
+    lens.position.set(0, y, 3.55); body.add(lens);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.8, .35, 12, 48), new THREE.MeshPhysicalMaterial({ color: '#1a1b1e', roughness: .5 })); ring.position.set(0, y, 3.6); body.add(ring);
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(4.3, 4.3, 3.5, 40, 1, true, -Math.PI / 2 - 1.3, 2.6), new THREE.MeshPhysicalMaterial({ color: '#1a1b1e', roughness: .5, side: THREE.DoubleSide }));
+    hood.rotation.x = Math.PI / 2; hood.position.set(0, y, 5.3); body.add(hood); });
+  const red = new THREE.PointLight('#ff3a2a', 30, 30, 2); red.position.set(0, 9.5, 7); body.add(red);
+  body.scale.setScalar(.85);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.06 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
