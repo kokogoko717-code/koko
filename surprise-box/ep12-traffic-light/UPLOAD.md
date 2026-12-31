@@ -15,4 +15,4 @@ Source: FHWA — Manual on Uniform Traffic Control Devices (MUTCD), Chapter 4D: 
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Did you know about the color-blind reason? 👇
+**Pinned comment:** Did you know about the color-blind reason? 👇 Box #13 is small, white and round… guess?

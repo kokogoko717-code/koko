@@ -1,0 +1,31 @@
+{
+  "n": 13,
+  "object": "golf",
+  "next_object": "knot",
+  "name": "A GOLF BALL",
+  "sub": "…look at the little dents",
+  "head": "Why is it covered in dimples?",
+  "body": "The dimples make a thin layer of swirling air hug the ball, so it leaves a smaller wake and less drag. A dimpled ball flies about twice as far as a smooth one.",
+  "src": "Aerodynamics of golf balls  ·  NASA Glenn Research Center",
+  "macro": {
+    "el": 0.2,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      46,
+      42
+    ],
+    "az": [
+      0.3,
+      0.1
+    ],
+    "tilt": 0.0001,
+    "at": [
+      0,
+      7,
+      0
+    ]
+  },
+  "glow": "#e8ffe0",
+  "next_glow": "#c9ffb8"
+}

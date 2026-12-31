@@ -313,4 +313,21 @@ export function makeSignal() {
   return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.06 * Math.sin(t * .5), -.4 + .8 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a golf ball (real dimples: icosphere vertices pushed in) ——
+export function makeGolf() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const R = 9, geo = new THREE.SphereGeometry(R, 320, 240); const pos = geo.attributes.position, v = new THREE.Vector3();
+  const centers = new THREE.IcosahedronGeometry(1, 3).attributes.position; const cs = []; const seen = new Set();
+  for (let i = 0; i < centers.count; i++) { const c = new THREE.Vector3().fromBufferAttribute(centers, i).normalize(); const key = c.toArray().map(x => x.toFixed(3)).join(); if (!seen.has(key)) { seen.add(key); cs.push(c); } }
+  const rd = .16;
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).normalize(); let best = 9; for (const c of cs) { const d = v.distanceTo(c); if (d < best) best = d; }
+    const dent = best < rd ? Math.cos(best / rd * Math.PI / 2) * .45 : 0; v.multiplyScalar(R - dent); pos.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals();
+  const ball = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: '#f7f7f4', roughness: .38, clearcoat: .6, clearcoatRoughness: .25 })); body.add(ball);
+  const tee = new THREE.Mesh(new THREE.CylinderGeometry(2.2, .5, 6, 32), new THREE.MeshPhysicalMaterial({ color: '#d9a35a', roughness: .5 })); tee.position.y = -R - 2.6; body.add(tee);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 24, update(t, energy) { ball.rotation.set(.3 * t, .5 * t, 0); body.rotation.set(.05 * Math.sin(t * .5), -.4 + .6 * Math.sin(t * .35), 0); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { golf: () => makeGolf(), signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

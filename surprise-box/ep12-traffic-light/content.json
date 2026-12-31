@@ -1,7 +1,7 @@
 {
   "n": 12,
   "object": "signal",
-  "next_object": "knot",
+  "next_object": "golf",
   "name": "A TRAFFIC LIGHT",
   "sub": "…which light is on top?",
   "head": "Why is red always on top?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#ff9a7a",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#e8ffe0"
 }
