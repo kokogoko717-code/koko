@@ -68,7 +68,11 @@ def main():
     hk = sprite(c['hook'], font(INTER_B, 72), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55))
     if hk[1].shape[1] - 52 > 960:
         mid = min(range(1, len(hook_words)), key=lambda m: max(len(' '.join(hook_words[:m])), len(' '.join(hook_words[m:]))))
-        hook = [sprite(' '.join(x), font(INTER_B, 68), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55)) for x in (hook_words[:mid], hook_words[mid:])]
+        lines = [' '.join(x) for x in (hook_words[:mid], hook_words[mid:])]
+        fsz = 68   # 1.01: крючок не должен вылезать за край — уменьшаем шрифт, пока обе строки не влезут в 980 px
+        d0 = M.ImageDraw.Draw(M.Image.new('L', (8, 8)))
+        while fsz > 44 and max(d0.textlength(x, font=font(INTER_B, fsz)) for x in lines) > 980: fsz -= 2
+        hook = [sprite(x, font(INTER_B, fsz), (255, 255, 255, 255), glow=((0, 0, 0), 14, .55)) for x in lines]
     else:
         hook = [hk]
     label = sprite(c['label'], font(INTER_SB, 34), (255, 214, 120, 255))

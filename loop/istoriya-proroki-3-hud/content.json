@@ -1,0 +1,37 @@
+{
+ "kind": "story",
+ "scene": "zakat",
+ "label": "ИСТОРИЯ ПРОРОКОВ №3 · ХУД",
+ "hook": "Они строили замки, словно будут жить вечно. Кто их предостерёг?",
+ "cards": [
+  {
+   "big": "АДИТЫ",
+   "ru": "Худ сказал адитам: «О мой народ! Поклоняйтесь Аллаху, ибо нет у вас другого божества, кроме Него» — Коран 7:65"
+  },
+  {
+   "big": "ЗАМКИ",
+   "ru": "«Неужели вы будете… строить замки, словно вы будете жить вечно» — Коран 26:128–129"
+  },
+  {
+   "big": "ПРОЩЕНИЕ",
+   "ru": "«Просите прощения у вашего Господа, а затем покайтесь перед Ним» — Коран 11:52"
+  },
+  {
+   "big": "УРОК",
+   "ru": "Мирская жизнь не вечна. Аллах спас Худа и тех, кто уверовал (Коран 11:58)."
+  }
+ ],
+ "src": "Коран 7:65, 26:128–129, 11:52, 11:58 (перевод смыслов Э. Кулиева)",
+ "cta": "Кого из пророков рассказать дальше? Напиши",
+ "en": {
+  "hook": "They built palaces as if they would live forever. Who warned them?",
+  "cards": [
+   "“And to 'Aad [We sent] their brother Hud. He said, ‘O my people, worship Allah; you have no deity other than Him.’” — Quran 7:65",
+   "“Do you construct on every elevation a sign, amusing yourselves, and take for yourselves palaces that you might abide eternally?” — Quran 26:128–129",
+   "“O my people, ask forgiveness of your Lord and then repent to Him.” — Quran 11:52",
+   "This world is not forever. Allah saved Hud and those who believed (Quran 11:58)."
+  ],
+  "title": "Prophet Hud and the People of 'Aad | Stories of the Prophets #3",
+  "desc": "Quran 7:65, 26:128–129, 11:52, 11:58 (Sahih International)"
+ }
+}
