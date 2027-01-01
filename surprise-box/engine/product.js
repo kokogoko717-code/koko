@@ -330,4 +330,25 @@ export function makeGolf() {
   return { root, body, glow, L: 24, update(t, energy) { ball.rotation.set(.3 * t, .5 * t, 0); body.rotation.set(.05 * Math.sin(t * .5), -.4 + .6 * Math.sin(t * .35), 0); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { golf: () => makeGolf(), signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a small school bus (generic) ——
+export function makeBus() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const Y = new THREE.MeshPhysicalMaterial({ color: '#ffb000', emissive: '#ffb000', emissiveIntensity: .18, roughness: .35, clearcoat: .8, clearcoatRoughness: .15 });
+  const K = new THREE.MeshPhysicalMaterial({ color: '#111214', roughness: .5 });
+  const G = new THREE.MeshPhysicalMaterial({ color: '#1d2a36', roughness: .05, metalness: .4, clearcoat: 1, envMapIntensity: 1.6 });
+  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); body.add(o); return o; };
+  box(30, 10, 10, Y, 0, 2, 0); box(7, 6, 9.6, Y, 17.5, -1, 0); box(.4, .8, 10.2, K, 0, -2.4, 0).scale.x = 75; box(30.2, .6, 10.2, K, 0, 1.6, 0);
+  for (let i = 0; i < 6; i++) { box(3.4, 3.4, .2, G, -11.5 + i * 4.6, 4.6, 5.05); box(3.4, 3.4, .2, G, -11.5 + i * 4.6, 4.6, -5.05); }
+  box(.2, 4, 8.6, G, 15.05, 4.4, 0);
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = '#ffb000'; c.fillRect(0, 0, 1024, 128); c.fillStyle = '#111'; c.font = 'bold 96px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SCHOOL BUS', 512, 68);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(16, 2), new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: .18, roughness: .4 })); sign.position.set(-2, -0.2, 5.08); body.add(sign);
+  for (const [x, z] of [[-9, 5], [-9, -5], [14, 5], [14, -5]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 1.6, 32), K); w.rotation.x = Math.PI / 2; w.position.set(x, -4, z); body.add(w); }
+  for (const z of [3.2, -3.2]) { const l = new THREE.Mesh(new THREE.CircleGeometry(.7, 24), new THREE.MeshPhysicalMaterial({ color: '#ff3a1c', emissive: '#ff3a1c', emissiveIntensity: 1.2 })); l.position.set(15.06, 6.4, z); l.rotation.y = Math.PI / 2; body.add(l); }
+  body.scale.setScalar(.75);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.05 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), 0); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { bus: () => makeBus(), golf: () => makeGolf(), signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

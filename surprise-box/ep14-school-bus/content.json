@@ -1,0 +1,31 @@
+{
+  "n": 14,
+  "object": "bus",
+  "next_object": "knot",
+  "name": "A SCHOOL BUS",
+  "sub": "…look at the color",
+  "head": "Why are school buses yellow?",
+  "body": "The color was chosen at a national conference in 1939. Black letters on yellow are easiest to see in early-morning light — and yellow catches your eye even from the side.",
+  "src": "1939 National Conference on School Transportation (Frank W. Cyr)",
+  "macro": {
+    "el": 0.15,
+    "lookY": 0,
+    "focusY": 0,
+    "d": [
+      62,
+      56
+    ],
+    "az": [
+      0.5,
+      0.2
+    ],
+    "tilt": 0.0001,
+    "at": [
+      0,
+      0,
+      0
+    ]
+  },
+  "glow": "#ffd070",
+  "next_glow": "#c9ffb8"
+}

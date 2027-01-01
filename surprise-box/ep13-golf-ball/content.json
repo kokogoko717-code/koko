@@ -1,7 +1,7 @@
 {
   "n": 13,
   "object": "golf",
-  "next_object": "knot",
+  "next_object": "bus",
   "name": "A GOLF BALL",
   "sub": "…look at the little dents",
   "head": "Why is it covered in dimples?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#e8ffe0",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#ffd070"
 }

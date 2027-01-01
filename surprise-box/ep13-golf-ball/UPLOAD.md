@@ -15,4 +15,4 @@ Source: aerodynamics of golf balls — NASA Glenn Research Center (drag and the 
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Guess how many dimples a golf ball has 👇
+**Pinned comment:** Guess how many dimples a golf ball has 👇 Box #14 is big and yellow… guess?
