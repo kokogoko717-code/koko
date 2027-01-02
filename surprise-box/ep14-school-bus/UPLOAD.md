@@ -15,4 +15,4 @@ Source: 1939 National Conference on School Transportation (Teachers College, Col
 
 **Settings:** Audience — No, it's not made for kids · Category — Education · Language — English
 **Best time (US):** 17:00–20:00 UTC (12–3 pm New York)
-**Pinned comment:** Did you ride a yellow bus to school? 👇
+**Pinned comment:** Did you ride a yellow bus to school? 👇 Box #15 is on your wall… guess?

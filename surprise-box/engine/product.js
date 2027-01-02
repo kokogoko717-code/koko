@@ -351,4 +351,25 @@ export function makeBus() {
   return { root, body, glow, L: 34, update(t, energy) { body.rotation.set(.05 * Math.sin(t * .5), -.5 + .8 * Math.sin(t * .35), 0); glow.intensity = 6 + energy * 30; } };
 }
 
-export const OBJECTS = { bus: () => makeBus(), golf: () => makeGolf(), signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };
+// —— a US duplex wall outlet (two slots + the round ground hole) ——
+export function makeOutlet() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const ivory = new THREE.MeshPhysicalMaterial({ color: '#f3efe6', roughness: .35, clearcoat: .6 });
+  const rr = (w, h, r) => { const sh = new THREE.Shape(), x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; };
+  const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(18, 29, 1.6), { depth: .8, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 4 }), ivory); plate.position.z = -1.2; body.add(plate);
+  const dark = new THREE.MeshBasicMaterial({ color: '#08090b' });
+  for (const yc of [6.5, -6.5]) {
+    const face = new THREE.Shape(); face.absarc(0, 0, 5.2, 0, Math.PI * 2); const fm = new THREE.Mesh(new THREE.ExtrudeGeometry(face, { depth: 1.2, bevelEnabled: true, bevelThickness: .3, bevelSize: .3, bevelSegments: 3, curveSegments: 48 }), ivory);
+    fm.scale.set(1.15, .82, 1); fm.position.set(0, yc, -.4); body.add(fm);
+    const slot = (w, h, x, y) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), dark); o.position.set(x, y, 1.12); body.add(o); };
+    slot(.55, 2.3, -1.9, yc + .9); slot(.55, 2.9, 1.9, yc + .9);
+    const g = new THREE.Shape(); g.absarc(0, 0, .8, 0, Math.PI); g.lineTo(-.8, -.7); g.lineTo(.8, -.7); g.closePath();
+    const gm = new THREE.Mesh(new THREE.ShapeGeometry(g, 24), dark); gm.rotation.z = Math.PI; gm.position.set(0, yc - 2.3, 1.12); body.add(gm);
+  }
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .4, 24), new THREE.MeshPhysicalMaterial({ color: '#d8d4cc', metalness: .8, roughness: .3 })); screw.rotation.x = Math.PI / 2; screw.position.set(0, 0, .2); body.add(screw);
+  const glow = new THREE.PointLight('#ffd9a8', 0, 70, 2); glow.position.set(0, 6, 14); root.add(glow);
+  root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  return { root, body, glow, L: 30, update(t, energy) { body.rotation.set(.06 * Math.sin(t * .5), -.45 + .8 * Math.sin(t * .35), .03 * Math.sin(t * .7)); glow.intensity = 6 + energy * 30; } };
+}
+
+export const OBJECTS = { outlet: () => makeOutlet(), bus: () => makeBus(), golf: () => makeGolf(), signal: () => makeSignal(), microwave: () => makeMicrowave(), cracker: () => makeCracker(), lace: () => makeLace(), stop: () => makeStop(), coin: () => makeCoin(), keys: () => makeKeys(), gauge: () => makeGauge(), tape: () => makeTape(), pencap: () => makePenCap(), padlock: () => makePadlock(), window: () => makeWindow(), knot: () => { const g = new THREE.Group(); g.add(makeMystery()); return { root: g, body: g, glow: new THREE.PointLight(), update() { } }; } };

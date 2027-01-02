@@ -1,7 +1,7 @@
 {
   "n": 14,
   "object": "bus",
-  "next_object": "knot",
+  "next_object": "outlet",
   "name": "A SCHOOL BUS",
   "sub": "…look at the color",
   "head": "Why are school buses yellow?",
@@ -27,5 +27,5 @@
     ]
   },
   "glow": "#ffd070",
-  "next_glow": "#c9ffb8"
+  "next_glow": "#fff6e0"
 }
